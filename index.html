@@ -1,0 +1,3228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bansuri Fingering & Scale Studio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tone.js for realistic Web Audio flute synthesis -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Google Fonts: Inter & Crimson Pro for traditional elegance -->
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Crimson Pro', 'serif'],
+                    },
+                    colors: {
+                        bamboo: {
+                            50: '#fcf9f2',
+                            100: '#f6eedc',
+                            200: '#ebd8b3',
+                            300: '#dfbc82',
+                            400: '#d29c52',
+                            500: '#c68233',
+                            600: '#ab6627',
+                            700: '#894c22',
+                            800: '#703e22',
+                            900: '#5d341f',
+                        },
+                        earth: {
+                            850: '#1c1917',
+                            900: '#141210',
+                            950: '#0c0a09'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-earth-950 text-stone-100 min-h-screen flex flex-col antialiased selection:bg-bamboo-500 selection:text-white">
+
+    <!-- Header -->
+    <header class="border-b border-stone-800/80 bg-earth-900/90 backdrop-blur-md sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-bamboo-400 to-bamboo-700 flex items-center justify-center shadow-lg shadow-bamboo-900/40">
+                    <!-- Flute Icon SVG -->
+                    <svg class="w-6 h-6 text-earth-950 transform -rotate-45" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <rect x="2" y="9" width="20" height="6" rx="3" />
+                        <circle cx="6.5" cy="12" r="0.8" fill="currentColor" />
+                        <circle cx="11" cy="12" r="0.8" fill="currentColor" />
+                        <circle cx="14" cy="12" r="0.8" fill="currentColor" />
+                        <circle cx="17" cy="12" r="0.8" fill="currentColor" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-serif font-semibold tracking-tight text-bamboo-200">
+                        Bansuri Studio
+                    </h1>
+                    <p class="text-xs text-stone-400">Interactive Fingering Chart, Thaats &amp; Synth</p>
+                </div>
+            </div>
+
+            <!-- Global Flute Configuration Controls -->
+            <div class="flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
+                <!-- Bansuri Key Selector -->
+                <div class="flex items-center bg-stone-900 border border-stone-700/80 rounded-xl px-3 py-1.5">
+                    <label for="bansuriKeySelect" class="text-xs font-medium text-stone-400 mr-2 whitespace-nowrap">Bansuri Key (Sa):</label>
+                    <select id="bansuriKeySelect" class="bg-transparent text-sm font-semibold text-bamboo-300 focus:outline-none cursor-pointer">
+                        <option value="C4" class="bg-stone-900">C (Medium)</option>
+                        <option value="C#4" class="bg-stone-900">C# / Db (Safed 1#)</option>
+                        <option value="D4" class="bg-stone-900">D (Safed 2)</option>
+                        <option value="D#4" class="bg-stone-900">D# / Eb (Kali 2)</option>
+                        <option value="E3" class="bg-stone-900">E Bass (Concert)</option>
+                        <option value="F3" class="bg-stone-900">F Bass</option>
+                        <option value="F#3" class="bg-stone-900">F# Bass (Kali 3)</option>
+                        <option value="D3" class="bg-stone-900">D Bass</option>
+                        <option value="G3" selected class="bg-stone-900">G Bass</option>
+                        <option value="G#3" class="bg-stone-900">G# / Ab Bass</option>
+                        <option value="A3" class="bg-stone-900">A Bass</option>
+                        <option value="A#3" class="bg-stone-900">A# / Bb Bass</option>
+                        <option value="B3" class="bg-stone-900">B Bass</option>
+                    </select>
+                </div>
+
+                <!-- 6-Hole vs 7-Hole Toggle -->
+                <div class="flex items-center bg-stone-900 border border-stone-700/80 rounded-xl p-1" role="group" aria-label="Hole Configuration">
+                    <button id="btn6Hole" class="px-3 py-1 text-xs font-semibold rounded-lg bg-bamboo-600 text-white transition-all">
+                        6-Hole
+                    </button>
+                    <button id="btn7Hole" class="px-3 py-1 text-xs font-semibold rounded-lg text-stone-400 hover:text-stone-200 transition-all">
+                        7-Hole
+                    </button>
+                </div>
+
+                <!-- Sa Position Toggle (Top 3 Holes vs Lowest Hole / Western) -->
+                <div class="flex items-center bg-stone-900 border border-stone-700/80 rounded-xl p-1" role="group" aria-label="Sa Root Fingering">
+                    <button id="btnSaTop3" class="px-2.5 py-1 text-xs font-semibold rounded-lg text-stone-400 hover:text-stone-200 transition-all" title="Traditional Bansuri: Top 3 holes closed = Sa">
+                        Sa: Top 3
+                    </button>
+                    <button id="btnSaBottom" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-bamboo-600 text-white transition-all" title="Western Flute Style: All 6 holes closed = Sa">
+                        Sa: Lowest Hole
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- Library & Playback Control Bar -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 bg-stone-900/70 border border-stone-800 rounded-2xl p-4 sm:p-5 shadow-xl items-start">
+
+            <!-- Left Column: Stacked Scales, Chords & Exercises Dropdowns -->
+            <div class="lg:col-span-5 flex flex-col gap-2.5">
+                <!-- Dropdown 1: Scales & Thaats Library -->
+                <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
+                    <label for="scaleDropdown" class="sm:w-32 shrink-0 text-[11px] font-semibold uppercase tracking-wider text-bamboo-400">
+                        1. Scales &amp; Thaats
+                    </label>
+                    <div class="relative flex-1 min-w-0">
+                        <select id="scaleDropdown" class="w-full appearance-none bg-earth-950 border border-stone-700 hover:border-bamboo-500/70 text-stone-100 rounded-xl px-3 py-2 pr-8 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-bamboo-500/40 transition-all cursor-pointer">
+                            <optgroup label="Hindustani Thaats (10 Parent Scales)">
+                                <option value="scale:bilawal" selected>Bilawal Thaat (Major / Ionian)</option>
+                                <option value="scale:kalyan">Kalyan Thaat / Yaman (Lydian)</option>
+                                <option value="scale:khamaj">Khamaj Thaat (Mixolydian)</option>
+                                <option value="scale:kafi">Kafi Thaat (Dorian)</option>
+                                <option value="scale:asavari">Asavari Thaat (Natural Minor / Aeolian)</option>
+                                <option value="scale:bhairavi">Bhairavi Thaat (Phrygian)</option>
+                                <option value="scale:bhairav">Bhairav Thaat (Double Harmonic Major)</option>
+                                <option value="scale:poorvi">Poorvi Thaat</option>
+                                <option value="scale:marwa">Marwa Thaat</option>
+                                <option value="scale:todi">Todi Thaat</option>
+                            </optgroup>
+                            <optgroup label="Western Scales &amp; Modes">
+                                <option value="scale:western_major">Western Major (Ionian)</option>
+                                <option value="scale:western_nat_minor">Natural Minor (Aeolian)</option>
+                                <option value="scale:western_harm_minor">Harmonic Minor</option>
+                                <option value="scale:western_mel_minor">Melodic Minor (Jazz Minor)</option>
+                                <option value="scale:western_dorian">Dorian Mode</option>
+                                <option value="scale:western_phrygian">Phrygian Mode</option>
+                                <option value="scale:western_lydian">Lydian Mode</option>
+                                <option value="scale:western_mixolydian">Mixolydian Mode</option>
+                                <option value="scale:western_locrian">Locrian Mode</option>
+                                <option value="scale:western_maj_pent">Major Pentatonic</option>
+                                <option value="scale:western_min_pent">Minor Pentatonic</option>
+                                <option value="scale:western_blues">Blues Scale</option>
+                                <option value="scale:western_whole_tone">Whole Tone Scale</option>
+                                <option value="scale:western_diminished">Half-Whole Diminished</option>
+                            </optgroup>
+                            <optgroup label="Popular Ragas & Pentatonics">
+                                <option value="scale:bhupali">Raga Bhupali / Major Pentatonic</option>
+                                <option value="scale:malkauns">Raga Malkauns / Minor Pentatonic (b6)</option>
+                                <option value="scale:durga">Raga Durga (Pentatonic)</option>
+                                <option value="scale:shivaranjani">Raga Shivaranjani</option>
+                                <option value="scale:charukeshi">Raga Charukeshi</option>
+                                <option value="scale:kirwani">Raga Kirwani (Harmonic Minor)</option>
+                            </optgroup>
+                            <optgroup label="Chromatic Reference">
+                                <option value="scale:chromatic">Full Chromatic (All 12 Swaras)</option>
+                            </optgroup>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-stone-400">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dropdown 2: Chords & Arpeggios Library -->
+                <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
+                    <label for="chordDropdown" class="sm:w-32 shrink-0 text-[11px] font-semibold uppercase tracking-wider text-amber-400">
+                        2. Chords
+                    </label>
+                    <div class="relative flex-1 min-w-0">
+                        <select id="chordDropdown" class="w-full appearance-none bg-earth-950 border border-stone-700 hover:border-amber-500/70 text-stone-100 rounded-xl px-3 py-2 pr-8 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-500/40 transition-all cursor-pointer">
+                            <option value="">-- Select a Chord to Load --</option>
+                            <optgroup label="Triads">
+                                <option value="chord:major">Major Triad (Sa - Ga - Pa)</option>
+                                <option value="chord:minor">Minor Triad (Sa - ga - Pa)</option>
+                                <option value="chord:sus2">Suspended 2nd / Sus2 (Sa - Re - Pa)</option>
+                                <option value="chord:sus4">Suspended 4th / Sus4 (Sa - ma - Pa)</option>
+                                <option value="chord:dim">Diminished Triad (Sa - ga - Ma)</option>
+                                <option value="chord:aug">Augmented Triad (Sa - Ga - dha)</option>
+                            </optgroup>
+                            <optgroup label="7th & Extended Chords">
+                                <option value="chord:maj7">Major 7th (Sa - Ga - Pa - Ni)</option>
+                                <option value="chord:dom7">Dominant 7th (Sa - Ga - Pa - ni)</option>
+                                <option value="chord:min7">Minor 7th (Sa - ga - Pa - ni)</option>
+                                <option value="chord:minMaj7">Minor Major 7th (Sa - ga - Pa - Ni)</option>
+                                <option value="chord:halfDim7">Half-Diminished / m7b5 (Sa - ga - Ma - ni)</option>
+                                <option value="chord:dim7">Diminished 7th (Sa - ga - Ma - Dha)</option>
+                                <option value="chord:add9">Major Add9 (Sa - Ga - Pa - Re')</option>
+                                <option value="chord:dom9">Dominant 9th (Sa - Ga - Pa - ni - Re')</option>
+                                <option value="chord:maj9">Major 9th (Sa - Ga - Pa - Ni - Re')</option>
+                                <option value="chord:min9">Minor 9th (Sa - ga - Pa - ni - Re')</option>
+                            </optgroup>
+                            <optgroup label="Altered &amp; Jazz Extensions (b9, #9, #11, 13)">
+                                <option value="chord:dom7b9">Dominant 7b9 (Sa - Ga - Pa - ni - re')</option>
+                                <option value="chord:dom7sharp9">Dominant 7#9 / Hendrix (Sa - Ga - Pa - ni - ga')</option>
+                                <option value="chord:maj7sharp11">Major 7#11 / Lydian (Sa - Ga - Pa - Ni - Ma')</option>
+                                <option value="chord:dom7sharp11">Lydian Dominant 7#11 (Sa - Ga - Pa - ni - Ma')</option>
+                                <option value="chord:dom13">Dominant 13th (Sa - Ga - Pa - ni - Re' - Dha')</option>
+                                <option value="chord:dom7alt">Dominant 7 Altered (Sa - Ga - Ma - ni - re' - dha')</option>
+                            </optgroup>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-stone-400">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dropdown 3: Scale Exercises & Moving Chords -->
+                <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
+                    <label for="exerciseDropdown" class="sm:w-32 shrink-0 text-[11px] font-semibold uppercase tracking-wider text-emerald-400">
+                        3. Exercises
+                    </label>
+                    <div class="relative flex-1 min-w-0">
+                        <select id="exerciseDropdown" class="w-full appearance-none bg-earth-950 border border-stone-700 hover:border-emerald-500/70 text-stone-100 rounded-xl px-3 py-2 pr-8 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/40 transition-all cursor-pointer">
+                            <option value="">-- Select an Exercise --</option>
+                            <optgroup label="Scale Pattern Exercises (c-d-e-f-e-d-c...)">
+                                <option value="exercise:expanding_steps">Expanding Steps (1-2-3-4-3-2-1-2-3-4-5-4-3-2-1...)</option>
+                                <option value="exercise:groups_of_3">Groups of 3 Notes (1-2-3, 2-3-4, 3-4-5...)</option>
+                                <option value="exercise:groups_of_4">Groups of 4 Notes (1-2-3-4, 2-3-4-5, 3-4-5-6...)</option>
+                                <option value="exercise:groups_of_5_whole_step">Groups of 5 Up Whole Step (1-2-3-4-5-4-3-2, 3-4-5-6-7-6-5-4...)</option>
+                                <option value="exercise:wave_2_to_6">2-3-4-5-6-5-4-3-2-3-4-5-6-5-4-3-2</option>
+                                <option value="exercise:broken_thirds">Broken Thirds (1-3-2-4-3-5-4-6...)</option>
+                                <option value="exercise:descending_thirds">Descending Thirds (8-6-7-5-6-4-5-3...)</option>
+                                <option value="exercise:alankar_zig">Hindustani Alankar / Palta (1-3-2-4-3-5...)</option>
+                                <option value="exercise:neighbor_wave">Neighbor Wave (1-2-1-2-3-2-3-4-3-4-5...)</option>
+                                <option value="exercise:pendulum_scale">Pendulum Scale (1-2-1-3-1-4-1-5-1-6-1-7-1-8)</option>
+                                <option value="exercise:fifth_leaps">Fifth &amp; Octave Leaps (1-5-2-6-3-7-4-8)</option>
+                            </optgroup>
+                            <optgroup label="Traditional Hindustani Alankars &amp; Paltas">
+                                <option value="exercise:alankar_double">Double Notes / Sthayi (Sa-Sa Re-Re Ga-Ga Ma-Ma...)</option>
+                                <option value="exercise:alankar_return_1">Step &amp; Return (Sa-Re-Sa, Re-Ga-Re, Ga-Ma-Ga...)</option>
+                                <option value="exercise:alankar_arch_4">Arch &amp; Return (Sa-Re-Ga-Re-Sa, Re-Ga-Ma-Ga-Re...)</option>
+                                <option value="exercise:alankar_pivot_4">4-Note Pivot (Sa-Re-Ga-Sa, Re-Ga-Ma-Re...)</option>
+                                <option value="exercise:alankar_spiral_6">6-Note Palta Spiral (Sa-Re-Ga-Ma-Ga-Re...)</option>
+                                <option value="exercise:alankar_zigzag_cross">Cross-Step Zigzag (Sa-Ga-Re-Ma-Ga-Pa...)</option>
+                            </optgroup>
+                            <optgroup label="Chords Moving Up From Sa / I (Cmaj7, Dm7, Em7...)">
+                                <option value="exercise:maj7_progression">Diatonic 7ths (Imaj7 - IIm7 - IIIm7 - IVmaj7 - V7 - VIm7 - VIIm7b5 - Imaj7)</option>
+                                <option value="exercise:triads_progression">Diatonic Triads (I - ii - iii - IV - V - vi - vii° - I)</option>
+                                <option value="exercise:seventh_cascades">7th Chord Cascades (1-3-5-7 up each degree)</option>
+                                <option value="exercise:triad_cascades">Triad Cascades (1-3-5 up each degree)</option>
+                                <option value="exercise:sus2_moving">Moving Sus2 Chords (1-2-5 up each degree)</option>
+                                <option value="exercise:sixth_moving">Moving 6th Chords (1-3-5-6 up each degree)</option>
+                            </optgroup>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-stone-400">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dropdown 4: Full Raags Library -->
+                <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
+                    <label for="raagDropdown" class="sm:w-32 shrink-0 text-[11px] font-semibold uppercase tracking-wider text-purple-400">
+                        4. Full Raags
+                    </label>
+                    <div class="relative flex-1 min-w-0">
+                        <select id="raagDropdown" class="w-full appearance-none bg-earth-950 border border-stone-700 hover:border-purple-500/70 text-stone-100 rounded-xl px-3 py-2 pr-8 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-purple-500/40 transition-all cursor-pointer">
+                            <option value="">-- Select a Full Raag --</option>
+                            <optgroup label="Evening & Night Raags">
+                                <option value="raag:yaman">Raag Yaman (Kalyan • Tivra Ma)</option>
+                                <option value="raag:malkauns">Raag Malkauns (Midnight Pentatonic)</option>
+                                <option value="raag:bageshree">Raag Bageshree (Kafi • Komal Ga &amp; Ni)</option>
+                                <option value="raag:darbari">Raag Darbari Kanada (Asavari • Andolita ga/dha)</option>
+                                <option value="raag:kedar">Raag Kedar (Kalyan • Shuddha &amp; Tivra Ma)</option>
+                                <option value="raag:bihag">Raag Bihag (Bilawal • Bright evening)</option>
+                                <option value="raag:marwa">Raag Marwa (Sunset • Komal Re, Tivra Ma)</option>
+                                <option value="raag:poorvi">Raag Poorvi (Dusk • Komal Re/Dha, Tivra Ma)</option>
+                                <option value="raag:shree">Raag Shree (Evening • Komal Re/Dha, Tivra Ma)</option>
+                            </optgroup>
+                            <optgroup label="Morning & Dawn Raags">
+                                <option value="raag:bhupali">Raag Bhupali (Early Evening / Classic Pentatonic)</option>
+                                <option value="raag:bhairav">Raag Bhairav (Dawn • Komal Re &amp; Dha)</option>
+                                <option value="raag:ahir_bhairav">Raag Ahir Bhairav (Morning • Komal Re, Komal Ni)</option>
+                                <option value="raag:lalit">Raag Lalit (Dawn • Shuddha &amp; Tivra Ma)</option>
+                                <option value="raag:todi">Raag Todi (Late Morning • Komal Re/ga/dha, Tivra Ma)</option>
+                                <option value="raag:bilaval">Raag Alhaiya Bilawal (Morning • Shuddha swaras)</option>
+                            </optgroup>
+                            <optgroup label="Monsoon, Devotional &amp; Popular Raags">
+                                <option value="raag:vrindavani_sarang">Raag Vrindavani Sarang (Midday • Shuddha &amp; Komal Ni)</option>
+                                <option value="raag:desh">Raag Desh (Rain / Evening • Khamaj)</option>
+                                <option value="raag:khamaj">Raag Khamaj (Romantic / Thumri • Komal Ni)</option>
+                                <option value="raag:bhairavi">Raag Bhairavi (All-purpose / Dawn Finale)</option>
+                                <option value="raag:kirwani">Raag Kirwani (Harmonic Minor • Expressive)</option>
+                                <option value="raag:hansa_dhwani">Raag Hansadhwani (Auspicious Pentatonic)</option>
+                                <option value="raag:madhuvanti">Raag Madhuvanti (Evening • Tivra Ma, Komal ga)</option>
+                            </optgroup>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-stone-400">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Flute Audio, Sample, Wet/Dry Reverb Slider & Transport Controls -->
+            <div class="lg:col-span-7 flex flex-col justify-between gap-3.5 min-w-0 bg-earth-950/60 border border-stone-800/80 rounded-xl p-3.5 sm:p-4">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <span class="block text-xs font-semibold uppercase tracking-wider text-stone-400">
+                        4. Instrument &amp; Space
+                    </span>
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <div class="flex items-center gap-1.5">
+                            <label for="instrumentSelect" class="text-[11px] text-stone-400">Instrument:</label>
+                            <select id="instrumentSelect" title="Choose Instrument Voice" class="bg-earth-950 border border-stone-700 hover:border-amber-500/70 text-amber-200 rounded-lg px-2.5 py-1 text-xs font-medium focus:outline-none cursor-pointer">
+                                <option value="flute" selected>Flute</option>
+                                <option value="piano">Piano</option>
+                            </select>
+                        </div>
+                        <div id="fluteSampleGroup" class="flex items-center gap-1.5">
+                            <label for="fluteSampleSelect" class="text-[11px] text-stone-400">Sample:</label>
+                            <select id="fluteSampleSelect" title="Choose Flute Sample / Timbre" class="bg-earth-950 border border-stone-700 hover:border-bamboo-500/70 text-bamboo-200 rounded-lg px-2.5 py-1 text-xs font-medium focus:outline-none cursor-pointer">
+                                <option value="classic_bansuri" selected>Real Flute (Warm)</option>
+                                <option value="breathy_bamboo">Real Flute (Airy / Soft)</option>
+                                <option value="concert_silver">Real Flute (Bright)</option>
+                                <option value="mellow_alto">Real Flute (Deep / Mellow)</option>
+                            </select>
+                        </div>
+                        <label class="inline-flex items-center gap-1.5 text-xs font-medium text-stone-300 cursor-pointer select-none">
+                            <input id="descendingCheckbox" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-bamboo-500 cursor-pointer">
+                            <span>Descending</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Transport & Toggles Row -->
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button id="playBtn" class="bg-gradient-to-r from-bamboo-600 to-bamboo-500 hover:from-bamboo-500 hover:to-bamboo-400 text-white font-semibold py-2.5 px-4 rounded-xl shadow-lg shadow-bamboo-900/40 flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer text-xs sm:text-sm whitespace-nowrap">
+                        <svg id="playIcon" class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+                        <span id="playBtnText">Play Scale</span>
+                    </button>
+
+                    <button id="doubleSpeedBtn" title="Toggle 2x Double Speed (Dugun)" class="px-3 py-2.5 rounded-xl border border-stone-700 bg-earth-950 hover:border-amber-500 text-stone-300 text-xs font-bold flex items-center justify-center transition-all cursor-pointer shrink-0">
+                        2x
+                    </button>
+
+                    <button id="tanpuraBtn" title="Toggle Soft Sitar / Tanpura Pad Drone (Sa - Pa)" class="px-3 py-2.5 rounded-xl border border-stone-700 bg-earth-950 hover:border-bamboo-500 text-stone-300 text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer shrink-0">
+                        <span id="tanpuraDot" class="w-2 h-2 rounded-full bg-stone-600"></span>
+                        <span>Drone</span>
+                    </button>
+
+                    <!-- Tempo Slider -->
+                    <div class="flex flex-col items-end ml-auto shrink-0">
+                        <span class="text-[11px] text-stone-400 uppercase">Tempo: <strong id="bpmLabel" class="text-bamboo-300">220</strong> BPM</span>
+                        <input id="tempoSlider" type="range" min="60" max="280" value="220" class="w-24 sm:w-28 accent-bamboo-500 cursor-pointer">
+                    </div>
+
+                    <!-- Glissando Slider -->
+                    <div class="flex flex-col items-end shrink-0">
+                        <span class="text-[11px] text-stone-400 uppercase">Gliss: <strong id="glissLabel" class="text-amber-300">15%</strong></span>
+                        <input id="glissSlider" type="range" min="0" max="100" value="15" aria-label="Glissando Glide Amount" class="w-20 sm:w-24 accent-amber-500 cursor-pointer">
+                    </div>
+                </div>
+
+                <!-- Dedicated Wet / Dry Hall Reverb Slider Row -->
+                <div class="flex items-center gap-3 pt-2.5 border-t border-stone-800/80">
+                    <button id="reverbBtn" title="Mute / Unmute Hall Reverb" class="px-2.5 py-1.5 rounded-lg border border-bamboo-500/70 bg-bamboo-950/40 text-bamboo-200 text-xs font-semibold flex items-center gap-1.5 hover:bg-bamboo-900/40 transition-all cursor-pointer shrink-0">
+                        <span id="reverbDot" class="w-2 h-2 rounded-full bg-bamboo-400"></span>
+                        <span>Reverb</span>
+                    </button>
+                    <span class="text-[11px] font-medium text-stone-400 shrink-0">Dry</span>
+                    <input id="reverbWetSlider" type="range" min="0" max="100" value="38" aria-label="Reverb Wet / Dry Mix" class="flex-1 min-w-[90px] accent-bamboo-500 cursor-pointer">
+                    <span class="text-[11px] font-medium text-stone-400 shrink-0">Wet</span>
+                    <span id="reverbWetLabel" class="text-xs font-mono font-semibold text-bamboo-300 w-10 text-right shrink-0">38%</span>
+                </div>
+
+                <!-- Attack & Note Gate Sliders Below Reverb -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-stone-800/60">
+                    <div class="flex items-center gap-2.5">
+                        <label for="attackSlider" class="text-[11px] font-medium text-stone-400 shrink-0 w-12">Attack</label>
+                        <input id="attackSlider" type="range" min="10" max="400" value="90" aria-label="Flute Note Attack Time in ms" class="flex-1 min-w-[70px] accent-bamboo-500 cursor-pointer">
+                        <span id="attackLabel" class="text-xs font-mono font-semibold text-bamboo-300 w-12 text-right shrink-0">90ms</span>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <label for="gateSlider" class="text-[11px] font-medium text-stone-400 shrink-0 w-10">Gate</label>
+                        <input id="gateSlider" type="range" min="15" max="100" value="88" aria-label="Note Gate Length Percentage" class="flex-1 min-w-[70px] accent-amber-500 cursor-pointer">
+                        <span id="gateLabel" class="text-xs font-mono font-semibold text-amber-300 w-11 text-right shrink-0">88%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Active Selection Info & Interactive Note Pills -->
+        <section class="bg-stone-900/50 border border-stone-800/90 rounded-2xl p-4 sm:p-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+                <div>
+                    <div class="flex items-center gap-2.5">
+                        <span id="selectionBadge" class="px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-full bg-bamboo-500/20 text-bamboo-300 border border-bamboo-500/30">
+                            Scale / Thaat
+                        </span>
+                        <h2 id="selectionTitle" class="text-lg sm:text-xl font-serif font-semibold text-white">
+                            Bilawal Thaat (Major / Ionian)
+                        </h2>
+                    </div>
+                    <p id="selectionDescription" class="text-xs sm:text-sm text-stone-400 mt-1">
+                        All natural (Shuddha) swaras. Equivalent to the Western Major scale.
+                    </p>
+                </div>
+
+                <!-- Legend -->
+                <div class="flex flex-wrap items-center gap-4 text-xs text-stone-300 bg-earth-950/80 px-3.5 py-2 rounded-xl border border-stone-800">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-3.5 h-3.5 rounded-full bg-bamboo-400 border border-bamboo-200 inline-block"></span>
+                        <span>Closed</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-3.5 h-3.5 rounded-full overflow-hidden border border-bamboo-300 inline-flex">
+                            <span class="w-1/2 h-full bg-bamboo-400"></span>
+                            <span class="w-1/2 h-full bg-earth-950"></span>
+                        </span>
+                        <span>Half-Hole (Komal/Tivra)</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-3.5 h-3.5 rounded-full bg-earth-950 border border-stone-600 inline-block"></span>
+                        <span>Open</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Note Sequence Strip -->
+            <div id="noteStrip" class="flex flex-wrap items-stretch gap-3 bg-earth-950/70 border border-stone-800/80 rounded-xl p-3">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- Primary Interactive Bansuri Visualizer -->
+        <section class="flex flex-col gap-6">
+            
+            <!-- Top: Wide Horizontal Interactive Bamboo Flute Display -->
+            <div class="bg-gradient-to-br from-stone-900 via-earth-900 to-earth-950 border border-stone-800 rounded-2xl p-5 sm:p-6 flex flex-col justify-between shadow-2xl relative overflow-hidden">
+                <!-- Subtle decorative bamboo rings in background -->
+                <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full border border-bamboo-500/10 pointer-events-none"></div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                    <div>
+                        <span class="text-xs uppercase tracking-widest text-stone-400 font-semibold">Active Horizontal Bansuri Fingering</span>
+                        <div class="flex flex-wrap items-baseline gap-3 mt-1">
+                            <h3 id="activeSwaraName" class="text-3xl sm:text-4xl font-serif font-bold text-bamboo-300">Sa</h3>
+                            <span id="activeWesternNote" class="text-lg font-semibold text-stone-200 bg-stone-800/90 px-2.5 py-0.5 rounded-lg">G3</span>
+                            <span id="activeOctaveTag" class="text-xs font-medium text-amber-400">Madhya Saptak</span>
+                        </div>
+                    </div>
+                    <button id="auditionSingleBtn" class="self-start sm:self-auto px-4 py-2.5 rounded-xl bg-stone-800 hover:bg-bamboo-600 text-bamboo-200 hover:text-white transition-all shadow-md flex items-center gap-2 text-xs font-semibold cursor-pointer" title="Play this note">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                        </svg>
+                        <span>Hear Note</span>
+                    </button>
+                </div>
+
+                <!-- Dynamic Horizontal SVG Bansuri Diagram -->
+                <div class="my-2 w-full overflow-x-auto">
+                    <div id="mainBansuriContainer" class="w-full min-w-[540px] max-w-4xl mx-auto">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Playing Technique Tip Box -->
+                <div class="mt-3 bg-stone-900/90 border border-stone-800 rounded-xl p-3.5 flex items-start gap-3">
+                    <div class="mt-0.5 text-bamboo-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold text-stone-200">Blowing &amp; Finger Technique (Click holes on the bansuri above to test fingerings)</p>
+                        <p id="techniqueTip" class="text-xs text-stone-400 mt-0.5 leading-relaxed">
+                            All 6 holes closed for root Sa (Western major scale layout). Blow gently.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom: Complete Scale / Chord Fingering Matrix -->
+            <div class="bg-stone-900/60 border border-stone-800 rounded-2xl p-5 sm:p-6 flex flex-col">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-serif font-semibold text-bamboo-200">
+                            Full Scale / Chord Fingering Chart
+                        </h3>
+                        <p class="text-xs text-stone-400">Click any flute card to inspect finger positions and hear the note</p>
+                    </div>
+                    <span id="keyBadgeRight" class="text-xs font-semibold px-3 py-1 rounded-lg bg-bamboo-900/50 border border-bamboo-700/50 text-bamboo-300">
+                        Key: G Bass
+                    </span>
+                </div>
+
+                <!-- Horizontal Flute Cards Grid -->
+                <div id="fingeringGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <!-- Cards generated dynamically -->
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="footerNote" class="border-t border-stone-800/70 py-4 px-4 text-center text-xs text-stone-500">
+        Western-Style Bansuri Fingerings (Sa = Lowest Hole / All 6 Holes Closed) • Web Audio Physical Flute Model
+    </footer>
+
+    <script>
+        /**
+         * BANSURI FINGERING & SCALE STUDIO
+         * ------------------------------------------------------------
+         * Swara System (Hindustani Notation):
+         * 0:  Sa  (Root)
+         * 1:  re  (Komal Re / b2)
+         * 2:  Re  (Shuddha Re / 2)
+         * 3:  ga  (Komal Ga / b3)
+         * 4:  Ga  (Shuddha Ga / 3)
+         * 5:  ma  (Shuddha Ma / 4)
+         * 6:  Ma  (Tivra Ma / #4)
+         * 7:  Pa  (Pancham / 5)
+         * 8:  dha (Komal Dha / b6)
+         * 9:  Dha (Shuddha Dha / 6)
+         * 10: ni  (Komal Ni / b7)
+         * 11: Ni  (Shuddha Ni / 7)
+         * 12: Sa' (Tar Saptak Sa / Octave)
+         * 14: Re' (Tar Saptak Re / 9th)
+         *
+         * Hole Array Encoding (Index 0 = Top hole closest to blowhole, Index 5 = Bottom 6th hole, Index 6 = 7th hole):
+         * 1   = Closed (Full finger coverage)
+         * 0.5 = Half-open (Slide/roll finger to uncover half the hole)
+         * 0   = Open
+         */
+
+        const SWARA_DEFINITIONS = {
+            '-5': { swara: '.Pa', name: 'Mandra Pa', holes6: [1, 1, 1, 1, 1, 1], holes7: [1, 1, 1, 1, 1, 1, 0], octave: 'Mandra (Low)', breath: 'Gentle, low-pressure airstream. All 6 main holes closed.' },
+            '-3': { swara: '.dha', name: 'Mandra Komal Dha', holes6: [1, 1, 1, 1, 1, 0.5], holes7: [1, 1, 1, 1, 1, 0.5, 0], octave: 'Mandra (Low)', breath: 'Gentle breath; half-open the 6th (bottom) hole.' },
+            '-2': { swara: '.Dha', name: 'Mandra Dha', holes6: [1, 1, 1, 1, 1, 0], holes7: [1, 1, 1, 1, 1, 0, 0], octave: 'Mandra (Low)', breath: 'Gentle breath; top 5 holes closed, 6th hole open.' },
+            '-1': { swara: '.ni', name: 'Mandra Komal Ni', holes6: [1, 1, 1, 1, 0.5, 0], holes7: [1, 1, 1, 1, 0.5, 0, 0], octave: 'Mandra (Low)', breath: 'Gentle breath; half-open the 5th hole.' },
+            '0':  { swara: 'Sa', name: 'Shuddha Sa (Root)', holes6: [1, 1, 1, 0, 0, 0], holes7: [1, 1, 1, 0, 0, 0, 0], octave: 'Madhya (Mid)', breath: 'Standard steady breath. Top 3 holes closed (Left Hand).' },
+            '1':  { swara: 're', name: 'Komal Re (b2)', holes6: [1, 1, 0.5, 0, 0, 0], holes7: [1, 1, 0.5, 0, 0, 0, 0], octave: 'Madhya (Mid)', breath: 'Roll left ring finger back to half-open the 3rd hole.' },
+            '2':  { swara: 'Re', name: 'Shuddha Re (2)', holes6: [1, 1, 0, 0, 0, 0], holes7: [1, 1, 0, 0, 0, 0, 0], octave: 'Madhya (Mid)', breath: 'Top 2 holes closed, bottom 4 open. Keep embouchure relaxed.' },
+            '3':  { swara: 'ga', name: 'Komal Ga (b3)', holes6: [1, 0.5, 0, 0, 0, 0], holes7: [1, 0.5, 0, 0, 0, 0, 0], octave: 'Madhya (Mid)', breath: 'Half-open the 2nd hole with left middle finger.' },
+            '4':  { swara: 'Ga', name: 'Shuddha Ga (3)', holes6: [1, 0, 0, 0, 0, 0], holes7: [1, 0, 0, 0, 0, 0, 0], octave: 'Madhya (Mid)', breath: 'Only the 1st (top) hole closed. Balance flute with right thumb & pinky.' },
+            '5':  { swara: 'ma', name: 'Shuddha Ma (4)', holes6: [0.5, 0, 0, 0, 0, 0], holes7: [0.5, 0, 0, 0, 0, 0, 0], octave: 'Madhya (Mid)', breath: 'Half-open the 1st (top) hole. Keep airflow focused and gentle.' },
+            '6':  { swara: 'Ma', name: 'Tivra Ma (#4)', holes6: [0, 0, 0, 0, 0, 0], holes7: [0, 0, 0, 0, 0, 0, 0], octave: 'Madhya (Mid)', breath: 'All holes open! Support the flute steadily with thumbs and lower lip.' },
+            '7':  { swara: 'Pa', name: 'Pancham (5)', holes6: [1, 1, 1, 1, 1, 1], holes7: [1, 1, 1, 1, 1, 1, 0], octave: 'Madhya (Mid)', breath: 'All 6 holes closed with slightly faster, focused overblown airstream.' },
+            '8':  { swara: 'dha', name: 'Komal Dha (b6)', holes6: [1, 1, 1, 1, 1, 0.5], holes7: [1, 1, 1, 1, 1, 0.5, 0], octave: 'Madhya (Mid)', breath: 'Focused airstream; half-open the 6th hole with right ring finger.' },
+            '9':  { swara: 'Dha', name: 'Shuddha Dha (6)', holes6: [1, 1, 1, 1, 1, 0], holes7: [1, 1, 1, 1, 1, 0, 0], octave: 'Madhya (Mid)', breath: 'Focused airstream; top 5 holes closed, 6th hole open.' },
+            '10': { swara: 'ni', name: 'Komal Ni (b7)', holes6: [1, 1, 1, 1, 0.5, 0], holes7: [1, 1, 1, 1, 0.5, 0, 0], octave: 'Madhya (Mid)', breath: 'Focused airstream; half-open the 5th hole with right middle finger.' },
+            '11': { swara: 'Ni', name: 'Shuddha Ni (7)', holes6: [1, 1, 1, 1, 0, 0], holes7: [1, 1, 1, 1, 0, 0, 0], octave: 'Madhya (Mid)', breath: 'Focused airstream; top 4 holes closed, bottom 2 open.' },
+            '12': { swara: "Sa'", name: 'Tar Sa (Octave)', holes6: [1, 1, 1, 0, 0, 0], holes7: [1, 1, 1, 0, 0, 0, 0], octave: 'Tar (High)', breath: 'Top 3 holes closed. Increase air speed and narrow lip aperture for upper octave.' },
+            '13': { swara: "re'", name: 'Tar Komal Re (b9)', holes6: [1, 1, 0.5, 0, 0, 0], holes7: [1, 1, 0.5, 0, 0, 0, 0], octave: 'Tar (High)', breath: 'Upper octave: half-open the 3rd hole with focused high-register air.' },
+            '14': { swara: "Re'", name: 'Tar Re (9th)', holes6: [1, 1, 0, 0, 0, 0], holes7: [1, 1, 0, 0, 0, 0, 0], octave: 'Tar (High)', breath: 'Top 2 holes closed with crisp, high-register airstream.' },
+            '15': { swara: "ga'", name: 'Tar Komal Ga (#9 / b10)', holes6: [1, 0.5, 0, 0, 0, 0], holes7: [1, 0.5, 0, 0, 0, 0, 0], octave: 'Tar (High)', breath: 'Upper octave: half-open the 2nd hole with narrow lip aperture.' },
+            '16': { swara: "Ga'", name: 'Tar Ga (10th)', holes6: [1, 0, 0, 0, 0, 0], holes7: [1, 0, 0, 0, 0, 0, 0], octave: 'Tar (High)', breath: 'Upper octave: only top hole closed, fast focused airstream.' },
+            '17': { swara: "ma'", name: 'Tar Shuddha Ma (11th)', holes6: [0.5, 0, 0, 0, 0, 0], holes7: [0.5, 0, 0, 0, 0, 0, 0], octave: 'Tar (High)', breath: 'Upper octave: half-open 1st hole with firm embouchure.' },
+            '18': { swara: "Ma'", name: 'Tar Tivra Ma (#11)', holes6: [0, 0, 0, 0, 0, 0], holes7: [0, 0, 0, 0, 0, 0, 0], octave: 'Tar (High)', breath: 'Upper octave: all holes open with fast, centered airstream.' },
+            '19': { swara: "Pa'", name: 'Tar Pa (12th)', holes6: [1, 1, 1, 1, 1, 1], holes7: [1, 1, 1, 1, 1, 1, 0], octave: 'Tar (High)', breath: 'Upper octave: all 6 holes closed with brisk overblown airstream.' },
+            '20': { swara: "dha'", name: 'Tar Komal Dha (b13)', holes6: [1, 1, 1, 1, 1, 0.5], holes7: [1, 1, 1, 1, 1, 0.5, 0], octave: 'Tar (High)', breath: 'Upper octave: half-open 6th hole with brisk airstream.' },
+            '21': { swara: "Dha'", name: 'Tar Dha (13th)', holes6: [1, 1, 1, 1, 1, 0], holes7: [1, 1, 1, 1, 1, 0, 0], octave: 'Tar (High)', breath: 'Upper octave: top 5 holes closed, 6th hole open.' }
+        };
+
+        // Western-style / Lowest Hole = Sa (All 6 holes closed = Sa, lifting holes sequentially yields Major scale)
+        const SWARA_DEFINITIONS_BOTTOM_SA = {
+            '0':  { swara: 'Sa', name: 'Shuddha Sa (Root / 1)', holes6: [1, 1, 1, 1, 1, 1], holes7: [1, 1, 1, 1, 1, 1, 0], octave: 'Low / Base', breath: 'All 6 holes closed for root Sa (Western major scale layout). Blow gently.' },
+            '1':  { swara: 're', name: 'Komal Re (b2)', holes6: [1, 1, 1, 1, 1, 0.5], holes7: [1, 1, 1, 1, 1, 0.5, 0], octave: 'Low / Base', breath: 'Half-open the 6th (bottom) hole with right ring finger.' },
+            '2':  { swara: 'Re', name: 'Shuddha Re (2)', holes6: [1, 1, 1, 1, 1, 0], holes7: [1, 1, 1, 1, 1, 0, 0], octave: 'Low / Base', breath: 'Top 5 holes closed, bottom 6th hole open.' },
+            '3':  { swara: 'ga', name: 'Komal Ga (b3)', holes6: [1, 1, 1, 1, 0.5, 0], holes7: [1, 1, 1, 1, 0.5, 0, 0], octave: 'Low / Base', breath: 'Half-open the 5th hole with right middle finger.' },
+            '4':  { swara: 'Ga', name: 'Shuddha Ga (3)', holes6: [1, 1, 1, 1, 0, 0], holes7: [1, 1, 1, 1, 0, 0, 0], octave: 'Low / Base', breath: 'Top 4 holes closed, bottom 2 holes open.' },
+            '5':  { swara: 'ma', name: 'Shuddha Ma (4)', holes6: [1, 1, 1, 0, 0, 0], holes7: [1, 1, 1, 0, 0, 0, 0], octave: 'Mid', breath: 'Top 3 holes closed (Left Hand), right hand holes open.' },
+            '6':  { swara: 'Ma', name: 'Tivra Ma (#4)', holes6: [1, 1, 0.5, 0, 0, 0], holes7: [1, 1, 0.5, 0, 0, 0, 0], octave: 'Mid', breath: 'Half-open the 3rd hole with left ring finger.' },
+            '7':  { swara: 'Pa', name: 'Pancham (5)', holes6: [1, 1, 0, 0, 0, 0], holes7: [1, 1, 0, 0, 0, 0, 0], octave: 'Mid', breath: 'Top 2 holes closed, bottom 4 holes open.' },
+            '8':  { swara: 'dha', name: 'Komal Dha (b6)', holes6: [1, 0.5, 0, 0, 0, 0], holes7: [1, 0.5, 0, 0, 0, 0, 0], octave: 'Mid', breath: 'Half-open the 2nd hole with left middle finger.' },
+            '9':  { swara: 'Dha', name: 'Shuddha Dha (6)', holes6: [1, 0, 0, 0, 0, 0], holes7: [1, 0, 0, 0, 0, 0, 0], octave: 'Mid', breath: 'Top 1st hole closed, bottom 5 open.' },
+            '10': { swara: 'ni', name: 'Komal Ni (b7)', holes6: [0.5, 0, 0, 0, 0, 0], holes7: [0.5, 0, 0, 0, 0, 0, 0], octave: 'Mid', breath: 'Half-open the 1st (top) hole with focused airflow.' },
+            '11': { swara: 'Ni', name: 'Shuddha Ni (7)', holes6: [0, 0, 0, 0, 0, 0], holes7: [0, 0, 0, 0, 0, 0, 0], octave: 'Mid', breath: 'All holes open! On a G Bass bansuri (Sa = D), all open plays C# (Ni).' },
+            '12': { swara: "Sa'", name: 'Tar Sa (Octave)', holes6: [1, 1, 1, 1, 1, 1], holes7: [1, 1, 1, 1, 1, 1, 0], octave: 'Tar (High)', breath: 'All 6 holes closed with faster overblown air for upper octave Sa\' (or vent top hole [0,1,1,1,1,1]).' },
+            '13': { swara: "re'", name: 'Tar Komal Re (b9)', holes6: [1, 1, 1, 1, 1, 0.5], holes7: [1, 1, 1, 1, 1, 0.5, 0], octave: 'Tar (High)', breath: 'Upper octave: half-open 6th hole with focused high-register air.' },
+            '14': { swara: "Re'", name: 'Tar Re (9th)', holes6: [1, 1, 1, 1, 1, 0], holes7: [1, 1, 1, 1, 1, 0, 0], octave: 'Tar (High)', breath: 'Upper octave: top 5 holes closed, 6th hole open.' },
+            '15': { swara: "ga'", name: 'Tar Komal Ga (#9 / b10)', holes6: [1, 1, 1, 1, 0.5, 0], holes7: [1, 1, 1, 1, 0.5, 0, 0], octave: 'Tar (High)', breath: 'Upper octave: half-open 5th hole with focused high-register air.' },
+            '16': { swara: "Ga'", name: 'Tar Ga (10th)', holes6: [1, 1, 1, 1, 0, 0], holes7: [1, 1, 1, 1, 0, 0, 0], octave: 'Tar (High)', breath: 'Upper octave: top 4 holes closed, brisk airstream.' },
+            '17': { swara: "ma'", name: 'Tar Shuddha Ma (11th)', holes6: [1, 1, 1, 0, 0, 0], holes7: [1, 1, 1, 0, 0, 0, 0], octave: 'Tar (High)', breath: 'Upper octave: top 3 holes closed, brisk airstream.' },
+            '18': { swara: "Ma'", name: 'Tar Tivra Ma (#11)', holes6: [1, 1, 0.5, 0, 0, 0], holes7: [1, 1, 0.5, 0, 0, 0, 0], octave: 'Tar (High)', breath: 'Upper octave: half-open 3rd hole with brisk airstream.' },
+            '19': { swara: "Pa'", name: 'Tar Pa (12th)', holes6: [1, 1, 0, 0, 0, 0], holes7: [1, 1, 0, 0, 0, 0, 0], octave: 'Tar (High)', breath: 'Upper octave: top 2 holes closed, brisk airstream.' },
+            '20': { swara: "dha'", name: 'Tar Komal Dha (b13)', holes6: [1, 0.5, 0, 0, 0, 0], holes7: [1, 0.5, 0, 0, 0, 0, 0], octave: 'Tar (High)', breath: 'Upper octave: half-open 2nd hole with brisk airstream.' },
+            '21': { swara: "Dha'", name: 'Tar Dha (13th)', holes6: [1, 0, 0, 0, 0, 0], holes7: [1, 0, 0, 0, 0, 0, 0], octave: 'Tar (High)', breath: 'Upper octave: top 1st hole closed, brisk airstream.' }
+        };
+
+        // Library 1: Hindustani Thaats, Western Scales & Modes
+        const SCALES_LIBRARY = {
+            bilawal: {
+                title: 'Bilawal Thaat (Major / Ionian)',
+                type: 'Scale / Thaat',
+                description: 'All natural (Shuddha) swaras. Equivalent to the Western Major scale.',
+                intervals: [0, 2, 4, 5, 7, 9, 11, 12]
+            },
+            kalyan: {
+                title: 'Kalyan Thaat / Yaman (Lydian)',
+                type: 'Scale / Thaat',
+                description: 'Features Tivra Ma (sharpened 4th) instead of Shuddha ma. Bright, serene character.',
+                intervals: [0, 2, 4, 6, 7, 9, 11, 12]
+            },
+            khamaj: {
+                title: 'Khamaj Thaat (Mixolydian)',
+                type: 'Scale / Thaat',
+                description: 'Uses Komal ni (flat 7th) in descent while major in ascent. Expressive and melodic.',
+                intervals: [0, 2, 4, 5, 7, 9, 10, 12]
+            },
+            kafi: {
+                title: 'Kafi Thaat (Dorian)',
+                type: 'Scale / Thaat',
+                description: 'Features Komal ga (b3) and Komal ni (b7). Warm, devotional, and semi-classical.',
+                intervals: [0, 2, 3, 5, 7, 9, 10, 12]
+            },
+            asavari: {
+                title: 'Asavari Thaat (Natural Minor / Aeolian)',
+                type: 'Scale / Thaat',
+                description: 'Uses Komal ga (b3), Komal dha (b6), and Komal ni (b7). Equivalent to Natural Minor.',
+                intervals: [0, 2, 3, 5, 7, 8, 10, 12]
+            },
+            bhairavi: {
+                title: 'Bhairavi Thaat (Phrygian)',
+                type: 'Scale / Thaat',
+                description: 'Four komal swaras: re (b2), ga (b3), dha (b6), ni (b7). Deeply expressive and grounding.',
+                intervals: [0, 1, 3, 5, 7, 8, 10, 12]
+            },
+            bhairav: {
+                title: 'Bhairav Thaat (Double Harmonic Major)',
+                type: 'Scale / Thaat',
+                description: 'Features Komal re (b2) and Komal dha (b6) with major 3rd (Ga) and major 7th (Ni).',
+                intervals: [0, 1, 4, 5, 7, 8, 11, 12]
+            },
+            poorvi: {
+                title: 'Poorvi Thaat',
+                type: 'Scale / Thaat',
+                description: 'Combines Komal re (b2), Tivra Ma (#4), and Komal dha (b6). Contemplative dusk feel.',
+                intervals: [0, 1, 4, 6, 7, 8, 11, 12]
+            },
+            marwa: {
+                title: 'Marwa Thaat',
+                type: 'Scale / Thaat',
+                description: 'Features Komal re (b2) and Tivra Ma (#4) with Shuddha Dha (6), often omitting Pa.',
+                intervals: [0, 1, 4, 6, 9, 11, 12]
+            },
+            todi: {
+                title: 'Todi Thaat',
+                type: 'Scale / Thaat',
+                description: 'Intricate scale with Komal re (b2), Komal ga (b3), Tivra Ma (#4), and Komal dha (b6).',
+                intervals: [0, 1, 3, 6, 7, 8, 11, 12]
+            },
+            western_major: {
+                title: 'Western Major (Ionian)',
+                type: 'Western Scale',
+                description: 'Whole-Whole-Half-Whole-Whole-Whole-Half (W-W-H-W-W-W-H). Bright and resolved.',
+                intervals: [0, 2, 4, 5, 7, 9, 11, 12]
+            },
+            western_nat_minor: {
+                title: 'Natural Minor (Aeolian)',
+                type: 'Western Scale',
+                description: 'W-H-W-W-H-W-W (1, 2, b3, 4, 5, b6, b7). Lyrical and introspective minor scale.',
+                intervals: [0, 2, 3, 5, 7, 8, 10, 12]
+            },
+            western_harm_minor: {
+                title: 'Harmonic Minor',
+                type: 'Western Scale',
+                description: 'Natural minor with a raised 7th (1, 2, b3, 4, 5, b6, 7), creating a leading-tone pull.',
+                intervals: [0, 2, 3, 5, 7, 8, 11, 12]
+            },
+            western_mel_minor: {
+                title: 'Melodic Minor (Jazz Minor)',
+                type: 'Western Scale',
+                description: '1, 2, b3, 4, 5, 6, 7. Smooth minor third paired with major 6th and major 7th.',
+                intervals: [0, 2, 3, 5, 7, 9, 11, 12]
+            },
+            western_dorian: {
+                title: 'Dorian Mode',
+                type: 'Western Mode',
+                description: 'Minor mode with a raised 6th (1, 2, b3, 4, 5, 6, b7). Popular in jazz, folk, and fusion.',
+                intervals: [0, 2, 3, 5, 7, 9, 10, 12]
+            },
+            western_phrygian: {
+                title: 'Phrygian Mode',
+                type: 'Western Mode',
+                description: '1, b2, b3, 4, 5, b6, b7. Spanish and middle-eastern color from the flat 2nd.',
+                intervals: [0, 1, 3, 5, 7, 8, 10, 12]
+            },
+            western_lydian: {
+                title: 'Lydian Mode',
+                type: 'Western Mode',
+                description: '1, 2, 3, #4, 5, 6, 7. Luminous, floating major mode with a raised 4th.',
+                intervals: [0, 2, 4, 6, 7, 9, 11, 12]
+            },
+            western_mixolydian: {
+                title: 'Mixolydian Mode',
+                type: 'Western Mode',
+                description: '1, 2, 3, 4, 5, 6, b7. Major third with a relaxed flat 7th.',
+                intervals: [0, 2, 4, 5, 7, 9, 10, 12]
+            },
+            western_locrian: {
+                title: 'Locrian Mode',
+                type: 'Western Mode',
+                description: '1, b2, b3, 4, b5, b6, b7. Tense diminished-tonic mode.',
+                intervals: [0, 1, 3, 5, 6, 8, 10, 12]
+            },
+            western_maj_pent: {
+                title: 'Major Pentatonic',
+                type: 'Pentatonic Scale',
+                description: 'Five-note major scale (1, 2, 3, 5, 6). Open, melodic, and foundational.',
+                intervals: [0, 2, 4, 7, 9, 12]
+            },
+            western_min_pent: {
+                title: 'Minor Pentatonic',
+                type: 'Pentatonic Scale',
+                description: 'Five-note minor scale (1, b3, 4, 5, b7). Expressive and versatile across styles.',
+                intervals: [0, 3, 5, 7, 10, 12]
+            },
+            western_blues: {
+                title: 'Blues Scale',
+                type: 'Blues / Pentatonic',
+                description: 'Minor pentatonic plus the #4 / b5 blue note (1, b3, 4, b5, 5, b7).',
+                intervals: [0, 3, 5, 6, 7, 10, 12]
+            },
+            western_whole_tone: {
+                title: 'Whole Tone Scale',
+                type: 'Symmetrical Scale',
+                description: 'Six whole steps (0, 2, 4, 6, 8, 10, 12) creating a dreamy, ambiguous sound.',
+                intervals: [0, 2, 4, 6, 8, 10, 12]
+            },
+            western_diminished: {
+                title: 'Half-Whole Diminished',
+                type: 'Symmetrical Scale',
+                description: 'Alternating half and whole steps (0, 1, 3, 4, 6, 7, 9, 10, 12).',
+                intervals: [0, 1, 3, 4, 6, 7, 9, 10, 12]
+            },
+            bhupali: {
+                title: 'Raga Bhupali / Major Pentatonic',
+                type: 'Pentatonic Scale',
+                description: 'Five notes: Sa, Re, Ga, Pa, Dha. Smooth, uplifting, and ideal for bansuri tone.',
+                intervals: [0, 2, 4, 7, 9, 12]
+            },
+            malkauns: {
+                title: 'Raga Malkauns / Minor Pentatonic (b6)',
+                type: 'Pentatonic Scale',
+                description: 'Five notes: Sa, ga, ma, dha, ni. Deep, meditative midnight raga scale.',
+                intervals: [0, 3, 5, 8, 10, 12]
+            },
+            durga: {
+                title: 'Raga Durga (Pentatonic)',
+                type: 'Pentatonic Scale',
+                description: 'Five notes: Sa, Re, ma, Pa, Dha. Bright, energetic pentatonic without Ga or Ni.',
+                intervals: [0, 2, 5, 7, 9, 12]
+            },
+            shivaranjani: {
+                title: 'Raga Shivaranjani',
+                type: 'Raga Scale',
+                description: 'Uses Komal ga (b3) and Komal dha (b6) with major 7th (Ni). Poignant and expressive.',
+                intervals: [0, 2, 3, 7, 8, 11, 12]
+            },
+            charukeshi: {
+                title: 'Raga Charukeshi',
+                type: 'Raga Scale',
+                description: 'Major scale with Komal dha (b6) and Komal ni (b7). Richly emotional.',
+                intervals: [0, 2, 4, 5, 7, 8, 10, 12]
+            },
+            kirwani: {
+                title: 'Raga Kirwani (Harmonic Minor)',
+                type: 'Raga Scale',
+                description: 'Equivalent to Harmonic Minor: Komal ga (b3), Komal dha (b6), and Shuddha Ni (7).',
+                intervals: [0, 2, 3, 5, 7, 8, 11, 12]
+            },
+            chromatic: {
+                title: 'Full Chromatic (All 12 Swaras)',
+                type: 'Chromatic',
+                description: 'Every semitone from Sa to Tar Sa, including all komal and tivra half-hole positions.',
+                intervals: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+            }
+        };
+
+        // Library 4: Full Raags (Extended Alap, Jor, Pakad, Aroha-Avaroha & Taan Passages)
+        // Each step can be:
+        //  - number (interval) => 1 beat block
+        //  - { interval, dur } => dur = 0.5 (short), 1 (normal), 2 (double hold), 4 (quadruple hold / nyasa)
+        //  - { rest: true, dur } => silence / breath pause in sequencer
+        const RAAGS_LIBRARY = {
+            yaman: {
+                title: 'Raag Yaman (Kalyan Thaat)',
+                type: 'Full Raag • Evening',
+                description: 'Thaat: Kalyan • Vadi: Ga • Samvadi: Ni • Varjya/Chalan: Nyasa on Ga, Pa, Sa; characteristic .Ni Re Ga ~ ~ and Ma (#4) ascent with held nyasa notes and breath pauses.',
+                intervals: [
+                    // Alap: low-register approach and long held Ga & Pa
+                    { interval: -2, dur: 0.5 }, { interval: -1, dur: 0.5 },
+                    { interval: 2, dur: 1 }, { interval: 4, dur: 4 }, { rest: true, dur: 1 },
+                    { interval: 2, dur: 0.5 }, { interval: 4, dur: 0.5 }, { interval: 6, dur: 1 }, { interval: 7, dur: 4 }, { rest: true, dur: 1 },
+                    // Pakad & Chalan: .Ni Re Ga, Re Ga Ma(Tivra) Pa, Ma Ga Re Sa
+                    { interval: -1, dur: 0.5 }, { interval: 2, dur: 0.5 }, { interval: 4, dur: 2 },
+                    { interval: 2, dur: 0.5 }, { interval: 4, dur: 0.5 }, { interval: 6, dur: 1 }, { interval: 7, dur: 2 },
+                    { interval: 6, dur: 0.5 }, { interval: 4, dur: 1 }, { interval: 2, dur: 1 }, { interval: 0, dur: 2 }, { rest: true, dur: 1 },
+                    // Jor expansion into Madhya & Tar Saptak with held Dha & Sa'
+                    { interval: -1, dur: 0.5 }, { interval: 2, dur: 0.5 }, { interval: 4, dur: 0.5 }, { interval: 6, dur: 0.5 },
+                    { interval: 7, dur: 1 }, { interval: 9, dur: 2 }, { interval: 7, dur: 1 },
+                    { interval: 6, dur: 0.5 }, { interval: 7, dur: 0.5 }, { interval: 9, dur: 0.5 }, { interval: 11, dur: 0.5 },
+                    { interval: 12, dur: 4 }, { rest: true, dur: 1 },
+                    // Upper-register movement and descending Nyasa cadence
+                    { interval: 11, dur: 0.5 }, { interval: 9, dur: 0.5 }, { interval: 12, dur: 1 }, { interval: 14, dur: 1 },
+                    { interval: 12, dur: 0.5 }, { interval: 11, dur: 0.5 }, { interval: 9, dur: 1 }, { interval: 7, dur: 2 },
+                    { interval: 6, dur: 0.5 }, { interval: 4, dur: 0.5 }, { interval: 6, dur: 0.5 }, { interval: 7, dur: 0.5 },
+                    { interval: 6, dur: 1 }, { interval: 4, dur: 2 }, { interval: 2, dur: 1 }, { interval: 0, dur: 4 }
+                ]
+            },
+            malkauns: {
+                title: 'Raag Malkauns (Bhairavi Thaat)',
+                type: 'Full Raag • Midnight',
+                description: 'Thaat: Bhairavi • Vadi: ma • Samvadi: Sa • Pentatonic (Sa ga ma dha ni, Re & Pa omitted): deliberate held ma and Sa with breath pauses and fast taans.',
+                intervals: [
+                    // Alap: .ni Sa ga ma with long held ma
+                    { interval: -2, dur: 0.5 }, { interval: -1, dur: 0.5 }, { interval: 0, dur: 1 },
+                    { interval: 3, dur: 1 }, { interval: 5, dur: 4 }, { rest: true, dur: 1 },
+                    // Pakad: ma dha ni dha ma, ga ma Sa
+                    { interval: 5, dur: 1 }, { interval: 8, dur: 1 }, { interval: 10, dur: 1 }, { interval: 8, dur: 1 }, { interval: 5, dur: 2 },
+                    { interval: 3, dur: 1 }, { interval: 5, dur: 1 }, { interval: 0, dur: 4 }, { rest: true, dur: 1 },
+                    // Ascent to Tar Sa and held dha / Sa'
+                    { interval: -2, dur: 0.5 }, { interval: 0, dur: 0.5 }, { interval: 3, dur: 0.5 }, { interval: 5, dur: 0.5 },
+                    { interval: 8, dur: 2 }, { interval: 10, dur: 1 }, { interval: 12, dur: 4 }, { rest: true, dur: 1 },
+                    // Taan & descent to ma and Sa
+                    { interval: 12, dur: 0.5 }, { interval: 10, dur: 0.5 }, { interval: 8, dur: 0.5 }, { interval: 10, dur: 0.5 },
+                    { interval: 8, dur: 0.5 }, { interval: 5, dur: 0.5 }, { interval: 3, dur: 0.5 }, { interval: 5, dur: 0.5 },
+                    { interval: 8, dur: 1 }, { interval: 5, dur: 2 }, { interval: 3, dur: 1 }, { interval: 0, dur: 4 }
+                ]
+            },
+            bageshree: {
+                title: 'Raag Bageshree (Kafi Thaat)',
+                type: 'Full Raag • Late Night',
+                description: 'Thaat: Kafi • Vadi: ma • Samvadi: Sa • Signature Dha -> ma -> ga descent, .Dha .ni Sa ga ma, and Pa used lightly in ascent without resting on Pa.',
+                intervals: [
+                    // Alap: .Dha .ni Sa ga ma with held ma
+                    { interval: -2, dur: 1 }, { interval: -1, dur: 0.5 }, { interval: 0, dur: 0.5 },
+                    { interval: 3, dur: 1 }, { interval: 5, dur: 4 }, { rest: true, dur: 1 },
+                    // Pakad: Dha ni(komal) Sa', Dha ma, ga Re Sa
+                    { interval: 9, dur: 1 }, { interval: 10, dur: 0.5 }, { interval: 12, dur: 1.5 },
+                    { interval: 9, dur: 1 }, { interval: 5, dur: 2 }, { interval: 3, dur: 1 }, { interval: 2, dur: 0.5 }, { interval: 0, dur: 2 }, { rest: true, dur: 1 },
+                    // Ascent through Pa lightly to Tar Sa
+                    { interval: -2, dur: 0.5 }, { interval: 0, dur: 0.5 }, { interval: 3, dur: 0.5 }, { interval: 5, dur: 0.5 },
+                    { interval: 7, dur: 0.5 }, { interval: 9, dur: 0.5 }, { interval: 10, dur: 1 }, { interval: 12, dur: 4 }, { rest: true, dur: 1 },
+                    // Characteristic Bageshree descent and resolution
+                    { interval: 12, dur: 0.5 }, { interval: 10, dur: 0.5 }, { interval: 9, dur: 1 }, { interval: 5, dur: 2 },
+                    { interval: 3, dur: 0.5 }, { interval: 5, dur: 0.5 }, { interval: 3, dur: 1 }, { interval: 2, dur: 1 }, { interval: 0, dur: 4 }
+                ]
+            },
+            darbari: {
+                title: 'Raag Darbari Kanada (Asavari Thaat)',
+                type: 'Full Raag • Late Night',
+                description: 'Thaat: Asavari • Vadi: Re • Samvadi: Pa • Majestic slow-moving phrasing around Re, komal ga, komal dha, and komal ni with long held notes.',
+                intervals: [
+                    // Alap: Re ga Re Sa, .Dha .ni Sa Re
+                    { interval: 2, dur: 2 }, { interval: 3, dur: 1 }, { interval: 2, dur: 1 }, { interval: 0, dur: 2 }, { rest: true, dur: 1 },
+                    { interval: -2, dur: 1 }, { interval: -1, dur: 0.5 }, { interval: 0, dur: 0.5 }, { interval: 2, dur: 4 }, { rest: true, dur: 1 },
+                    // Pakad: ga Re Sa, .Dha .ni Sa Re, ma Pa dha ni Dha Pa
+                    { interval: 3, dur: 1 }, { interval: 2, dur: 1 }, { interval: 0, dur: 2 },
+                    { interval: 5, dur: 1 }, { interval: 7, dur: 2 }, { interval: 8, dur: 1 }, { interval: 10, dur: 1 }, { interval: 8, dur: 1 }, { interval: 7, dur: 2 }, { rest: true, dur: 1 },
+                    // Upper expansion and stately return to Re & Sa
+                    { interval: 7, dur: 0.5 }, { interval: 8, dur: 0.5 }, { interval: 10, dur: 1 }, { interval: 12, dur: 2 },
+                    { interval: 10, dur: 0.5 }, { interval: 8, dur: 0.5 }, { interval: 7, dur: 1 }, { interval: 5, dur: 1 },
+                    { interval: 3, dur: 1 }, { interval: 2, dur: 2 }, { interval: 0, dur: 4 }
+                ]
+            },
+            kedar: {
+                title: 'Raag Kedar (Kalyan Thaat)',
+                type: 'Full Raag • Night',
+                description: 'Thaat: Kalyan • Vadi: ma • Samvadi: Pa • Signature Sa ma, ma Ga, Pa Dha Pa, ma(Tivra) Pa Dha Pa with held ma and Pa.',
+                intervals: [
+                    // Alap: Sa ma, ma Ga, Pa Dha Pa
+                    { interval: 0, dur: 1 }, { interval: 5, dur: 2 }, { interval: 5, dur: 0.5 }, { interval: 4, dur: 1.5 }, { rest: true, dur: 1 },
+                    { interval: 7, dur: 1 }, { interval: 9, dur: 1 }, { interval: 7, dur: 4 }, { rest: true, dur: 1 },
+                    // Pakad: Sa ma Pa Ma(Tivra) Pa Dha Pa, ma Re Sa
+                    { interval: 0, dur: 0.5 }, { interval: 5, dur: 1 }, { interval: 7, dur: 1 }, { interval: 6, dur: 0.5 }, { interval: 7, dur: 1 },
+                    { interval: 9, dur: 0.5 }, { interval: 7, dur: 2 }, { interval: 5, dur: 1 }, { interval: 2, dur: 1 }, { interval: 0, dur: 2 }, { rest: true, dur: 1 },
+                    // High register reach and cadence
+                    { interval: 5, dur: 0.5 }, { interval: 7, dur: 0.5 }, { interval: 9, dur: 1 }, { interval: 12, dur: 2 },
+                    { interval: 11, dur: 0.5 }, { interval: 9, dur: 0.5 }, { interval: 7, dur: 1 }, { interval: 6, dur: 0.5 }, { interval: 7, dur: 1 },
+                    { interval: 5, dur: 2 }, { interval: 4, dur: 1 }, { interval: 2, dur: 1 }, { interval: 0, dur: 4 }
+                ]
+            },
+            bihag: {
+                title: 'Raag Bihag (Bilawal Thaat)',
+                type: 'Full Raag • Night',
+                description: 'Thaat: Bilawal • Vadi: Ga • Samvadi: Ni • Signature .Ni Ga ma Pa Ni Sa\', Tivra Ma touch in descent, and bright held Ga & Ni.',
+                intervals: [
+                    // Alap: .Ni Ga ma Pa, Ga ma Ga Re Sa
+                    { interval: -1, dur: 0.5 }, { interval: 4, dur: 1 }, { interval: 5, dur: 1 }, { interval: 7, dur: 2 },
+                    { interval: 4, dur: 1 }, { interval: 5, dur: 0.5 }, { interval: 4, dur: 1.5 }, { interval: 2, dur: 1 }, { interval: 0, dur: 2 }, { rest: true, dur: 1 },
+                    // Pakad: Ga ma Pa Ni Sa', Ni Pa, ma(Tivra) Pa Ga
+                    { interval: 4, dur: 0.5 }, { interval: 5, dur: 0.5 }, { interval: 7, dur: 1 }, { interval: 11, dur: 1 }, { interval: 12, dur: 2 },
+                    { interval: 11, dur: 1 }, { interval: 7, dur: 1 }, { interval: 6, dur: 0.5 }, { interval: 7, dur: 0.5 }, { interval: 4, dur: 4 }, { rest: true, dur: 1 },
+                    // Ascent & descent with held notes
+                    { interval: 0, dur: 0.5 }, { interval: 4, dur: 0.5 }, { interval: 5, dur: 0.5 }, { interval: 7, dur: 0.5 },
+                    { interval: 11, dur: 1 }, { interval: 12, dur: 2 }, { interval: 11, dur: 0.5 }, { interval: 9, dur: 0.5 },
+                    { interval: 7, dur: 1 }, { interval: 5, dur: 1 }, { interval: 4, dur: 2 }, { interval: 2, dur: 1 }, { interval: 0, dur: 4 }
+                ]
+            },
+            marwa: {
+                title: 'Raag Marwa (Marwa Thaat)',
+                type: 'Full Raag • Sunset',
+                description: 'Thaat: Marwa • Vadi: Dha • Samvadi: Re • Komal re (b2), Tivra Ma (#4), Shuddha Dha (6), Pa omitted; poised sunset holds on Dha and komal re.',
+                intervals: [
+                    // Alap: .Ni re Ma Dha, Dha Ma Ga re Sa
+                    { interval: -1, dur: 0.5 }, { interval: 1, dur: 1.5 }, { interval: 6, dur: 1 }, { interval: 9, dur: 4 }, { rest: true, dur: 1 },
+                    { interval: 9, dur: 1 }, { interval: 6, dur: 1 }, { interval: 4, dur: 1 }, { interval: 1, dur: 2 }, { interval: 0, dur: 2 }, { rest: true, dur: 1 },
+                    // Pakad: re Ga Ma Dha Ni Dha, Ma Ga re Sa
+                    { interval: 1, dur: 0.5 }, { interval: 4, dur: 1 }, { interval: 6, dur: 1 }, { interval: 9, dur: 2 }, { interval: 11, dur: 1 }, { interval: 9, dur: 2 },
+                    { interval: 6, dur: 0.5 }, { interval: 4, dur: 0.5 }, { interval: 1, dur: 2 }, { interval: 0, dur: 4 }, { rest: true, dur: 1 },
+                    // Upper movement & sunset resolution
+                    { interval: 1, dur: 0.5 }, { interval: 4, dur: 0.5 }, { interval: 6, dur: 0.5 }, { interval: 9, dur: 0.5 },
+                    { interval: 11, dur: 1 }, { interval: 12, dur: 2 }, { interval: 11, dur: 0.5 }, { interval: 9, dur: 0.5 },
+                    { interval: 6, dur: 1 }, { interval: 4, dur: 1 }, { interval: 1, dur: 2 }, { interval: 0, dur: 4 }
+                ]
+            },
+            poorvi: {
+                title: 'Raag Poorvi (Poorvi Thaat)',
+                type: 'Full Raag • Dusk',
+                description: 'Thaat: Poorvi • Vadi: Ga • Samvadi: Ni • Komal re & komal dha, both ma (shuddha in descent, tivra in ascent), with held Ga and dha.',
+                intervals: [
+                    // Alap: .Ni re Ga Ma Pa, dha Pa Ma Ga
+                    { interval: -1, dur: 0.5 }, { interval: 1, dur: 1 }, { interval: 4, dur: 2 }, { interval: 6, dur: 1 }, { interval: 7, dur: 2 }, { rest: true, dur: 1 },
+                    { interval: 8, dur: 1.5 }, { interval: 7, dur: 1 }, { interval: 6, dur: 0.5 }, { interval: 4, dur: 4 }, { rest: true, dur: 1 },
+                    // Pakad: Ga Ma Pa dha Pa, ma(shuddha) Ga re Sa
+                    { interval: 4, dur: 0.5 }, { interval: 6, dur: 1 }, { interval: 7, dur: 1 }, { interval: 8, dur: 2 }, { interval: 7, dur: 1 },
+                    { interval: 5, dur: 0.5 }, { interval: 4, dur: 1 }, { interval: 1, dur: 1.5 }, { interval: 0, dur: 2 }, { rest: true, dur: 1 },
+                    // Upper octave & twilight cadence
+                    { interval: 1, dur: 0.5 }, { interval: 4, dur: 0.5 }, { interval: 6, dur: 0.5 }, { interval: 7, dur: 0.5 },
+                    { interval: 8, dur: 1 }, { interval: 11, dur: 1 }, { interval: 12, dur: 3 }, { interval: 11, dur: 0.5 }, { interval: 8, dur: 0.5 },
+                    { interval: 7, dur: 1 }, { interval: 5, dur: 0.5 }, { interval: 4, dur: 1.5 }, { interval: 1, dur: 1 }, { interval: 0, dur: 4 }
+                ]
+            },
+            shree: {
+                title: 'Raag Shree (Poorvi Thaat)',
+                type: 'Full Raag • Evening',
+                description: 'Thaat: Poorvi • Vadi: re • Samvadi: Pa • Komal re & komal dha, Tivra Ma, with signature re Pa, Pa dha Pa, and long held re & Pa.',
+                intervals: [
+                    // Alap: Sa re Pa, Pa dha Pa Ma Ga re
+                    { interval: 0, dur: 0.5 }, { interval: 1, dur: 2 }, { interval: 7, dur: 4 }, { rest: true, dur: 1 },
+                    { interval: 7, dur: 1 }, { interval: 8, dur: 1 }, { interval: 7, dur: 1 }, { interval: 6, dur: 0.5 }, { interval: 4, dur: 0.5 }, { interval: 1, dur: 2 }, { rest: true, dur: 1 },
+                    // Pakad: re Pa dha Ni Sa', dha Pa Ma Ga re Sa
+                    { interval: 1, dur: 1 }, { interval: 7, dur: 2 }, { interval: 8, dur: 1 }, { interval: 11, dur: 1 }, { interval: 12, dur: 2 },
+                    { interval: 8, dur: 1 }, { interval: 7, dur: 1 }, { interval: 6, dur: 0.5 }, { interval: 4, dur: 0.5 }, { interval: 1, dur: 2 }, { interval: 0, dur: 4 }, { rest: true, dur: 1 },
+                    // Final evening repose
+                    { interval: 1, dur: 1 }, { interval: 7, dur: 2 }, { interval: 6, dur: 0.5 }, { interval: 4, dur: 0.5 }, { interval: 1, dur: 2 }, { interval: 0, dur: 4 }
+                ]
+            },
+            bhupali: {
+                title: 'Raag Bhupali (Kalyan Thaat)',
+                type: 'Full Raag • Evening',
+                description: 'Thaat: Kalyan • Vadi: Ga • Samvadi: Dha • Pentatonic (Sa Re Ga Pa Dha, ma & Ni omitted): clean held Ga and Dha with lyrical intervals.',
+                intervals: [
+                    // Alap: Sa Re Ga, Pa Ga, Re Sa
+                    { interval: 0, dur: 1 }, { interval: 2, dur: 1 }, { interval: 4, dur: 4 }, { rest: true, dur: 1 },
+                    { interval: 7, dur: 1.5 }, { interval: 4, dur: 2 }, { interval: 2, dur: 1 }, { interval: 0, dur: 2 }, { rest: true, dur: 1 },
+                    // Pakad: Ga Re Sa, .Dha Sa Re Ga, Pa Dha Sa'
+                    { interval: 4, dur: 1 }, { interval: 2, dur: 1 }, { interval: 0, dur: 1.5 },
+                    { interval: -2, dur: 0.5 }, { interval: 0, dur: 0.5 }, { interval: 2, dur: 0.5 }, { interval: 4, dur: 1.5 },
+                    { interval: 7, dur: 1 }, { interval: 9, dur: 2 }, { interval: 12, dur: 4 }, { rest: true, dur: 1 },
+                    // Taan & descent
+                    { interval: 12, dur: 0.5 }, { interval: 9, dur: 0.5 }, { interval: 7, dur: 0.5 }, { interval: 9, dur: 0.5 },
+                    { interval: 7, dur: 0.5 }, { interval: 4, dur: 0.5 }, { interval: 2, dur: 0.5 }, { interval: 4, dur: 0.5 },
+                    { interval: 2, dur: 1 }, { interval: 4, dur: 2 }, { interval: 2, dur: 1 }, { interval: 0, dur: 4 }
+                ]
+            },
+            bhairav: {
+                title: 'Raag Bhairav (Bhairav Thaat)',
+                type: 'Full Raag • Dawn',
+                description: 'Thaat: Bhairav • Vadi: Dha • Samvadi: Re • Komal re (b2) & komal dha (b6) with characteristic Ga ma dha Pa, dha Pa, Ga ma re Sa.',
+                intervals: [
+                    // Alap: Sa re Ga ma Pa, dha Pa
+                    { interval: 0, dur: 1 }, { interval: 1, dur: 1.5 }, { interval: 4, dur: 1 }, { interval: 5, dur: 1 }, { interval: 7, dur: 2 },
+                    { interval: 8, dur: 1.5 }, { interval: 7, dur: 4 }, { rest: true, dur: 1 },
+                    // Pakad: Ga ma dha Pa, ma Ga re Sa
+                    { interval: 4, dur: 0.5 }, { interval: 5, dur: 1 }, { interval: 8, dur: 1.5 }, { interval: 7, dur: 2 },
+                    { interval: 5, dur: 0.5 }, { interval: 4, dur: 1 }, { interval: 1, dur: 1.5 }, { interval: 0, dur: 4 }, { rest: true, dur: 1 },
+                    // Upper expansion & dawn cadence
+                    { interval: 0, dur: 0.5 }, { interval: 1, dur: 0.5 }, { interval: 4, dur: 0.5 }, { interval: 5, dur: 0.5 },
+                    { interval: 7, dur: 1 }, { interval: 8, dur: 2 }, { interval: 11, dur: 1 }, { interval: 12, dur: 4 },
+                    { interval: 11, dur: 0.5 }, { interval: 8, dur: 0.5 }, { interval: 7, dur: 1 }, { interval: 5, dur: 0.5 },
+                    { interval: 4, dur: 1 }, { interval: 1, dur: 1.5 }, { interval: 0, dur: 4 }
+                ]
+            },
+            ahir_bhairav: {
+                title: 'Raag Ahir Bhairav (Bhairav / Khamaj blend)',
+                type: 'Full Raag • Morning',
+                description: 'Thaat: Bhairav • Vadi: ma • Samvadi: Sa • Komal re, Shuddha Dha (6), and komal ni (b7); morning phrasing with held ma and Sa.',
+                intervals: [
+                    // Alap: Sa re Ga ma Pa, ma Ga re Sa
+                    { interval: 0, dur: 1 }, { interval: 1, dur: 1 }, { interval: 4, dur: 1 }, { interval: 5, dur: 4 }, { rest: true, dur: 1 },
+                    { interval: 5, dur: 0.5 }, { interval: 4, dur: 1 }, { interval: 1, dur: 1 }, { interval: 0, dur: 2 }, { rest: true, dur: 1 },
+                    // Pakad: ma Pa Dha ni Dha Pa, ma Ga re Sa
+                    { interval: 5, dur: 1 }, { interval: 7, dur: 1 }, { interval: 9, dur: 1 }, { interval: 10, dur: 1 }, { interval: 9, dur: 1 }, { interval: 7, dur: 2 },
+                    { interval: 5, dur: 1 }, { interval: 4, dur: 1 }, { interval: 1, dur: 1 }, { interval: 0, dur: 4 }, { rest: true, dur: 1 },
+                    // Upper & lower cadence
+                    { interval: 1, dur: 0.5 }, { interval: 4, dur: 0.5 }, { interval: 5, dur: 0.5 }, { interval: 7, dur: 0.5 },
+                    { interval: 9, dur: 1 }, { interval: 10, dur: 1 }, { interval: 12, dur: 3 }, { interval: 10, dur: 0.5 }, { interval: 9, dur: 0.5 },
+                    { interval: 7, dur: 1 }, { interval: 5, dur: 2 }, { interval: 4, dur: 1 }, { interval: 1, dur: 1 }, { interval: 0, dur: 4 }
+                ]
+            },
+            lalit: {
+                title: 'Raag Lalit (Poorvi Thaat)',
+                type: 'Full Raag • Dawn',
+                description: 'Thaat: Poorvi • Vadi: ma • Samvadi: Sa • Komal re, komal dha, both ma (Shuddha ma & Tivra Ma), Pa omitted; tender held ma and dha.',
+                intervals: [
+                    // Alap: .Ni re Ga ma Ma ma, dha Ma Ga re Sa
+                    { interval: -1, dur: 0.5 }, { interval: 1, dur: 1 }, { interval: 4, dur: 1 }, { interval: 5, dur: 2 }, { interval: 6, dur: 0.5 }, { interval: 5, dur: 2 }, { rest: true, dur: 1 },
+                    { interval: 8, dur: 2 }, { interval: 6, dur: 1 }, { interval: 4, dur: 1 }, { interval: 1, dur: 1.5 }, { interval: 0, dur: 2 }, { rest: true, dur: 1 },
+                    // Pakad: Ga ma Ma dha Ni Sa', dha Ma Ga re Sa
+                    { interval: 4, dur: 0.5 }, { interval: 5, dur: 0.5 }, { interval: 6, dur: 1 }, { interval: 8, dur: 1.5 }, { interval: 11, dur: 0.5 }, { interval: 12, dur: 3 },
+                    { interval: 8, dur: 1.5 }, { interval: 6, dur: 1 }, { interval: 4, dur: 1 }, { interval: 1, dur: 1 }, { interval: 0, dur: 4 }
+                ]
+            },
+            todi: {
+                title: 'Raag Todi (Todi Thaat)',
+                type: 'Full Raag • Late Morning',
+                description: 'Thaat: Todi • Vadi: Dha • Samvadi: ga • Komal re, komal ga, Tivra Ma, komal dha, Shuddha Ni; contemplative holds on komal ga and Dha.',
+                intervals: [
+                    // Alap: Sa re ga Ma Dha, Dha Ma ga re Sa
+                    { interval: 0, dur: 1 }, { interval: 1, dur: 1 }, { interval: 3, dur: 2 }, { interval: 6, dur: 1 }, { interval: 8, dur: 4 }, { rest: true, dur: 1 },
+                    { interval: 8, dur: 1 }, { interval: 6, dur: 1 }, { interval: 3, dur: 2 }, { interval: 1, dur: 1 }, { interval: 0, dur: 2 }, { rest: true, dur: 1 },
+                    // Pakad: ga Ma Dha Ni Dha, Ma ga re Sa
+                    { interval: 3, dur: 1 }, { interval: 6, dur: 1 }, { interval: 8, dur: 2 }, { interval: 11, dur: 1 }, { interval: 8, dur: 2 },
+                    { interval: 6, dur: 0.5 }, { interval: 3, dur: 1.5 }, { interval: 1, dur: 1 }, { interval: 0, dur: 4 }, { rest: true, dur: 1 },
+                    // High reach & resolution
+                    { interval: 1, dur: 0.5 }, { interval: 3, dur: 0.5 }, { interval: 6, dur: 0.5 }, { interval: 8, dur: 0.5 },
+                    { interval: 11, dur: 1 }, { interval: 12, dur: 3 }, { interval: 11, dur: 0.5 }, { interval: 8, dur: 0.5 },
+                    { interval: 6, dur: 1 }, { interval: 3, dur: 2 }, { interval: 1, dur: 1 }, { interval: 0, dur: 4 }
+                ]
+            },
+            bilaval: {
+                title: 'Raag Alhaiya Bilawal (Bilawal Thaat)',
+                type: 'Full Raag • Morning',
+                description: 'Thaat: Bilawal • Vadi: Dha • Samvadi: Ga • Bright shuddha scale with Ni-Dha-Pa and Ga-Re-Sa motifs, held Dha, and buoyant phrasing.',
+                intervals: [
+                    // Alap: Ga Re Ga Pa, ma Ga, Re Sa
+                    { interval: 4, dur: 1 }, { interval: 2, dur: 0.5 }, { interval: 4, dur: 1 }, { interval: 7, dur: 2 },
+                    { interval: 5, dur: 0.5 }, { interval: 4, dur: 1.5 }, { interval: 2, dur: 1 }, { interval: 0, dur: 2 }, { rest: true, dur: 1 },
+                    // Pakad: Ga ma Pa Dha, Ni Dha Pa, Ga Re Sa
+                    { interval: 4, dur: 0.5 }, { interval: 5, dur: 0.5 }, { interval: 7, dur: 1 }, { interval: 9, dur: 4 }, { rest: true, dur: 1 },
+                    { interval: 11, dur: 0.5 }, { interval: 9, dur: 0.5 }, { interval: 7, dur: 1.5 }, { interval: 4, dur: 1 }, { interval: 2, dur: 1 }, { interval: 0, dur: 4 }
+                ]
+            },
+            vrindavani_sarang: {
+                title: 'Raag Vrindavani Sarang (Kafi Thaat)',
+                type: 'Full Raag • Midday',
+                description: 'Thaat: Kafi • Vadi: Re • Samvadi: Pa • Sa Re ma Pa Ni Sa\' ascending, Sa\' ni Pa ma Re Sa descending; crisp Re-ma-Pa motifs and held Pa.',
+                intervals: [
+                    // Alap: .Ni Sa Re ma Pa, ma Re Sa
+                    { interval: -1, dur: 0.5 }, { interval: 0, dur: 0.5 }, { interval: 2, dur: 1 }, { interval: 5, dur: 1 }, { interval: 7, dur: 4 }, { rest: true, dur: 1 },
+                    { interval: 5, dur: 0.5 }, { interval: 2, dur: 1.5 }, { interval: 0, dur: 2 }, { rest: true, dur: 1 },
+                    // Pakad: Re ma Pa Ni Sa', ni Pa ma Re Sa
+                    { interval: 2, dur: 0.5 }, { interval: 5, dur: 1 }, { interval: 7, dur: 1 }, { interval: 11, dur: 1 }, { interval: 12, dur: 3 },
+                    { interval: 10, dur: 0.5 }, { interval: 7, dur: 1.5 }, { interval: 5, dur: 1 }, { interval: 2, dur: 1.5 }, { interval: 0, dur: 4 }
+                ]
+            },
+            desh: {
+                title: 'Raag Desh (Khamaj Thaat)',
+                type: 'Full Raag • Rain / Evening',
+                description: 'Thaat: Khamaj • Vadi: Re • Samvadi: Pa • Signature Re ma Pa Ni Sa\', ni Dha Pa, ma Ga Re Sa; expressive holds on Pa and Re.',
+                intervals: [
+                    // Alap: Sa Re ma Pa, ma Ga Re, .Dha .Ni Sa Re
+                    { interval: 0, dur: 0.5 }, { interval: 2, dur: 1 }, { interval: 5, dur: 1 }, { interval: 7, dur: 4 }, { rest: true, dur: 1 },
+                    { interval: 5, dur: 0.5 }, { interval: 4, dur: 1 }, { interval: 2, dur: 2 }, { interval: -2, dur: 0.5 }, { interval: -1, dur: 0.5 }, { interval: 0, dur: 0.5 }, { interval: 2, dur: 2 }, { rest: true, dur: 1 },
+                    // Pakad & descent with komal ni
+                    { interval: 2, dur: 0.5 }, { interval: 5, dur: 0.5 }, { interval: 7, dur: 1 }, { interval: 11, dur: 1 }, { interval: 12, dur: 3 },
+                    { interval: 10, dur: 1 }, { interval: 9, dur: 1 }, { interval: 7, dur: 2 }, { interval: 5, dur: 1 }, { interval: 4, dur: 1 }, { interval: 2, dur: 1 }, { interval: 0, dur: 4 }
+                ]
+            },
+            khamaj: {
+                title: 'Raag Khamaj (Khamaj Thaat)',
+                type: 'Full Raag • Evening',
+                description: 'Thaat: Khamaj • Vadi: Ga • Samvadi: Ni • Shuddha Ni ascending, komal ni descending; signature Ga ma Pa Dha ni Dha Pa, ma Ga Re Sa.',
+                intervals: [
+                    // Alap: .Ni Sa Ga ma Pa, Dha ni Dha Pa
+                    { interval: -1, dur: 0.5 }, { interval: 0, dur: 0.5 }, { interval: 4, dur: 1.5 }, { interval: 5, dur: 1 }, { interval: 7, dur: 3 }, { rest: true, dur: 1 },
+                    { interval: 9, dur: 1 }, { interval: 10, dur: 1 }, { interval: 9, dur: 1 }, { interval: 7, dur: 4 }, { rest: true, dur: 1 },
+                    // Pakad & evening cadence
+                    { interval: 4, dur: 0.5 }, { interval: 5, dur: 0.5 }, { interval: 7, dur: 1 }, { interval: 11, dur: 1 }, { interval: 12, dur: 2 },
+                    { interval: 10, dur: 1 }, { interval: 9, dur: 1 }, { interval: 7, dur: 1 }, { interval: 5, dur: 1 }, { interval: 4, dur: 2 }, { interval: 2, dur: 1 }, { interval: 0, dur: 4 }
+                ]
+            },
+            bhairavi: {
+                title: 'Raag Bhairavi (Bhairavi Thaat)',
+                type: 'Full Raag • Dawn / Any Time',
+                description: 'Thaat: Bhairavi • Vadi: ma • Samvadi: Sa • All four komal swaras (re, ga, dha, ni) with deep held notes, breath pauses, and flowing runs.',
+                intervals: [
+                    // Alap: Sa re ga ma Pa, dha Pa, ga ma re Sa
+                    { interval: 0, dur: 1 }, { interval: 1, dur: 1 }, { interval: 3, dur: 1.5 }, { interval: 5, dur: 2 }, { interval: 7, dur: 3 }, { rest: true, dur: 1 },
+                    { interval: 8, dur: 1.5 }, { interval: 7, dur: 2 }, { interval: 3, dur: 0.5 }, { interval: 5, dur: 0.5 }, { interval: 1, dur: 1.5 }, { interval: 0, dur: 2 }, { rest: true, dur: 1 },
+                    // Upper & descending phrases
+                    { interval: 1, dur: 0.5 }, { interval: 3, dur: 0.5 }, { interval: 5, dur: 0.5 }, { interval: 7, dur: 0.5 },
+                    { interval: 8, dur: 1 }, { interval: 10, dur: 1 }, { interval: 12, dur: 4 },
+                    { interval: 10, dur: 0.5 }, { interval: 8, dur: 0.5 }, { interval: 7, dur: 1 }, { interval: 5, dur: 1 }, { interval: 3, dur: 1.5 }, { interval: 1, dur: 1 }, { interval: 0, dur: 4 }
+                ]
+            },
+            kirwani: {
+                title: 'Raag Kirwani (Harmonic Minor)',
+                type: 'Full Raag • Evening',
+                description: 'Thaat: Kirwani / Harmonic Minor • Vadi: Pa • Samvadi: Sa • Komal ga & komal dha with Shuddha Ni; expressive holds on Pa and komal dha.',
+                intervals: [
+                    // Alap: Sa Re ga ma Pa dha Ni Sa'
+                    { interval: 0, dur: 1 }, { interval: 2, dur: 1 }, { interval: 3, dur: 1.5 }, { interval: 5, dur: 1 }, { interval: 7, dur: 4 }, { rest: true, dur: 1 },
+                    { interval: 8, dur: 2 }, { interval: 11, dur: 1 }, { interval: 12, dur: 3 }, { rest: true, dur: 1 },
+                    // Pakad & descent
+                    { interval: 11, dur: 0.5 }, { interval: 8, dur: 1.5 }, { interval: 7, dur: 2 }, { interval: 5, dur: 1 }, { interval: 3, dur: 1.5 }, { interval: 2, dur: 1 }, { interval: 0, dur: 4 }
+                ]
+            },
+            hansa_dhwani: {
+                title: 'Raag Hansadhwani (Bilawal Thaat)',
+                type: 'Full Raag • Auspicious',
+                description: 'Thaat: Bilawal • Vadi: Sa • Samvadi: Pa • Pentatonic (Sa Re Ga Pa Ni, ma & Dha omitted); buoyant holds on Ga, Pa, and Tar Sa\'.',
+                intervals: [
+                    // Alap & Pakad
+                    { interval: 0, dur: 1 }, { interval: 2, dur: 1 }, { interval: 4, dur: 2 }, { interval: 7, dur: 4 }, { rest: true, dur: 1 },
+                    { interval: 4, dur: 0.5 }, { interval: 7, dur: 1 }, { interval: 11, dur: 1 }, { interval: 12, dur: 4 }, { rest: true, dur: 1 },
+                    // Taan & resolution
+                    { interval: 12, dur: 0.5 }, { interval: 11, dur: 0.5 }, { interval: 7, dur: 0.5 }, { interval: 4, dur: 0.5 },
+                    { interval: 2, dur: 0.5 }, { interval: 4, dur: 0.5 }, { interval: 7, dur: 1 }, { interval: 4, dur: 2 }, { interval: 2, dur: 1 }, { interval: 0, dur: 4 }
+                ]
+            },
+            madhuvanti: {
+                title: 'Raag Madhuvanti (Todi / Multani family)',
+                type: 'Full Raag • Late Afternoon',
+                description: 'Thaat: Todi / Multani • Vadi: Pa • Samvadi: Sa • Komal ga, Tivra Ma, Shuddha Dha, Shuddha Ni; poised late-afternoon holds on Pa and Dha.',
+                intervals: [
+                    // Alap & Pakad
+                    { interval: 0, dur: 1 }, { interval: 2, dur: 0.5 }, { interval: 3, dur: 1.5 }, { interval: 6, dur: 1 }, { interval: 7, dur: 4 }, { rest: true, dur: 1 },
+                    { interval: 6, dur: 0.5 }, { interval: 7, dur: 1 }, { interval: 9, dur: 2 }, { interval: 11, dur: 1 }, { interval: 12, dur: 3 }, { rest: true, dur: 1 },
+                    // Descent & cadence
+                    { interval: 11, dur: 0.5 }, { interval: 9, dur: 1 }, { interval: 7, dur: 2 }, { interval: 6, dur: 0.5 }, { interval: 3, dur: 1.5 }, { interval: 2, dur: 1 }, { interval: 0, dur: 4 }
+                ]
+            }
+        };
+
+        /**
+         * Normalizes any sequence entry into a sequencer step object:
+         * { interval: number|null, dur: number, rest: boolean, pillIndex: number }
+         */
+        function normalizeStepEntry(entry, pillIndex) {
+            if (typeof entry === 'object' && entry !== null) {
+                const isRest = Boolean(entry.rest);
+                const dur = typeof entry.dur === 'number' && entry.dur > 0 ? entry.dur : 1;
+                return {
+                    interval: isRest ? null : entry.interval,
+                    dur,
+                    rest: isRest,
+                    pillIndex
+                };
+            }
+            return {
+                interval: entry,
+                dur: 1,
+                rest: false,
+                pillIndex
+            };
+        }
+
+        function getItemIntervalsOnly(item) {
+            return (item.intervals || [])
+                .map(e => (typeof e === 'object' && e !== null ? (e.rest ? null : e.interval) : e))
+                .filter(v => typeof v === 'number');
+        }
+
+        // Library 2: Chords (Arpeggiated for monophonic flute)
+        const CHORDS_LIBRARY = {
+            major: {
+                title: 'Major Triad (Sa - Ga - Pa)',
+                type: 'Chord Arpeggio',
+                description: 'Root, Major 3rd, and Perfect 5th. Pure consonant triad.',
+                intervals: [0, 4, 7, 12]
+            },
+            minor: {
+                title: 'Minor Triad (Sa - ga - Pa)',
+                type: 'Chord Arpeggio',
+                description: 'Root, Minor 3rd (half-hole 2), and Perfect 5th.',
+                intervals: [0, 3, 7, 12]
+            },
+            sus2: {
+                title: 'Suspended 2nd (Sa - Re - Pa)',
+                type: 'Chord Arpeggio',
+                description: 'Open, airy suspended voicing using Shuddha Re.',
+                intervals: [0, 2, 7, 12]
+            },
+            sus4: {
+                title: 'Suspended 4th (Sa - ma - Pa)',
+                type: 'Chord Arpeggio',
+                description: 'Root, Shuddha Ma (half-hole 1), and Perfect 5th.',
+                intervals: [0, 5, 7, 12]
+            },
+            dim: {
+                title: 'Diminished Triad (Sa - ga - Ma)',
+                type: 'Chord Arpeggio',
+                description: 'Root, Minor 3rd (ga), and Diminished 5th / Tivra Ma.',
+                intervals: [0, 3, 6, 12]
+            },
+            aug: {
+                title: 'Augmented Triad (Sa - Ga - dha)',
+                type: 'Chord Arpeggio',
+                description: 'Symmetrical major-third stack: Sa, Shuddha Ga, and Komal Dha.',
+                intervals: [0, 4, 8, 12]
+            },
+            maj7: {
+                title: 'Major 7th (Sa - Ga - Pa - Ni)',
+                type: 'Chord Arpeggio',
+                description: 'Lush 4-note major seventh arpeggio.',
+                intervals: [0, 4, 7, 11, 12]
+            },
+            dom7: {
+                title: 'Dominant 7th (Sa - Ga - Pa - ni)',
+                type: 'Chord Arpeggio',
+                description: 'Major triad with Komal Ni (flat 7th).',
+                intervals: [0, 4, 7, 10, 12]
+            },
+            min7: {
+                title: 'Minor 7th (Sa - ga - Pa - ni)',
+                type: 'Chord Arpeggio',
+                description: 'Minor triad with Komal Ni.',
+                intervals: [0, 3, 7, 10, 12]
+            },
+            minMaj7: {
+                title: 'Minor Major 7th (Sa - ga - Pa - Ni)',
+                type: 'Chord Arpeggio',
+                description: 'Dramatic minor triad paired with Shuddha Ni.',
+                intervals: [0, 3, 7, 11, 12]
+            },
+            halfDim7: {
+                title: 'Half-Diminished / m7b5 (Sa - ga - Ma - ni)',
+                type: 'Chord Arpeggio',
+                description: 'Diminished triad with a minor 7th (1 - b3 - b5 - b7).',
+                intervals: [0, 3, 6, 10, 12]
+            },
+            dim7: {
+                title: 'Diminished 7th (Sa - ga - Ma - Dha)',
+                type: 'Chord Arpeggio',
+                description: 'Symmetrical stack of minor thirds (1 - b3 - b5 - bb7).',
+                intervals: [0, 3, 6, 9, 12]
+            },
+            add9: {
+                title: 'Major Add9 (Sa - Ga - Pa - Re\')',
+                type: 'Chord Arpeggio',
+                description: 'Major triad extended into Tar Saptak Re.',
+                intervals: [0, 4, 7, 12, 14]
+            },
+            dom9: {
+                title: 'Dominant 9th (Sa - Ga - Pa - ni - Re\')',
+                type: 'Extended Chord',
+                description: 'Dominant 7th extended with a natural 9th (1 - 3 - 5 - b7 - 9).',
+                intervals: [0, 4, 7, 10, 14]
+            },
+            maj9: {
+                title: 'Major 9th (Sa - Ga - Pa - Ni - Re\')',
+                type: 'Extended Chord',
+                description: 'Lush jazz major 7th with a natural 9th (1 - 3 - 5 - 7 - 9).',
+                intervals: [0, 4, 7, 11, 14]
+            },
+            min9: {
+                title: 'Minor 9th (Sa - ga - Pa - ni - Re\')',
+                type: 'Extended Chord',
+                description: 'Smooth minor 7th extended with a natural 9th (1 - b3 - 5 - b7 - 9).',
+                intervals: [0, 3, 7, 10, 14]
+            },
+            dom7b9: {
+                title: 'Dominant 7b9 (Sa - Ga - Pa - ni - re\')',
+                type: 'Altered Chord',
+                description: 'Tension-rich dominant 7th with a flat 9th (1 - 3 - 5 - b7 - b9).',
+                intervals: [0, 4, 7, 10, 13]
+            },
+            dom7sharp9: {
+                title: 'Dominant 7#9 (Sa - Ga - Pa - ni - ga\')',
+                type: 'Altered Chord',
+                description: 'Classic Hendrix / jazz altered voicing with a sharp 9th (1 - 3 - 5 - b7 - #9).',
+                intervals: [0, 4, 7, 10, 15]
+            },
+            maj7sharp11: {
+                title: 'Major 7#11 / Lydian (Sa - Ga - Pa - Ni - Ma\')',
+                type: 'Extended Chord',
+                description: 'Radiant Lydian major chord featuring the raised #11 (1 - 3 - 5 - 7 - #11).',
+                intervals: [0, 4, 7, 11, 18]
+            },
+            dom7sharp11: {
+                title: 'Lydian Dominant 7#11 (Sa - Ga - Pa - ni - Ma\')',
+                type: 'Extended Chord',
+                description: 'Dominant 7th paired with #11 (1 - 3 - 5 - b7 - #11).',
+                intervals: [0, 4, 7, 10, 18]
+            },
+            dom13: {
+                title: 'Dominant 13th (Sa - Ga - Pa - ni - Re\' - Dha\')',
+                type: 'Extended Chord',
+                description: 'Full jazz dominant 13th arpeggio (1 - 3 - 5 - b7 - 9 - 13).',
+                intervals: [0, 4, 7, 10, 14, 21]
+            },
+            dom7alt: {
+                title: 'Dominant 7 Altered (Sa - Ga - Ma - ni - re\' - dha\')',
+                type: 'Altered Chord',
+                description: 'Altered scale voicing combining b5/#11, b9, and b13 (1 - 3 - b5 - b7 - b9 - b13).',
+                intervals: [0, 4, 6, 10, 13, 20]
+            }
+        };
+
+        /**
+         * Builds dynamic scale exercises and diatonic chord progressions
+         * from the currently selected scale's semitone intervals.
+         */
+        function getBaseScaleDegrees() {
+            const baseScale = SCALES_LIBRARY[state.activeScaleKey] || SCALES_LIBRARY.bilawal;
+            // Ensure we have a clean 7-note or scale degree pool with upper-octave extensions
+            const coreNotes = baseScale.intervals.filter(iv => iv < 12);
+            const pool = [];
+            for (let oct = 0; oct < 2; oct++) {
+                coreNotes.forEach(iv => pool.push(iv + oct * 12));
+            }
+            const topOctave = baseScale.intervals.find(iv => iv >= 12) ?? 12;
+            if (!pool.includes(topOctave)) pool.push(topOctave);
+            return pool.sort((a, b) => a - b);
+        }
+
+        function buildExerciseData(exerciseKey) {
+            const degs = getBaseScaleDegrees();
+            const at = (idx) => degs[Math.max(0, Math.min(degs.length - 1, idx))];
+
+            switch (exerciseKey) {
+                case 'expanding_steps': {
+                    // Classic exercise: 1-2-3-4-3-2-1, 1-2-3-4-5-4-3-2-1, 1-2-3-4-5-6-5-4-3-2-1, 1-2-3-4-5-6-7-8-7-6-5-4-3-2-1
+                    const seq = [];
+                    const maxReach = Math.min(8, degs.length);
+                    for (let top = 3; top < maxReach; top++) {
+                        for (let i = 0; i <= top; i++) seq.push(at(i));
+                        for (let i = top - 1; i >= 0; i--) seq.push(at(i));
+                    }
+                    return {
+                        title: 'Expanding Steps (1-2-3-4-3-2-1, 1-2-3-4-5-4-3-2-1...)',
+                        type: 'Scale Exercise',
+                        description: 'Builds finger independence and evenness by expanding up the scale and returning to Sa each phrase.',
+                        intervals: seq
+                    };
+                }
+                case 'groups_of_3': {
+                    const seq = [];
+                    const limit = Math.min(7, degs.length);
+                    for (let i = 0; i <= limit - 3; i++) {
+                        seq.push(at(i), at(i + 1), at(i + 2));
+                    }
+                    return {
+                        title: 'Groups of 3 Notes (1-2-3, 2-3-4, 3-4-5...)',
+                        type: 'Scale Exercise',
+                        description: 'Sequential triplets moving step-by-step through the scale.',
+                        intervals: seq
+                    };
+                }
+                case 'groups_of_4': {
+                    const seq = [];
+                    const limit = Math.min(8, degs.length);
+                    for (let i = 0; i <= limit - 4; i++) {
+                        seq.push(at(i), at(i + 1), at(i + 2), at(i + 3));
+                    }
+                    return {
+                        title: 'Groups of 4 Notes (1-2-3-4, 2-3-4-5, 3-4-5-6...)',
+                        type: 'Scale Exercise',
+                        description: 'Four-note scalar cells advancing up the scale.',
+                        intervals: seq
+                    };
+                }
+                case 'groups_of_5_whole_step': {
+                    // Groups of 5 ascending by whole steps (+2 semitones), turning back 4-3-2,
+                    // and advancing up by a whole step (+2 semitones) each group
+                    const seq = [];
+                    const maxGroups = 7;
+                    for (let grpIdx = 0; grpIdx < maxGroups; grpIdx++) {
+                        const rootSemi = grpIdx * 2;
+                        const groupNotes = [
+                            rootSemi,
+                            rootSemi + 2,
+                            rootSemi + 4,
+                            rootSemi + 6,
+                            rootSemi + 8
+                        ];
+                        seq.push(
+                            groupNotes[0],
+                            groupNotes[1],
+                            groupNotes[2],
+                            groupNotes[3],
+                            groupNotes[4],
+                            groupNotes[3],
+                            groupNotes[2],
+                            groupNotes[1]
+                        );
+                    }
+                    return {
+                        title: 'Groups of 5 Up Whole Step (1-2-3-4-5-4-3-2, 3-4-5-6-7-6-5-4...)',
+                        type: 'Scale Exercise',
+                        description: 'Five-note whole-step ascent with 4-3-2 turnback, stepping up by a whole step each group.',
+                        intervals: seq
+                    };
+                }
+                case 'wave_2_to_6': {
+                    // Exact pattern: 2-3-4-5-6-5-4-3-2-3-4-5-6-5-4-3-2
+                    const seq = [
+                        at(1), at(2), at(3), at(4), at(5),
+                        at(4), at(3), at(2), at(1),
+                        at(2), at(3), at(4), at(5),
+                        at(4), at(3), at(2), at(1)
+                    ];
+                    return {
+                        title: '2-3-4-5-6-5-4-3-2-3-4-5-6-5-4-3-2',
+                        type: 'Scale Exercise',
+                        description: 'Double-wave scalar exercise ascending 2-3-4-5-6 and turning back through 2 twice.',
+                        intervals: seq
+                    };
+                }
+                case 'broken_thirds': {
+                    const seq = [];
+                    const limit = Math.min(8, degs.length);
+                    for (let i = 0; i < limit - 2; i++) {
+                        seq.push(at(i), at(i + 2));
+                    }
+                    return {
+                        title: 'Broken Thirds (1-3, 2-4, 3-5, 4-6, 5-7, 6-8)',
+                        type: 'Scale Exercise',
+                        description: 'Practices accurate skips of a third across every degree of the scale.',
+                        intervals: seq
+                    };
+                }
+                case 'descending_thirds': {
+                    const seq = [];
+                    const topIdx = Math.min(7, degs.length - 1);
+                    for (let i = topIdx; i >= 2; i--) {
+                        seq.push(at(i), at(i - 2));
+                    }
+                    return {
+                        title: 'Descending Thirds (8-6, 7-5, 6-4, 5-3, 4-2, 3-1)',
+                        type: 'Scale Exercise',
+                        description: 'Descending broken thirds from the upper octave back toward root Sa.',
+                        intervals: seq
+                    };
+                }
+                case 'alankar_zig': {
+                    const seq = [];
+                    const limit = Math.min(8, degs.length);
+                    for (let i = 0; i < limit - 2; i++) {
+                        seq.push(at(i), at(i + 2), at(i + 1), at(i + 3));
+                    }
+                    return {
+                        title: 'Hindustani Alankar / Palta (1-3-2-4, 2-4-3-5...)',
+                        type: 'Alankar Exercise',
+                        description: 'Classic interlocking palta pattern training agile left- and right-hand coordination.',
+                        intervals: seq
+                    };
+                }
+                case 'neighbor_wave': {
+                    const seq = [];
+                    const limit = Math.min(8, degs.length);
+                    for (let i = 0; i < limit - 1; i++) {
+                        seq.push(at(i), at(i + 1), at(i), at(i + 1));
+                    }
+                    return {
+                        title: 'Neighbor Wave (1-2-1-2, 2-3-2-3, 3-4-3-4...)',
+                        type: 'Scale Exercise',
+                        description: 'Repeated upper-neighbor oscillation for smooth half-hole and full-hole control.',
+                        intervals: seq
+                    };
+                }
+                case 'pendulum_scale': {
+                    const seq = [];
+                    const limit = Math.min(8, degs.length);
+                    for (let i = 1; i < limit; i++) {
+                        seq.push(at(0), at(i));
+                    }
+                    return {
+                        title: 'Pendulum Scale From Sa (1-2, 1-3, 1-4, 1-5, 1-6, 1-7, 1-8)',
+                        type: 'Scale Exercise',
+                        description: 'Returns to root Sa after every ascending scale step to anchor pitch accuracy.',
+                        intervals: seq
+                    };
+                }
+                case 'fifth_leaps': {
+                    const seq = [];
+                    const limit = Math.min(8, degs.length);
+                    for (let i = 0; i < limit; i++) {
+                        seq.push(at(i), at(Math.min(degs.length - 1, i + 4)));
+                    }
+                    return {
+                        title: 'Fifth Leaps Across Scale (1-5, 2-6, 3-7, 4-8...)',
+                        type: 'Interval Exercise',
+                        description: 'Wide fifth leaps requiring balanced breath support and clean finger lifts.',
+                        intervals: seq
+                    };
+                }
+                case 'alankar_double': {
+                    const seq = [];
+                    const limit = Math.min(8, degs.length);
+                    for (let i = 0; i < limit; i++) {
+                        seq.push(at(i), at(i));
+                    }
+                    return {
+                        title: 'Traditional Alankar: Double Notes (Sa-Sa, Re-Re, Ga-Ga, Ma-Ma...)',
+                        type: 'Hindustani Alankar',
+                        description: 'Classic Ekgun/Dugun warmup repeating each swara twice to steady air pressure and finger placement.',
+                        intervals: seq
+                    };
+                }
+                case 'alankar_return_1': {
+                    const seq = [];
+                    const limit = Math.min(8, degs.length);
+                    for (let i = 0; i < limit - 1; i++) {
+                        seq.push(at(i), at(i + 1), at(i));
+                    }
+                    return {
+                        title: 'Traditional Alankar: Step & Return (Sa-Re-Sa, Re-Ga-Re, Ga-Ma-Ga...)',
+                        type: 'Hindustani Alankar',
+                        description: 'Stepwise rise and immediate return to the starting swara, building crisp articulation and pitch recall.',
+                        intervals: seq
+                    };
+                }
+                case 'alankar_arch_4': {
+                    const seq = [];
+                    const limit = Math.min(8, degs.length);
+                    for (let i = 0; i < limit - 2; i++) {
+                        seq.push(at(i), at(i + 1), at(i + 2), at(i + 1), at(i));
+                    }
+                    return {
+                        title: 'Traditional Alankar: Arch & Return (Sa-Re-Ga-Re-Sa, Re-Ga-Ma-Ga-Re...)',
+                        type: 'Hindustani Alankar',
+                        description: 'Classic three-step arch that ascends two degrees and retraces smoothly back to the group root.',
+                        intervals: seq
+                    };
+                }
+                case 'alankar_pivot_4': {
+                    const seq = [];
+                    const limit = Math.min(8, degs.length);
+                    for (let i = 0; i < limit - 2; i++) {
+                        seq.push(at(i), at(i + 1), at(i + 2), at(i));
+                    }
+                    return {
+                        title: 'Traditional Palta: 4-Note Pivot (Sa-Re-Ga-Sa, Re-Ga-Ma-Re...)',
+                        type: 'Hindustani Palta',
+                        description: 'Moves up three consecutive swaras and leaps back to the first note of each group.',
+                        intervals: seq
+                    };
+                }
+                case 'alankar_spiral_6': {
+                    const seq = [];
+                    const limit = Math.min(8, degs.length);
+                    for (let i = 0; i < limit - 3; i++) {
+                        seq.push(at(i), at(i + 1), at(i + 2), at(i + 3), at(i + 2), at(i + 1));
+                    }
+                    return {
+                        title: 'Traditional Palta: 6-Note Spiral (Sa-Re-Ga-Ma-Ga-Re, Re-Ga-Ma-Pa-Ma-Ga...)',
+                        type: 'Hindustani Palta',
+                        description: 'Six-note palta wave expanding four degrees up and rolling back down two steps.',
+                        intervals: seq
+                    };
+                }
+                case 'alankar_zigzag_cross': {
+                    const seq = [];
+                    const limit = Math.min(8, degs.length);
+                    for (let i = 0; i < limit - 3; i++) {
+                        seq.push(at(i), at(i + 2), at(i + 1), at(i + 3));
+                    }
+                    return {
+                        title: 'Traditional Palta: Cross-Step Zigzag (Sa-Ga-Re-Ma, Re-Ma-Ga-Pa...)',
+                        type: 'Hindustani Palta',
+                        description: 'Vakra cross-stepping pattern that strengthens independent finger control across non-adjacent holes.',
+                        intervals: seq
+                    };
+                }
+                case 'maj7_progression': {
+                    // Arpeggiates each diatonic 7th chord moving up from degree 1 (e.g., Cmaj7 - Dm7 - Em7 - Fmaj7 - G7 - Am7 - Bm7b5 - Cmaj7)
+                    const seq = [];
+                    for (let deg = 0; deg < 7; deg++) {
+                        seq.push(at(deg), at(deg + 2), at(deg + 4), at(deg + 6));
+                    }
+                    seq.push(at(7));
+                    return {
+                        title: 'Diatonic 7th Chords Moving Up Scale (Imaj7 - IIm7 - IIIm7...)',
+                        type: 'Moving Chords',
+                        description: 'Plays the root-3rd-5th-7th of each scale degree in sequence (e.g., Cmaj7 → Dm7 → Em7 → Fmaj7 → G7 → Am7 → Bm7b5).',
+                        intervals: seq
+                    };
+                }
+                case 'triads_progression': {
+                    const seq = [];
+                    for (let deg = 0; deg < 7; deg++) {
+                        seq.push(at(deg), at(deg + 2), at(deg + 4));
+                    }
+                    seq.push(at(7));
+                    return {
+                        title: 'Diatonic Triads Moving Up Scale (I - ii - iii - IV - V - vi - vii°)',
+                        type: 'Moving Chords',
+                        description: 'Steps through root triads (1-3-5) on every degree of the selected scale.',
+                        intervals: seq
+                    };
+                }
+                case 'seventh_cascades': {
+                    const seq = [];
+                    for (let deg = 0; deg < 6; deg++) {
+                        seq.push(at(deg), at(deg + 2), at(deg + 4), at(deg + 6));
+                    }
+                    return {
+                        title: '7th Chord Cascades (1-3-5-7 Up 6 Degrees)',
+                        type: 'Moving Chords',
+                        description: 'Extended harmonic cascade climbing six degrees of the scale.',
+                        intervals: seq
+                    };
+                }
+                case 'triad_cascades': {
+                    const seq = [];
+                    for (let deg = 0; deg < 6; deg++) {
+                        seq.push(at(deg), at(deg + 2), at(deg + 4));
+                    }
+                    return {
+                        title: 'Triad Cascades (1-3-5 Up 6 Degrees)',
+                        type: 'Moving Chords',
+                        description: 'Smooth triad arpeggio sequence moving up the scale degrees.',
+                        intervals: seq
+                    };
+                }
+                case 'sus2_moving': {
+                    const seq = [];
+                    for (let deg = 0; deg < 7; deg++) {
+                        seq.push(at(deg), at(deg + 1), at(deg + 4));
+                    }
+                    seq.push(at(7));
+                    return {
+                        title: 'Moving Sus2 Chords (1-2-5 Up Each Scale Degree)',
+                        type: 'Moving Chords',
+                        description: 'Advances suspended 2nd voicings (root, 2nd, 5th) across each degree of the scale.',
+                        intervals: seq
+                    };
+                }
+                case 'sixth_moving': {
+                    const seq = [];
+                    for (let deg = 0; deg < 7; deg++) {
+                        seq.push(at(deg), at(deg + 2), at(deg + 4), at(deg + 5));
+                    }
+                    seq.push(at(7));
+                    return {
+                        title: 'Moving 6th Chords (1-3-5-6 Up Each Scale Degree)',
+                        type: 'Moving Chords',
+                        description: 'Steps through 6th chord arpeggios (1-3-5-6) ascending through the scale.',
+                        intervals: seq
+                    };
+                }
+                default: {
+                    const seq = [];
+                    for (let deg = 0; deg < 6; deg++) {
+                        seq.push(at(deg), at(deg + 2), at(deg + 4));
+                    }
+                    return {
+                        title: 'Triad Cascades (1-3-5 Up 6 Degrees)',
+                        type: 'Moving Chords',
+                        description: 'Smooth triad arpeggio sequence moving up the scale degrees.',
+                        intervals: seq
+                    };
+                }
+            }
+        }
+
+        // Note Pitch Mapping Helpers
+        const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+
+        function noteToMidi(noteStr) {
+            const match = noteStr.match(/^([A-G]#?)(-?\d)$/);
+            if (!match) return 52; // Default E3
+            const pitch = NOTE_NAMES.indexOf(match[1]);
+            const octave = parseInt(match[2], 10);
+            return (octave + 1) * 12 + pitch;
+        }
+
+        function midiToNote(midi) {
+            const pitch = NOTE_NAMES[((midi % 12) + 12) % 12];
+            const octave = Math.floor(midi / 12) - 1;
+            return `${pitch}${octave}`;
+        }
+
+        /**
+         * Returns the effective MIDI note number for root Sa based on the
+         * selected bansuri key and Sa fingering mode ('bottom' vs 'top3').
+         */
+        function getEffectiveRootMidi() {
+            const baseMidi = noteToMidi(state.bansuriKey);
+            // For a G Bass (G3) bansuri: Sa on Lowest Hole = D3 (-5 semitones), Sa on Top 3 = G3 (0 semitones)
+            return state.saPosition === 'bottom' ? baseMidi - 5 : baseMidi;
+        }
+
+        // Application State
+        const state = {
+            bansuriKey: 'G3',
+            holesCount: 6, // 6 or 7
+            saPosition: 'bottom', // 'top3' (Traditional) | 'bottom' (Western Lowest Hole)
+            descending: true,
+            activeLibraryType: 'scale', // 'scale' | 'chord' | 'exercise'
+            activeScaleKey: 'bilawal',
+            activeItemKey: 'bilawal',
+            selectedInterval: 0,
+            customHoles: null,
+            isPlaying: false,
+            droneActive: false,
+            reverbActive: true,
+            reverbWet: 0.38, // 0.0 (Dry) to 1.0 (Full Wet)
+            lastNonZeroReverbWet: 0.38,
+            fluteSample: 'classic_bansuri', // 'classic_bansuri' | 'breathy_bamboo' | 'concert_silver' | 'mellow_alto'
+            instrument: 'flute', // 'flute' | 'piano'
+            doubleSpeed: false,
+            glissando: 0.15, // 0.0 (crisp step) to 1.0 (smooth meend / portamento glide)
+            attackSec: 0.025, // 0.005s to 0.40s
+            gateRatio: 0.88, // 0.15 to 1.00 of step duration
+            tempo: 220
+        };
+
+        const FLUTE_SAMPLE_PRESETS = {
+            classic_bansuri: {
+                label: 'Real Flute (Warm)',
+                attack: 0.04,
+                release: 0.35,
+                filterFreq: 3200,
+                filterQ: 1.1,
+                volume: 2
+            },
+            breathy_bamboo: {
+                label: 'Real Flute (Airy / Soft)',
+                attack: 0.09,
+                release: 0.45,
+                filterFreq: 1900,
+                filterQ: 1.4,
+                volume: 1
+            },
+            concert_silver: {
+                label: 'Real Flute (Bright)',
+                attack: 0.02,
+                release: 0.28,
+                filterFreq: 5200,
+                filterQ: 0.9,
+                volume: 2.5
+            },
+            mellow_alto: {
+                label: 'Real Flute (Deep / Mellow)',
+                attack: 0.06,
+                release: 0.42,
+                filterFreq: 1550,
+                filterQ: 1.6,
+                volume: 3
+            }
+        };
+
+        // Helper to get active scale, chord, exercise, or raag object
+        function getCurrentLibraryItem() {
+            if (state.activeLibraryType === 'raag' && RAAGS_LIBRARY[state.activeItemKey]) {
+                return RAAGS_LIBRARY[state.activeItemKey];
+            }
+            if (state.activeLibraryType === 'exercise' && state.activeItemKey) {
+                return buildExerciseData(state.activeItemKey);
+            }
+            if (state.activeLibraryType === 'chord' && CHORDS_LIBRARY[state.activeItemKey]) {
+                return CHORDS_LIBRARY[state.activeItemKey];
+            }
+            return SCALES_LIBRARY[state.activeScaleKey] || SCALES_LIBRARY.bilawal;
+        }
+
+        function findMatchingIntervalForHoles(holes) {
+            const map = state.saPosition === 'bottom' ? SWARA_DEFINITIONS_BOTTOM_SA : SWARA_DEFINITIONS;
+            const targetKey = holes.join(',');
+            for (const [intervalStr, def] of Object.entries(map)) {
+                const candidate = state.holesCount === 7 ? def.holes7 : def.holes6;
+                if (candidate.join(',') === targetKey) {
+                    return parseInt(intervalStr, 10);
+                }
+            }
+            return null;
+        }
+
+        function getSwaraDef(interval) {
+            const map = state.saPosition === 'bottom' ? SWARA_DEFINITIONS_BOTTOM_SA : SWARA_DEFINITIONS;
+            const key = String(interval);
+            if (map[key]) return map[key];
+
+            // Fallback for intervals outside the pre-mapped keys
+            const normalized = ((interval % 12) + 12) % 12;
+            const octaveOffset = Math.floor((interval - normalized) / 12);
+            const baseDef = map[String(normalized)] || map['0'];
+            const primeSuffix = octaveOffset > 0 ? "'".repeat(octaveOffset) : '';
+            const octaveLabel = octaveOffset > 0
+                ? `Tar (+${octaveOffset} Oct)`
+                : (octaveOffset < 0 ? 'Mandra (Low)' : baseDef.octave);
+
+            return {
+                ...baseDef,
+                swara: `${baseDef.swara.replace(/'+$/, '')}${primeSuffix}`,
+                octave: octaveLabel
+            };
+        }
+
+        // Audio Engine (Tone.js Physical-Modeled Flute + Soft Sitar/Tanpura Pad Drone + Rich Hall Space)
+        let fluteSynth = null;
+        let fluteSubHarmonic = null;
+        let fluteVibrato = null;
+        let breathNoise = null;
+        let breathFilter = null;
+        let bodyResonance = null;
+        // Audio Engine (Real Recorded Flute Sampler via Tone.js + Sitar/Tanpura Pad Drone + Hall Space)
+        let fluteSampler = null;
+        let fluteSamplerLoaded = false;
+        let fluteSamplerLoadingPromise = null;
+        let fluteFallbackSynth = null;
+        let pianoSampler = null;
+        let pianoSamplerLoaded = false;
+        let pianoSamplerLoadingPromise = null;
+        let pianoFallbackSynth = null;
+        let fluteAttackGain = null;
+        let reverb = null;
+        let reverbLowCut = null;
+        let reverbPreDelay = null;
+        let dronePadSynth = null;
+        let dronePluckSynth = null;
+        let droneChorus = null;
+        let droneFilter = null;
+        let droneLfo = null;
+        let sitarPluckTimer = null;
+        let audioInitialized = false;
+        let loopTimerId = null;
+        let loopStepIndex = 0;
+        let playbackGeneration = 0;
+        let nextStepPerfMs = 0;
+
+        async function initAudio() {
+            if (audioInitialized) {
+                if (Tone.context.state !== 'running') {
+                    await Tone.start();
+                }
+                ensureFluteSampler(state.fluteSample);
+                ensurePianoSampler();
+                return;
+            }
+            await Tone.start();
+            Tone.context.lookAhead = 0.01;
+
+            // Rich hall reverb chain: pre-delay for clarity + long lush tail + low-cut to keep low notes clean
+            reverbLowCut = new Tone.Filter({
+                type: 'highpass',
+                frequency: 150,
+                rolloff: -12
+            }).toDestination();
+
+            reverb = new Tone.Reverb({
+                decay: 4.5,
+                preDelay: 0.025,
+                wet: getEffectiveReverbWet()
+            }).connect(reverbLowCut);
+            reverb.ready.catch(() => {});
+
+            reverbPreDelay = new Tone.Delay({
+                delayTime: 0.005,
+                maxDelay: 0.1
+            }).connect(reverb);
+
+            // Dedicated gain stage to shape actual note attack (including trimming/fading in recorded samples)
+            fluteAttackGain = new Tone.Gain(1).connect(reverbPreDelay);
+
+            // Preload flute and piano samples in background without blocking note playback
+            ensureFluteSampler(state.fluteSample);
+            ensurePianoSampler();
+
+            droneFilter = new Tone.Filter({
+                type: 'lowpass',
+                frequency: 620,
+                Q: 1.4
+            }).connect(reverbPreDelay);
+
+            droneLfo = new Tone.LFO({
+                frequency: 0.12,
+                min: 390,
+                max: 790
+            }).start();
+            droneLfo.connect(droneFilter.frequency);
+
+            droneChorus = new Tone.Chorus({
+                frequency: 0.32,
+                delayTime: 5.5,
+                depth: 0.55,
+                wet: 0.5
+            }).start().connect(droneFilter);
+
+            dronePadSynth = new Tone.PolySynth(Tone.Synth, {
+                oscillator: {
+                    type: 'sine',
+                    partials: [1, 0.55, 0.22, 0.08]
+                },
+                envelope: {
+                    attack: 2.2,
+                    decay: 1.4,
+                    sustain: 0.88,
+                    release: 2.8
+                },
+                volume: -21
+            }).connect(droneChorus);
+
+            // Acoustic-style Tanpura string pluck with warm harmonic partials
+            dronePluckSynth = new Tone.PolySynth(Tone.Synth, {
+                oscillator: {
+                    type: 'triangle',
+                    partials: [1, 0.7, 0.45, 0.25, 0.12]
+                },
+                envelope: {
+                    attack: 0.06,
+                    decay: 2.1,
+                    sustain: 0.12,
+                    release: 2.5
+                },
+                volume: -19
+            }).connect(droneChorus);
+
+            audioInitialized = true;
+        }
+
+        function getEffectiveReverbWet() {
+            return state.reverbActive ? Math.max(0, Math.min(1, state.reverbWet)) : 0;
+        }
+
+        function applyReverbSettings() {
+            const pct = Math.round(getEffectiveReverbWet() * 100);
+            const label = document.getElementById('reverbWetLabel');
+            const slider = document.getElementById('reverbWetSlider');
+            const btn = document.getElementById('reverbBtn');
+            const dot = document.getElementById('reverbDot');
+
+            if (label) label.textContent = `${pct}%`;
+            if (slider) slider.value = pct;
+
+            const isActive = pct > 0;
+            if (btn && dot) {
+                if (isActive) {
+                    btn.className = 'px-2.5 py-1.5 rounded-lg border border-bamboo-500/70 bg-bamboo-950/40 text-bamboo-200 text-xs font-semibold flex items-center gap-1.5 hover:bg-bamboo-900/40 transition-all cursor-pointer shrink-0';
+                    dot.className = pct >= 70
+                        ? 'w-2 h-2 rounded-full bg-amber-400 animate-pulse'
+                        : 'w-2 h-2 rounded-full bg-bamboo-400';
+                } else {
+                    btn.className = 'px-2.5 py-1.5 rounded-lg border border-stone-700 bg-earth-950 text-stone-400 text-xs font-semibold flex items-center gap-1.5 hover:text-stone-200 transition-all cursor-pointer shrink-0';
+                    dot.className = 'w-2 h-2 rounded-full bg-stone-600';
+                }
+            }
+
+            if (audioInitialized && reverb) {
+                reverb.wet.rampTo(getEffectiveReverbWet(), 0.08);
+            }
+        }
+
+        function buildFluteSynths(sampleKey) {
+            const sample = FLUTE_SAMPLE_PRESETS[sampleKey] || FLUTE_SAMPLE_PRESETS.classic_bansuri;
+
+            if (fluteSynth) fluteSynth.dispose();
+            if (fluteSubHarmonic) fluteSubHarmonic.dispose();
+            if (fluteVibrato) fluteVibrato.dispose();
+            if (breathNoise) breathNoise.dispose();
+            if (breathFilter) breathFilter.dispose();
+
+            fluteSynth = new Tone.MonoSynth({
+                oscillator: {
+                    type: 'triangle'
+                },
+                envelope: sample.envelope,
+                filter: {
+                    type: 'lowpass',
+                    Q: sample.filter.Q || 2.0
+                },
+                filterEnvelope: {
+                    attack: sample.filterEnvelope.attack,
+                    decay: sample.filterEnvelope.decay,
+                    sustain: sample.filterEnvelope.sustain,
+                    release: sample.filterEnvelope.release,
+                    baseFrequency: sample.filterEnvelope.baseFrequency,
+                    octaves: sample.filterEnvelope.octaves
+                },
+                volume: sample.fluteVolume
+            }).connect(bodyResonance);
+
+            // Subtle overblown/octave air-column blend for realistic register transition
+            fluteSubHarmonic = new Tone.Synth({
+                oscillator: { type: 'sine' },
+                envelope: {
+                    attack: sample.envelope.attack * 1.2,
+                    decay: sample.envelope.decay,
+                    sustain: 0.35,
+                    release: sample.envelope.release
+                },
+                volume: sample.fluteVolume - 14
+            }).connect(bodyResonance);
+        }
+
+        async function buildFluteSampler(sampleKey) {
+            const preset = FLUTE_SAMPLE_PRESETS[sampleKey] || FLUTE_SAMPLE_PRESETS.classic_bansuri;
+            const effectiveAttack = typeof state.attackSec === 'number' ? state.attackSec : preset.attack;
+            const sustainRelease = Math.max(0.25, preset.release * (0.6 + state.gateRatio * 1.8));
+            const previousSampler = fluteSampler;
+
+            fluteSamplerLoaded = false;
+
+            if (!fluteFallbackSynth) {
+                fluteFallbackSynth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: 'triangle', partials: [1, 0.55, 0.2] },
+                    envelope: {
+                        attack: Math.max(0.008, effectiveAttack),
+                        decay: 0.12,
+                        sustain: 0.9,
+                        release: sustainRelease
+                    },
+                    volume: -8
+                }).connect(fluteAttackGain || reverbPreDelay);
+            } else {
+                fluteFallbackSynth.set({
+                    envelope: {
+                        attack: Math.max(0.008, effectiveAttack),
+                        release: sustainRelease
+                    }
+                });
+            }
+
+            if (fluteSampler && fluteSampler._sampleKey === sampleKey) {
+                fluteSampler.attack = effectiveAttack;
+                fluteSampler.release = sustainRelease;
+                fluteSampler.volume.value = preset.volume;
+                fluteSamplerLoaded = Boolean(fluteSampler.loaded);
+                return;
+            }
+
+            await new Promise((resolve) => {
+                let settled = false;
+                const finish = () => {
+                    if (!settled) {
+                        settled = true;
+                        resolve();
+                    }
+                };
+                const timeout = setTimeout(finish, 4000);
+
+                const candidateSampler = new Tone.Sampler({
+                    urls: {
+                        C4: 'C4.mp3',
+                        E4: 'E4.mp3',
+                        A4: 'A4.mp3',
+                        C5: 'C5.mp3',
+                        E5: 'E5.mp3',
+                        A5: 'A5.mp3',
+                        C6: 'C6.mp3'
+                    },
+                    baseUrl: 'https://nbrosowsky.github.io/tonejs-instruments/samples/flute/',
+                    attack: effectiveAttack,
+                    release: sustainRelease,
+                    volume: preset.volume,
+                    onload: () => {
+                        clearTimeout(timeout);
+                        fluteSampler = candidateSampler;
+                        fluteSampler._sampleKey = sampleKey;
+                        fluteSamplerLoaded = Boolean(candidateSampler.loaded);
+                        if (previousSampler && previousSampler !== candidateSampler) {
+                            try { previousSampler.dispose(); } catch (e) {}
+                        }
+                        finish();
+                    },
+                    onerror: () => {
+                        clearTimeout(timeout);
+                        fluteSamplerLoaded = false;
+                        try { candidateSampler.dispose(); } catch (e) {}
+                        finish();
+                    }
+                }).connect(fluteAttackGain || reverbPreDelay);
+            });
+        }
+
+        function ensureFluteSampler(sampleKey) {
+            if (fluteSampler && fluteSampler._sampleKey === sampleKey && fluteSampler.loaded) {
+                fluteSamplerLoaded = true;
+                return Promise.resolve();
+            }
+            if (!fluteSamplerLoadingPromise) {
+                fluteSamplerLoadingPromise = buildFluteSampler(sampleKey).finally(() => {
+                    fluteSamplerLoadingPromise = null;
+                });
+            }
+            return fluteSamplerLoadingPromise;
+        }
+
+        async function buildPianoSampler() {
+            const sustainRelease = Math.max(0.45, 1.4 * (0.6 + state.gateRatio * 1.8));
+            pianoSamplerLoaded = false;
+
+            if (!pianoFallbackSynth) {
+                pianoFallbackSynth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: {
+                        type: 'triangle',
+                        partials: [1, 0.65, 0.35, 0.15, 0.06]
+                    },
+                    envelope: {
+                        attack: 0.008,
+                        decay: 0.45,
+                        sustain: 0.35,
+                        release: sustainRelease
+                    },
+                    volume: -7
+                }).connect(reverbPreDelay);
+            } else {
+                pianoFallbackSynth.set({
+                    envelope: {
+                        release: sustainRelease
+                    }
+                });
+            }
+
+            if (pianoSampler && pianoSampler.loaded) {
+                pianoSampler.release = sustainRelease;
+                pianoSamplerLoaded = true;
+                return;
+            }
+
+            await new Promise((resolve) => {
+                let settled = false;
+                const finish = () => {
+                    if (!settled) {
+                        settled = true;
+                        resolve();
+                    }
+                };
+                const timeout = setTimeout(finish, 4000);
+
+                const candidatePiano = new Tone.Sampler({
+                    urls: {
+                        A2: 'A2.mp3',
+                        C3: 'C3.mp3',
+                        A3: 'A3.mp3',
+                        C4: 'C4.mp3',
+                        E4: 'E4.mp3',
+                        A4: 'A4.mp3',
+                        C5: 'C5.mp3',
+                        E5: 'E5.mp3',
+                        A5: 'A5.mp3'
+                    },
+                    baseUrl: 'https://nbrosowsky.github.io/tonejs-instruments/samples/piano/',
+                    attack: 0.005,
+                    release: sustainRelease,
+                    volume: 1,
+                    onload: () => {
+                        clearTimeout(timeout);
+                        pianoSampler = candidatePiano;
+                        pianoSamplerLoaded = Boolean(candidatePiano.loaded);
+                        finish();
+                    },
+                    onerror: () => {
+                        clearTimeout(timeout);
+                        pianoSamplerLoaded = false;
+                        try { candidatePiano.dispose(); } catch (e) {}
+                        finish();
+                    }
+                }).connect(reverbPreDelay);
+            });
+        }
+
+        function ensurePianoSampler() {
+            if (pianoSampler && pianoSampler.loaded) {
+                pianoSamplerLoaded = true;
+                return Promise.resolve();
+            }
+            if (!pianoSamplerLoadingPromise) {
+                pianoSamplerLoadingPromise = buildPianoSampler().finally(() => {
+                    pianoSamplerLoadingPromise = null;
+                });
+            }
+            return pianoSamplerLoadingPromise;
+        }
+
+        function triggerFluteAudioNote(noteName, durationSec = 0.45, velocity = 0.9) {
+            const safeDur = Math.max(0.08, durationSec);
+            const now = Tone.now();
+
+            if (state.instrument === 'piano') {
+                const pianoReady = Boolean(
+                    pianoSampler &&
+                    pianoSamplerLoaded &&
+                    pianoSampler.loaded &&
+                    pianoSampler._buffers &&
+                    pianoSampler._buffers.loaded
+                );
+
+                if (pianoReady) {
+                    try {
+                        pianoSampler.triggerAttackRelease(noteName, safeDur, now, velocity);
+                        return;
+                    } catch (e) {
+                        pianoSamplerLoaded = false;
+                    }
+                }
+
+                if (pianoFallbackSynth) {
+                    try {
+                        pianoFallbackSynth.triggerAttackRelease(noteName, safeDur, now, Math.min(0.9, velocity));
+                    } catch (e) {}
+                }
+                return;
+            }
+
+            // Shape actual note onset via fluteAttackGain so even samples with slow/high natural attack respond immediately
+            if (fluteAttackGain) {
+                const atk = Math.max(0.002, Math.min(0.35, state.attackSec || 0.01));
+                const startGain = atk > 0.06 ? 0.12 : 0.65;
+                fluteAttackGain.gain.cancelScheduledValues(now);
+                fluteAttackGain.gain.setValueAtTime(startGain, now);
+                fluteAttackGain.gain.linearRampToValueAtTime(1.0, now + atk);
+            }
+
+            const samplerReady = Boolean(
+                fluteSampler &&
+                fluteSamplerLoaded &&
+                fluteSampler.loaded &&
+                fluteSampler._buffers &&
+                fluteSampler._buffers.loaded
+            );
+
+            if (samplerReady) {
+                try {
+                    fluteSampler.triggerAttackRelease(noteName, safeDur, now, velocity);
+                    return;
+                } catch (e) {
+                    fluteSamplerLoaded = false;
+                }
+            }
+
+            if (fluteFallbackSynth) {
+                try {
+                    fluteFallbackSynth.triggerAttackRelease(noteName, safeDur, now, Math.min(0.85, velocity));
+                } catch (e) {}
+            }
+        }
+
+        async function playFluteNote(interval, durationSec = 0.45, prevInterval = null) {
+            await initAudio();
+            const rootMidi = getEffectiveRootMidi();
+            const targetMidi = rootMidi + interval;
+            const noteName = midiToNote(targetMidi);
+            triggerFluteAudioNote(noteName, durationSec, 0.9);
+        }
+
+        function stopPlayback() {
+            state.isPlaying = false;
+            playbackGeneration++;
+            if (loopTimerId) {
+                clearTimeout(loopTimerId);
+                loopTimerId = null;
+            }
+            loopStepIndex = 0;
+
+            const playBtnText = document.getElementById('playBtnText');
+            const playIcon = document.getElementById('playIcon');
+            if (playBtnText) playBtnText.textContent = 'Play Scale';
+            if (playIcon) {
+                playIcon.innerHTML = '<path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/>';
+            }
+
+            highlightPlaybackStep(-1, state.selectedInterval);
+        }
+
+        function highlightPlaybackStep(activeStepIdx, activeInterval) {
+            document.querySelectorAll('[data-step-index]').forEach(el => {
+                const idx = parseInt(el.dataset.stepIndex, 10);
+                const isRest = el.dataset.isRest === 'true';
+                const baseClass = el.dataset.baseClass || 'px-2.5 py-1.5 rounded-xl border transition-all flex flex-col items-center justify-between';
+                const isActive = idx === activeStepIdx;
+
+                if (isRest) {
+                    el.className = isActive
+                        ? `${baseClass} bg-amber-500/20 text-amber-200 border-amber-400/80 shadow-sm`
+                        : `${baseClass} bg-stone-900/40 text-stone-500 border-dashed border-stone-700/80`;
+                } else {
+                    el.className = isActive
+                        ? `${baseClass} cursor-pointer bg-bamboo-500 text-earth-950 border-bamboo-300 shadow-md shadow-bamboo-500/30 scale-[1.03]`
+                        : `${baseClass} cursor-pointer bg-earth-900/95 hover:bg-stone-800 text-stone-200 border-stone-800`;
+                }
+            });
+
+            document.querySelectorAll('[data-interval-card]').forEach(el => {
+                const isMatch = activeInterval !== null && parseInt(el.dataset.intervalCard, 10) === activeInterval;
+                el.className = isMatch
+                    ? 'bg-stone-800/95 border-2 border-bamboo-400 rounded-xl p-3 flex flex-col items-center justify-between shadow-lg shadow-bamboo-900/30 transition-all cursor-pointer'
+                    : 'bg-earth-950/90 hover:bg-stone-900 border border-stone-800 rounded-xl p-3 flex flex-col items-center justify-between transition-all cursor-pointer';
+            });
+        }
+
+        function updateDroneNotes() {
+            if (!audioInitialized || !dronePadSynth || !dronePluckSynth) return;
+
+            if (sitarPluckTimer) {
+                clearInterval(sitarPluckTimer);
+                sitarPluckTimer = null;
+            }
+
+            dronePadSynth.releaseAll();
+            dronePluckSynth.releaseAll();
+
+            if (!state.droneActive) return;
+
+            const rootMidi = getEffectiveRootMidi();
+            const lowSaNote = midiToNote(rootMidi - 12);
+            const paNote = midiToNote(rootMidi - 5);
+            const highSaNote = midiToNote(rootMidi);
+
+            dronePadSynth.triggerAttack([lowSaNote, paNote, highSaNote]);
+
+            const pluckPattern = [lowSaNote, paNote, highSaNote, paNote];
+            let pluckIdx = 0;
+            const triggerPluck = () => {
+                if (!state.droneActive || !dronePluckSynth) return;
+                const note = pluckPattern[pluckIdx % pluckPattern.length];
+                dronePluckSynth.triggerAttackRelease(note, '2n');
+                pluckIdx++;
+            };
+
+            triggerPluck();
+            sitarPluckTimer = setInterval(triggerPluck, 1800);
+        }
+
+        function renderNoteStrip() {
+            const currentObj = getCurrentLibraryItem();
+            const rootMidi = getEffectiveRootMidi();
+
+            // Render Sequencer Note Strip grouped into 4-beat (4 quarter-note) bars
+            const noteStrip = document.getElementById('noteStrip');
+            noteStrip.innerHTML = '';
+
+            const bars = [];
+            let currentBar = [];
+            let currentBarBeats = 0;
+            const beatsPerBar = 4;
+
+            currentObj.intervals.forEach((rawEntry, idx) => {
+                const step = normalizeStepEntry(rawEntry, idx);
+                let remaining = step.dur;
+                let partIndex = 0;
+
+                while (remaining > 0.0001) {
+                    const spaceInBar = beatsPerBar - currentBarBeats;
+                    const chunkDur = Math.min(remaining, spaceInBar);
+                    currentBar.push({
+                        ...step,
+                        dur: Math.round(chunkDur * 100) / 100,
+                        isContinuation: partIndex > 0,
+                        partIndex
+                    });
+                    currentBarBeats = Math.round((currentBarBeats + chunkDur) * 100) / 100;
+                    remaining = Math.round((remaining - chunkDur) * 100) / 100;
+                    partIndex++;
+
+                    if (currentBarBeats >= beatsPerBar - 0.0001) {
+                        bars.push(currentBar);
+                        currentBar = [];
+                        currentBarBeats = 0;
+                    }
+                }
+            });
+
+            if (currentBar.length > 0) {
+                bars.push(currentBar);
+            }
+
+            bars.forEach((barSteps, barIdx) => {
+                const barContainer = document.createElement('div');
+                barContainer.className = 'flex flex-col bg-earth-900/60 border border-stone-800 rounded-xl p-2 shrink-0';
+
+                const barHeader = document.createElement('div');
+                barHeader.className = 'flex items-center justify-between text-[10px] font-mono text-bamboo-400/90 px-1 pb-1.5 mb-1.5 border-b border-stone-800/80';
+                const totalBarBeats = barSteps.reduce((acc, s) => acc + s.dur, 0);
+                barHeader.innerHTML = `<span>Bar ${barIdx + 1}</span><span class="text-stone-500">${totalBarBeats}/4b</span>`;
+                barContainer.appendChild(barHeader);
+
+                const stepsRow = document.createElement('div');
+                stepsRow.className = 'flex items-stretch gap-1.5';
+
+                barSteps.forEach((step) => {
+                    const idx = step.pillIndex;
+                    const durLabel = `${step.dur}b`;
+                    const widthClass = step.dur >= 4
+                        ? 'min-w-[164px] sm:min-w-[188px]'
+                        : (step.dur >= 2
+                            ? 'min-w-[100px] sm:min-w-[116px]'
+                            : (step.dur < 1 ? 'min-w-[48px]' : 'min-w-[62px]'));
+                    const pipCount = Math.max(1, Math.min(4, Math.round(step.dur)));
+                    const pipsHtml = `<div class="flex items-center gap-0.5 mt-1">${Array.from({ length: pipCount }).map(() => `<span class="w-1.5 h-1.5 rounded-full bg-current opacity-65"></span>`).join('')}</div>`;
+                    const baseClass = `px-2 py-1.5 rounded-lg border transition-all flex flex-col items-center justify-between ${widthClass}`;
+
+                    if (step.rest) {
+                        const restEl = document.createElement('div');
+                        restEl.dataset.stepIndex = idx;
+                        restEl.dataset.isRest = 'true';
+                        restEl.dataset.baseClass = baseClass;
+                        restEl.className = `${baseClass} bg-stone-900/40 text-stone-500 border-dashed border-stone-700/80`;
+                        restEl.innerHTML = `
+                            <div class="w-full flex items-center justify-between text-[9px] font-mono opacity-60">
+                                <span>#${idx + 1}</span>
+                                <span>${durLabel}</span>
+                            </div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider my-0.5">${step.isContinuation ? 'Hold Rest' : 'Rest'}</span>
+                            ${pipsHtml}
+                        `;
+                        stepsRow.appendChild(restEl);
+                        return;
+                    }
+
+                    const info = getSwaraDef(step.interval);
+                    const noteName = midiToNote(rootMidi + step.interval);
+
+                    const btn = document.createElement('button');
+                    btn.dataset.stepIndex = idx;
+                    btn.dataset.isRest = 'false';
+                    btn.dataset.baseClass = baseClass;
+                    btn.dataset.intervalPill = step.interval;
+                    btn.title = `Bar ${barIdx + 1} • Step #${idx + 1}: ${info.name} (${noteName}) • ${step.dur} beat(s)`;
+                    btn.className = `${baseClass} cursor-pointer bg-earth-950 hover:bg-stone-800 text-stone-200 border-stone-800`;
+                    btn.innerHTML = `
+                        <div class="w-full flex items-center justify-between text-[9px] font-mono opacity-70">
+                            <span>#${idx + 1}</span>
+                            <span>${durLabel}</span>
+                        </div>
+                        <span class="font-serif text-base font-bold leading-tight mt-0.5">${step.isContinuation ? `~${info.swara}` : info.swara}</span>
+                        <span class="text-[10px] opacity-80 font-mono">${noteName}</span>
+                        ${pipsHtml}
+                    `;
+                    btn.addEventListener('click', () => {
+                        stopPlayback();
+                        selectInterval(step.interval, true);
+                        highlightPlaybackStep(idx, step.interval);
+                    });
+                    stepsRow.appendChild(btn);
+                });
+
+                barContainer.appendChild(stepsRow);
+                noteStrip.appendChild(barContainer);
+            });
+
+            document.querySelectorAll('[data-interval-card]').forEach(el => {
+                const isMatch = interval !== null && parseInt(el.dataset.intervalCard, 10) === interval;
+                el.className = isMatch
+                    ? 'bg-stone-800/95 border-2 border-bamboo-400 rounded-xl p-3 flex flex-col items-center justify-between shadow-lg shadow-bamboo-900/30 transition-all cursor-pointer'
+                    : 'bg-earth-950/90 hover:bg-stone-900 border border-stone-800 rounded-xl p-3 flex flex-col items-center justify-between transition-all cursor-pointer';
+            });
+        }
+
+        function getActiveSequence() {
+            const currentObj = getCurrentLibraryItem();
+            const ascent = currentObj.intervals.map((entry, idx) => normalizeStepEntry(entry, idx));
+            // Full raags already include their characteristic ascending & descending phrases, holds & rests
+            if (!state.descending || state.activeLibraryType === 'raag') return ascent;
+            // Reverse the inner descending notes while keeping their original note pill indices so descending highlights stay active
+            const descent = ascent.slice(1, -1).reverse();
+            return [...ascent, ...descent];
+        }
+
+        function scheduleNextLoopStep(gen) {
+            if (!state.isPlaying || gen !== playbackGeneration) return;
+            if (loopTimerId) {
+                clearTimeout(loopTimerId);
+                loopTimerId = null;
+            }
+
+            const sequence = getActiveSequence();
+            if (sequence.length === 0) {
+                stopPlayback();
+                return;
+            }
+
+            const currentStep = loopStepIndex % sequence.length;
+            const prevStep = sequence[(currentStep - 1 + sequence.length) % sequence.length];
+            const stepObj = sequence[currentStep];
+            const { interval, dur, rest, pillIndex } = stepObj;
+            const effectiveTempo = state.doubleSpeed ? state.tempo * 2 : state.tempo;
+            const beatMs = Math.max(50, (60 / effectiveTempo) * 1000);
+            const stepMs = Math.max(45, beatMs * dur);
+            // Higher gate values stretch note sustain smoothly beyond a single step into following beats
+            const sustainFactor = 0.25 + Math.pow(state.gateRatio, 1.15) * 1.45;
+            const noteDurSec = Math.max(0.07, (stepMs / 1000) * sustainFactor);
+
+            highlightPlaybackStep(pillIndex, rest ? null : interval);
+
+            if (!rest && typeof interval === 'number') {
+                // Update bansuri fingering and highlight the matching sequencer block during holds & passes
+                state.selectedInterval = interval;
+                state.customHoles = null;
+                const swaraInfo = getSwaraDef(interval);
+                const holes = state.holesCount === 7 ? swaraInfo.holes7 : swaraInfo.holes6;
+                const rootMidi = getEffectiveRootMidi();
+                const noteName = midiToNote(rootMidi + interval);
+
+                document.getElementById('activeSwaraName').textContent = swaraInfo.swara;
+                document.getElementById('activeWesternNote').textContent = noteName;
+                document.getElementById('activeOctaveTag').textContent = `${swaraInfo.octave} • ${swaraInfo.name} (${dur}b)`;
+                document.getElementById('techniqueTip').textContent = swaraInfo.breath;
+
+                const container = document.getElementById('mainBansuriContainer');
+                container.innerHTML = createBansuriSVG(holes, false);
+                bindMainBansuriHoleClicks(holes);
+
+                const prevInterval = (prevStep && !prevStep.rest && typeof prevStep.interval === 'number')
+                    ? prevStep.interval
+                    : null;
+                playFluteNote(interval, noteDurSec, prevInterval);
+            } else if (rest) {
+                document.getElementById('activeOctaveTag').textContent = `Breath / Rest (${dur}b)`;
+            }
+
+            loopStepIndex = (currentStep + 1) % sequence.length;
+            nextStepPerfMs += stepMs;
+            const nowPerfMs = performance.now();
+            // Prevent runaway catch-up bursts if a tab was backgrounded
+            if (nextStepPerfMs < nowPerfMs - stepMs) {
+                nextStepPerfMs = nowPerfMs + stepMs;
+            }
+            const delayMs = Math.max(0, nextStepPerfMs - nowPerfMs);
+            loopTimerId = setTimeout(() => scheduleNextLoopStep(gen), delayMs);
+        }
+
+        async function playSequence() {
+            if (state.isPlaying) {
+                stopPlayback();
+                return;
+            }
+
+            stopPlayback();
+            await initAudio();
+            state.isPlaying = true;
+            loopStepIndex = 0;
+            nextStepPerfMs = performance.now();
+            const gen = playbackGeneration;
+
+            document.getElementById('playBtnText').textContent = 'Stop Loop';
+            document.getElementById('playIcon').innerHTML = '<rect x="5" y="5" width="10" height="10" rx="1.5"/>';
+
+            scheduleNextLoopStep(gen);
+        }
+
+        /**
+         * Renders an ornate Horizontal Bamboo Bansuri SVG diagram
+         * @param {Array<number>} holes - Array of 6 or 7 values (1 = closed, 0.5 = half, 0 = open)
+         * @param {boolean} compact - Compact mode for grid cards vs detailed main view
+         */
+        function createBansuriSVG(holes, compact = false) {
+            const totalHoles = holes.length;
+            const width = compact ? 260 : 760;
+            const height = compact ? 58 : 195;
+
+            const tubeX = compact ? 10 : 30;
+            const tubeW = compact ? 240 : 700;
+            const tubeH = compact ? 24 : 58;
+            const tubeY = compact ? 17 : 68;
+            const centerY = tubeY + tubeH / 2;
+
+            // Blowhole on the left
+            const blowX = compact ? 34 : 96;
+            const blowR = compact ? 4.5 : 11;
+
+            // Finger holes spaced horizontally from left (L1) to right (R3/R4)
+            const firstHoleX = compact ? 78 : 225;
+            const holeGap = compact
+                ? (totalHoles === 7 ? 24 : 28)
+                : (totalHoles === 7 ? 68 : 80);
+            const holeR = compact ? 5.6 : 14.5;
+
+            const uniqueId = 'bamb_' + Math.random().toString(36).substring(2, 9);
+
+            // Traditional silk thread binding positions (maroon & gold bands)
+            const bindings = compact
+                ? [18, 52, 152, 236]
+                : [52, 148, 435, 692];
+
+            let svg = `<svg viewBox="0 0 ${width} ${height}" class="w-full h-auto mx-auto select-none">
+                <defs>
+                    <!-- Cylindrical Bamboo Vertical Shading -->
+                    <linearGradient id="${uniqueId}_cyl" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#6b3b1e"/>
+                        <stop offset="18%" stop-color="#b87333"/>
+                        <stop offset="38%" stop-color="#f3dfb9"/>
+                        <stop offset="55%" stop-color="#d8a256"/>
+                        <stop offset="85%" stop-color="#8c4e23"/>
+                        <stop offset="100%" stop-color="#4e2914"/>
+                    </linearGradient>
+
+                    <!-- Subtle Horizontal Bamboo Fiber Grain -->
+                    <linearGradient id="${uniqueId}_grain" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#3b1d0e" stop-opacity="0.25"/>
+                        <stop offset="30%" stop-color="#fff8eb" stop-opacity="0.12"/>
+                        <stop offset="65%" stop-color="#5d341f" stop-opacity="0.18"/>
+                        <stop offset="100%" stop-color="#291409" stop-opacity="0.3"/>
+                    </linearGradient>
+
+                    <!-- Drop Shadow for Realism -->
+                    <filter id="${uniqueId}_shadow" x="-5%" y="-15%" width="110%" height="140%">
+                        <feDropShadow dx="0" dy="${compact ? 2 : 6}" stdDeviation="${compact ? 2 : 5}" flood-color="#000000" flood-opacity="0.55"/>
+                    </filter>
+                </defs>
+
+                <!-- Bamboo Tube Body -->
+                <g filter="url(#${uniqueId}_shadow)">
+                    <rect x="${tubeX}" y="${tubeY}" width="${tubeW}" height="${tubeH}" rx="${tubeH / 2}" fill="url(#${uniqueId}_cyl)" stroke="#4a2713" stroke-width="${compact ? 1 : 1.8}" />
+                    <rect x="${tubeX}" y="${tubeY}" width="${tubeW}" height="${tubeH}" rx="${tubeH / 2}" fill="url(#${uniqueId}_grain)" />
+                </g>
+
+                <!-- Cork End-Cap on Left Headjoint -->
+                <path d="M ${tubeX + tubeH / 2} ${tubeY} L ${tubeX + (compact ? 12 : 30)} ${tubeY} L ${tubeX + (compact ? 12 : 30)} ${tubeY + tubeH} L ${tubeX + tubeH / 2} ${tubeY + tubeH} A ${tubeH / 2} ${tubeH / 2} 0 0 1 ${tubeX + tubeH / 2} ${tubeY} Z" fill="#3a1e10" opacity="0.85" />
+
+                <!-- Specular Top Highlight along Bamboo -->
+                <line x1="${tubeX + 16}" y1="${tubeY + (compact ? 5 : 12)}" x2="${tubeX + tubeW - 16}" y2="${tubeY + (compact ? 5 : 12)}" stroke="#fef3c7" stroke-opacity="0.35" stroke-width="${compact ? 1.2 : 2.5}" stroke-linecap="round" />
+            `;
+
+            // Render Decorative Silk Thread Bindings (Maroon with Gold Trim)
+            bindings.forEach(bx => {
+                const bw = compact ? 3.5 : 10;
+                svg += `
+                    <rect x="${bx}" y="${tubeY - 0.5}" width="${bw}" height="${tubeH + 1}" fill="#7f1d1d" />
+                    <line x1="${bx}" y1="${tubeY}" x2="${bx}" y2="${tubeY + tubeH}" stroke="#fbbf24" stroke-width="${compact ? 0.6 : 1.4}" />
+                    <line x1="${bx + bw}" y1="${tubeY}" x2="${bx + bw}" y2="${tubeY + tubeH}" stroke="#fbbf24" stroke-width="${compact ? 0.6 : 1.4}" />
+                `;
+            });
+
+            // Blowhole (Mukha Randhra) with Burnt Rim Bevel
+            svg += `
+                <circle cx="${blowX}" cy="${centerY}" r="${blowR + (compact ? 1 : 2.5)}" fill="#451a03" opacity="0.7" />
+                <circle cx="${blowX}" cy="${centerY}" r="${blowR}" fill="#0c0a09" stroke="#78350f" stroke-width="${compact ? 0.8 : 1.5}" />
+            `;
+
+            if (!compact) {
+                svg += `
+                    <text x="${blowX}" y="${tubeY - 16}" text-anchor="middle" fill="#d6d3d1" font-size="11" font-weight="600" font-family="Inter, sans-serif">Blowhole</text>
+                    <line x1="${blowX}" y1="${tubeY - 11}" x2="${blowX}" y2="${tubeY - 3}" stroke="#78716c" stroke-width="1" />
+                `;
+
+                // Hand Group Brackets above the flute
+                const leftStart = firstHoleX - 12;
+                const leftEnd = firstHoleX + holeGap * 2 + 12;
+                const rightStart = firstHoleX + holeGap * 3 - 12;
+                const rightEnd = firstHoleX + holeGap * (totalHoles - 1) + 12;
+
+                svg += `
+                    <!-- Left Hand Bracket -->
+                    <path d="M ${leftStart} ${tubeY - 12} L ${leftStart} ${tubeY - 20} L ${leftEnd} ${tubeY - 20} L ${leftEnd} ${tubeY - 12}" fill="none" stroke="#d29c52" stroke-width="1.3" />
+                    <text x="${(leftStart + leftEnd) / 2}" y="${tubeY - 26}" text-anchor="middle" fill="#ebd8b3" font-size="12" font-weight="600" font-family="Inter, sans-serif">Left Hand (Top 3)</text>
+
+                    <!-- Right Hand Bracket -->
+                    <path d="M ${rightStart} ${tubeY - 12} L ${rightStart} ${tubeY - 20} L ${rightEnd} ${tubeY - 20} L ${rightEnd} ${tubeY - 12}" fill="none" stroke="#d29c52" stroke-width="1.3" />
+                    <text x="${(rightStart + rightEnd) / 2}" y="${tubeY - 26}" text-anchor="middle" fill="#ebd8b3" font-size="12" font-weight="600" font-family="Inter, sans-serif">Right Hand (Lower ${totalHoles - 3})</text>
+                `;
+            }
+
+            const fingerShortNames = ['L1', 'L2', 'L3', 'R1', 'R2', 'R3', 'R4'];
+
+            holes.forEach((stateVal, idx) => {
+                const cx = firstHoleX + idx * holeGap;
+                const cy = centerY;
+                const interactiveAttrs = compact
+                    ? ''
+                    : `data-hole-index="${idx}" style="cursor: pointer;"`;
+
+                // Dark burnt bamboo rim & open interior
+                svg += `
+                    <g ${interactiveAttrs}>
+                    <circle cx="${cx}" cy="${cy}" r="${holeR + (compact ? 1 : 3.5)}" fill="#451a03" opacity="0.65" />
+                    <circle cx="${cx}" cy="${cy}" r="${holeR}" fill="#0c0a09" stroke="#57534e" stroke-width="${compact ? 0.8 : 1.5}" />
+                `;
+
+                if (stateVal === 1) {
+                    // Fully Closed Hole (Glowing Amber Finger Pad)
+                    svg += `
+                        <circle cx="${cx}" cy="${cy}" r="${holeR - (compact ? 0.8 : 2)}" fill="#f59e0b" />
+                        <circle cx="${cx - (compact ? 1.5 : 3.5)}" cy="${cy - (compact ? 1.5 : 3.5)}" r="${compact ? 1.2 : 3.2}" fill="#fef3c7" opacity="0.65" />
+                    `;
+                } else if (stateVal === 0.5) {
+                    // Half-Open Hole (Left half covered, right half open)
+                    svg += `
+                        <path d="M ${cx} ${cy - holeR + 1} A ${holeR - 1} ${holeR - 1} 0 0 0 ${cx} ${cy + holeR - 1} Z" fill="#f59e0b" />
+                        <line x1="${cx}" y1="${cy - holeR}" x2="${cx}" y2="${cy + holeR}" stroke="#fde68a" stroke-width="${compact ? 1 : 1.8}" />
+                    `;
+                }
+
+                svg += `</g>`;
+
+                if (!compact) {
+                    const statusText = stateVal === 1 ? 'Closed' : (stateVal === 0.5 ? 'Half' : 'Open');
+                    const statusColor = stateVal === 1 ? '#fbbf24' : (stateVal === 0.5 ? '#38bdf8' : '#78716c');
+
+                    svg += `
+                        <text x="${cx}" y="${tubeY + tubeH + 22}" text-anchor="middle" fill="#d6d3d1" font-size="11" font-weight="600" font-family="Inter, sans-serif">
+                            ${idx + 1} (${fingerShortNames[idx]})
+                        </text>
+                        <text x="${cx}" y="${tubeY + tubeH + 38}" text-anchor="middle" fill="${statusColor}" font-size="11" font-weight="700" font-family="Inter, sans-serif">
+                            ${statusText}
+                        </text>
+                    `;
+                }
+            });
+
+            svg += `</svg>`;
+            return svg;
+        }
+
+        function bindMainBansuriHoleClicks(currentHoles) {
+            const container = document.getElementById('mainBansuriContainer');
+            container.querySelectorAll('[data-hole-index]').forEach(holeEl => {
+                holeEl.addEventListener('click', async () => {
+                    stopPlayback();
+                    const holeIdx = parseInt(holeEl.dataset.holeIndex, 10);
+                    const nextHoles = [...currentHoles];
+                    const currVal = nextHoles[holeIdx];
+                    // Cycle: Closed (1) -> Half-Hole (0.5) -> Open (0) -> Closed (1)
+                    nextHoles[holeIdx] = currVal === 1 ? 0.5 : (currVal === 0.5 ? 0 : 1);
+                    state.customHoles = nextHoles;
+
+                    const matchedInterval = findMatchingIntervalForHoles(nextHoles);
+                    const rootMidi = getEffectiveRootMidi();
+
+                    if (matchedInterval !== null) {
+                        state.selectedInterval = matchedInterval;
+                        const swaraInfo = getSwaraDef(matchedInterval);
+                        const noteName = midiToNote(rootMidi + matchedInterval);
+                        document.getElementById('activeSwaraName').textContent = swaraInfo.swara;
+                        document.getElementById('activeWesternNote').textContent = noteName;
+                        document.getElementById('activeOctaveTag').textContent = `${swaraInfo.octave} • ${swaraInfo.name}`;
+                        document.getElementById('techniqueTip').textContent = swaraInfo.breath;
+
+                        container.innerHTML = createBansuriSVG(nextHoles, false);
+                        bindMainBansuriHoleClicks(nextHoles);
+
+                        document.querySelectorAll('[data-interval-pill]').forEach(el => {
+                            const isMatch = parseInt(el.dataset.intervalPill, 10) === matchedInterval;
+                            el.className = isMatch
+                                ? 'px-3.5 py-2 rounded-xl text-sm font-bold bg-bamboo-500 text-earth-950 shadow-md shadow-bamboo-500/30 scale-105 transition-all cursor-pointer flex flex-col items-center min-w-[54px]'
+                                : 'px-3.5 py-2 rounded-xl text-sm font-semibold bg-earth-950 hover:bg-stone-800 text-stone-200 border border-stone-800 transition-all cursor-pointer flex flex-col items-center min-w-[54px]';
+                        });
+
+                        document.querySelectorAll('[data-interval-card]').forEach(el => {
+                            const isMatch = parseInt(el.dataset.intervalCard, 10) === matchedInterval;
+                            el.className = isMatch
+                                ? 'bg-stone-800/95 border-2 border-bamboo-400 rounded-xl p-3 flex flex-col items-center justify-between shadow-lg shadow-bamboo-900/30 transition-all cursor-pointer'
+                                : 'bg-earth-950/90 hover:bg-stone-900 border border-stone-800 rounded-xl p-3 flex flex-col items-center justify-between transition-all cursor-pointer';
+                        });
+
+                        playFluteNote(matchedInterval, 0.45);
+                    } else {
+                        const closedCount = nextHoles.filter(v => v === 1).length + nextHoles.filter(v => v === 0.5).length * 0.5;
+                        const approxSemitone = state.saPosition === 'bottom'
+                            ? Math.round((state.holesCount - closedCount) * (12 / state.holesCount))
+                            : Math.max(0, Math.min(12, Math.round((3 - closedCount) * 2)));
+                        const noteName = midiToNote(rootMidi + approxSemitone);
+
+                        document.getElementById('activeSwaraName').textContent = 'Custom';
+                        document.getElementById('activeWesternNote').textContent = noteName;
+                        document.getElementById('activeOctaveTag').textContent = 'Custom Fingering';
+                        document.getElementById('techniqueTip').textContent =
+                            'Custom hole combination selected. Click any hole again to cycle Closed → Half → Open, or select a scale/chord note below.';
+
+                        container.innerHTML = createBansuriSVG(nextHoles, false);
+                        bindMainBansuriHoleClicks(nextHoles);
+
+                        document.querySelectorAll('[data-interval-pill]').forEach(el => {
+                            el.className = 'px-3.5 py-2 rounded-xl text-sm font-semibold bg-earth-950 hover:bg-stone-800 text-stone-200 border border-stone-800 transition-all cursor-pointer flex flex-col items-center min-w-[54px]';
+                        });
+                        document.querySelectorAll('[data-interval-card]').forEach(el => {
+                            el.className = 'bg-earth-950/90 hover:bg-stone-900 border border-stone-800 rounded-xl p-3 flex flex-col items-center justify-between transition-all cursor-pointer';
+                        });
+
+                        await initAudio();
+                        triggerFluteAudioNote(noteName, 0.45, 0.9);
+                    }
+                });
+            });
+        }
+
+        // Update Active Note Panel
+        function selectInterval(interval, playSound = true) {
+            state.selectedInterval = interval;
+            state.customHoles = null;
+            const swaraInfo = getSwaraDef(interval);
+            const holes = state.holesCount === 7 ? swaraInfo.holes7 : swaraInfo.holes6;
+
+            const rootMidi = getEffectiveRootMidi();
+            const noteName = midiToNote(rootMidi + interval);
+
+            document.getElementById('activeSwaraName').textContent = swaraInfo.swara;
+            document.getElementById('activeWesternNote').textContent = noteName;
+            document.getElementById('activeOctaveTag').textContent = `${swaraInfo.octave} • ${swaraInfo.name}`;
+            document.getElementById('techniqueTip').textContent = swaraInfo.breath;
+
+            document.getElementById('mainBansuriContainer').innerHTML = createBansuriSVG(holes, false);
+            bindMainBansuriHoleClicks(holes);
+
+            // Highlight active pill and card
+            document.querySelectorAll('[data-interval-pill]').forEach(el => {
+                const isMatch = parseInt(el.dataset.intervalPill, 10) === interval;
+                el.className = isMatch
+                    ? 'px-3.5 py-2 rounded-xl text-sm font-bold bg-bamboo-500 text-earth-950 shadow-md shadow-bamboo-500/30 scale-105 transition-all cursor-pointer flex flex-col items-center min-w-[54px]'
+                    : 'px-3.5 py-2 rounded-xl text-sm font-semibold bg-earth-950 hover:bg-stone-800 text-stone-200 border border-stone-800 transition-all cursor-pointer flex flex-col items-center min-w-[54px]';
+            });
+
+            document.querySelectorAll('[data-interval-card]').forEach(el => {
+                const isMatch = parseInt(el.dataset.intervalCard, 10) === interval;
+                el.className = isMatch
+                    ? 'bg-stone-800/95 border-2 border-bamboo-400 rounded-xl p-3 flex flex-col items-center justify-between shadow-lg shadow-bamboo-900/30 transition-all cursor-pointer'
+                    : 'bg-earth-950/90 hover:bg-stone-900 border border-stone-800 rounded-xl p-3 flex flex-col items-center justify-between transition-all cursor-pointer';
+            });
+
+            if (playSound) {
+                playFluteNote(interval, 0.45);
+            }
+        }
+
+        // Render entire UI based on current Scale/Chord, Key, and Hole count
+        function renderAll() {
+            const currentObj = getCurrentLibraryItem();
+            const rootMidi = getEffectiveRootMidi();
+            const rootNoteName = midiToNote(rootMidi);
+            const numericIntervals = getItemIntervalsOnly(currentObj);
+
+            // Header & Metadata
+            document.getElementById('selectionBadge').textContent = currentObj.type;
+            document.getElementById('selectionTitle').textContent = currentObj.title;
+            document.getElementById('selectionDescription').textContent = currentObj.description;
+            const saModeLabel = state.saPosition === 'bottom' ? `Sa=${rootNoteName} (Lowest Hole)` : `Sa=${rootNoteName} (Top 3)`;
+            document.getElementById('keyBadgeRight').textContent = `Flute: ${state.bansuriKey} • ${saModeLabel}`;
+            // Render Sequencer Note Strip (each occurrence gets width scaled to duration: 0.5b, 1b, 2b, 4b, or rest)
+            const noteStrip = document.getElementById('noteStrip');
+            noteStrip.innerHTML = '';
+            currentObj.intervals.forEach((rawEntry, idx) => {
+                const step = normalizeStepEntry(rawEntry, idx);
+                const durLabel = `${step.dur}b`;
+                const widthClass = step.dur >= 4
+                    ? 'min-w-[164px] sm:min-w-[196px]'
+                    : (step.dur >= 2
+                        ? 'min-w-[104px] sm:min-w-[124px]'
+                        : (step.dur < 1 ? 'min-w-[52px]' : 'min-w-[68px]'));
+                const pipCount = Math.max(1, Math.min(4, Math.round(step.dur)));
+                const pipsHtml = `<div class="flex items-center gap-0.5 mt-1">${Array.from({ length: pipCount }).map(() => `<span class="w-1.5 h-1.5 rounded-full bg-current opacity-65"></span>`).join('')}</div>`;
+                const baseClass = `px-2.5 py-1.5 rounded-xl border transition-all flex flex-col items-center justify-between ${widthClass}`;
+
+                if (step.rest) {
+                    const restEl = document.createElement('div');
+                    restEl.dataset.stepIndex = idx;
+                    restEl.dataset.isRest = 'true';
+                    restEl.dataset.baseClass = baseClass;
+                    restEl.className = `${baseClass} bg-stone-900/40 text-stone-500 border-dashed border-stone-700/80`;
+                    restEl.innerHTML = `
+                        <div class="w-full flex items-center justify-between text-[9px] font-mono opacity-60">
+                            <span>#${idx + 1}</span>
+                            <span>${durLabel}</span>
+                        </div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider my-0.5">Rest</span>
+                        ${pipsHtml}
+                    `;
+                    noteStrip.appendChild(restEl);
+                    return;
+                }
+
+                const info = getSwaraDef(step.interval);
+                const noteName = midiToNote(rootMidi + step.interval);
+
+                const btn = document.createElement('button');
+                btn.dataset.stepIndex = idx;
+                btn.dataset.isRest = 'false';
+                btn.dataset.baseClass = baseClass;
+                btn.dataset.intervalPill = step.interval;
+                btn.title = `Step #${idx + 1}: ${info.name} (${noteName}) • ${step.dur} beat(s)`;
+                btn.className = `${baseClass} cursor-pointer bg-earth-900/95 hover:bg-stone-800 text-stone-200 border-stone-800`;
+                btn.innerHTML = `
+                    <div class="w-full flex items-center justify-between text-[9px] font-mono opacity-70">
+                        <span>#${idx + 1}</span>
+                        <span>${durLabel}</span>
+                    </div>
+                    <span class="font-serif text-base font-bold leading-tight mt-0.5">${info.swara}</span>
+                    <span class="text-[10px] opacity-80 font-mono">${noteName}</span>
+                    ${pipsHtml}
+                `;
+                btn.addEventListener('click', () => {
+                    stopPlayback();
+                    selectInterval(step.interval, true);
+                    highlightPlaybackStep(idx, step.interval);
+                });
+                noteStrip.appendChild(btn);
+            });
+
+            // Render Full Fingering Chart Grid (unique intervals)
+            const fingeringGrid = document.getElementById('fingeringGrid');
+            fingeringGrid.innerHTML = '';
+            const uniqueIntervals = [...new Set(numericIntervals)];
+            uniqueIntervals.forEach(interval => {
+                const info = getSwaraDef(interval);
+                const holes = state.holesCount === 7 ? info.holes7 : info.holes6;
+                const noteName = midiToNote(rootMidi + interval);
+
+                const card = document.createElement('div');
+                card.dataset.intervalCard = interval;
+                card.innerHTML = `
+                    <div class="w-full flex items-center justify-between border-b border-stone-800/80 pb-1.5 mb-2">
+                        <span class="font-serif font-bold text-lg text-bamboo-300">${info.swara}</span>
+                        <span class="text-xs font-mono font-semibold text-stone-300 bg-stone-800 px-1.5 py-0.5 rounded">${noteName}</span>
+                    </div>
+                    <div class="w-full py-1">
+                        ${createBansuriSVG(holes, true)}
+                    </div>
+                    <span class="text-[10px] text-stone-400 mt-1 text-center truncate w-full">${info.name}</span>
+                `;
+                card.addEventListener('click', () => {
+                    stopPlayback();
+                    selectInterval(interval, true);
+                });
+                fingeringGrid.appendChild(card);
+            });
+
+            // Update main flute focus without auto-triggering sound on dropdown change
+            selectInterval(state.selectedInterval, false);
+        }
+
+        // Event Listeners
+        document.getElementById('bansuriKeySelect').addEventListener('change', (e) => {
+            state.bansuriKey = e.target.value;
+            updateDroneNotes();
+            renderAll();
+        });
+
+        document.getElementById('btn6Hole').addEventListener('click', () => {
+            state.holesCount = 6;
+            state.customHoles = null;
+            document.getElementById('btn6Hole').className = 'px-3 py-1 text-xs font-semibold rounded-lg bg-bamboo-600 text-white transition-all';
+            document.getElementById('btn7Hole').className = 'px-3 py-1 text-xs font-semibold rounded-lg text-stone-400 hover:text-stone-200 transition-all';
+            renderAll();
+        });
+
+        document.getElementById('btn7Hole').addEventListener('click', () => {
+            state.holesCount = 7;
+            state.customHoles = null;
+            document.getElementById('btn7Hole').className = 'px-3 py-1 text-xs font-semibold rounded-lg bg-bamboo-600 text-white transition-all';
+            document.getElementById('btn6Hole').className = 'px-3 py-1 text-xs font-semibold rounded-lg text-stone-400 hover:text-stone-200 transition-all';
+            renderAll();
+        });
+
+        document.getElementById('btnSaTop3').addEventListener('click', () => {
+            state.saPosition = 'top3';
+            state.customHoles = null;
+            document.getElementById('btnSaTop3').className = 'px-2.5 py-1 text-xs font-semibold rounded-lg bg-bamboo-600 text-white transition-all';
+            document.getElementById('btnSaBottom').className = 'px-2.5 py-1 text-xs font-semibold rounded-lg text-stone-400 hover:text-stone-200 transition-all';
+            document.getElementById('footerNote').textContent = 'Traditional North Indian Bansuri Fingerings (Sa = Top 3 Holes Closed) • Web Audio Physical Flute Model';
+            updateDroneNotes();
+            renderAll();
+        });
+
+        document.getElementById('btnSaBottom').addEventListener('click', () => {
+            state.saPosition = 'bottom';
+            state.customHoles = null;
+            document.getElementById('btnSaBottom').className = 'px-2.5 py-1 text-xs font-semibold rounded-lg bg-bamboo-600 text-white transition-all';
+            document.getElementById('btnSaTop3').className = 'px-2.5 py-1 text-xs font-semibold rounded-lg text-stone-400 hover:text-stone-200 transition-all';
+            document.getElementById('footerNote').textContent = 'Western-Style Bansuri Fingerings (Sa = Lowest Hole / All 6 Holes Closed) • Web Audio Physical Flute Model';
+            updateDroneNotes();
+            renderAll();
+        });
+
+        document.getElementById('descendingCheckbox').addEventListener('change', (e) => {
+            state.descending = e.target.checked;
+            if (state.isPlaying) {
+                loopStepIndex = 0;
+            }
+        });
+
+        document.getElementById('scaleDropdown').addEventListener('change', (e) => {
+            const val = e.target.value;
+            if (!val) return;
+            const key = val.split(':')[1];
+            state.activeScaleKey = key;
+            // If currently viewing an exercise, keep the exercise built on the newly chosen scale
+            if (state.activeLibraryType !== 'exercise') {
+                state.activeLibraryType = 'scale';
+                state.activeItemKey = key;
+            }
+            document.getElementById('chordDropdown').value = '';
+            document.getElementById('raagDropdown').value = '';
+            const wasPlaying = state.isPlaying;
+            if (wasPlaying) stopPlayback();
+            renderAll();
+            if (wasPlaying) playSequence();
+        });
+
+        document.getElementById('chordDropdown').addEventListener('change', (e) => {
+            const val = e.target.value;
+            if (!val) return;
+            const key = val.split(':')[1];
+            state.activeLibraryType = 'chord';
+            state.activeItemKey = key;
+            document.getElementById('exerciseDropdown').value = '';
+            document.getElementById('raagDropdown').value = '';
+            const wasPlaying = state.isPlaying;
+            if (wasPlaying) stopPlayback();
+            renderAll();
+            if (wasPlaying) playSequence();
+        });
+
+        document.getElementById('exerciseDropdown').addEventListener('change', (e) => {
+            const val = e.target.value;
+            if (!val) return;
+            const key = val.split(':')[1];
+            state.activeLibraryType = 'exercise';
+            state.activeItemKey = key;
+            document.getElementById('chordDropdown').value = '';
+            document.getElementById('raagDropdown').value = '';
+            const wasPlaying = state.isPlaying;
+            if (wasPlaying) stopPlayback();
+            renderAll();
+            if (wasPlaying) playSequence();
+        });
+
+        document.getElementById('raagDropdown').addEventListener('change', (e) => {
+            const val = e.target.value;
+            if (!val) return;
+            const key = val.split(':')[1];
+            state.activeLibraryType = 'raag';
+            state.activeItemKey = key;
+            document.getElementById('chordDropdown').value = '';
+            document.getElementById('exerciseDropdown').value = '';
+            const wasPlaying = state.isPlaying;
+            if (wasPlaying) stopPlayback();
+            renderAll();
+            if (wasPlaying) playSequence();
+        });
+
+        document.getElementById('playBtn').addEventListener('click', playSequence);
+
+        document.getElementById('doubleSpeedBtn').addEventListener('click', () => {
+            state.doubleSpeed = !state.doubleSpeed;
+            const btn = document.getElementById('doubleSpeedBtn');
+            if (state.doubleSpeed) {
+                btn.className = 'px-3 py-2.5 rounded-xl border border-amber-400 bg-amber-500/20 text-amber-300 text-xs font-bold flex items-center justify-center shadow-sm shadow-amber-900/40 transition-all cursor-pointer';
+            } else {
+                btn.className = 'px-3 py-2.5 rounded-xl border border-stone-700 bg-earth-950 hover:border-amber-500 text-stone-300 text-xs font-bold flex items-center justify-center transition-all cursor-pointer';
+            }
+        });
+
+        document.getElementById('auditionSingleBtn').addEventListener('click', async () => {
+            if (state.customHoles) {
+                const closedCount = state.customHoles.filter(v => v === 1).length + state.customHoles.filter(v => v === 0.5).length * 0.5;
+                const rootMidi = getEffectiveRootMidi();
+                const approxSemitone = state.saPosition === 'bottom'
+                    ? Math.round((state.holesCount - closedCount) * (12 / state.holesCount))
+                    : Math.max(0, Math.min(12, Math.round((3 - closedCount) * 2)));
+                const noteName = midiToNote(rootMidi + approxSemitone);
+                await initAudio();
+                triggerFluteAudioNote(noteName, 0.55, 0.9);
+                return;
+            }
+            playFluteNote(state.selectedInterval, 0.55);
+        });
+
+        document.getElementById('tanpuraBtn').addEventListener('click', async () => {
+            await initAudio();
+            state.droneActive = !state.droneActive;
+            const btn = document.getElementById('tanpuraBtn');
+            const dot = document.getElementById('tanpuraDot');
+
+            if (state.droneActive) {
+                btn.classList.add('border-bamboo-500', 'text-bamboo-200', 'bg-bamboo-950/40');
+                dot.className = 'w-2 h-2 rounded-full bg-bamboo-400 animate-pulse';
+            } else {
+                btn.classList.remove('border-bamboo-500', 'text-bamboo-200', 'bg-bamboo-950/40');
+                dot.className = 'w-2 h-2 rounded-full bg-stone-600';
+            }
+            updateDroneNotes();
+        });
+
+        document.getElementById('reverbBtn').addEventListener('click', async () => {
+            await initAudio();
+            if (state.reverbActive && state.reverbWet > 0) {
+                state.lastNonZeroReverbWet = state.reverbWet;
+                state.reverbActive = false;
+            } else {
+                state.reverbActive = true;
+                if (state.reverbWet <= 0) {
+                    state.reverbWet = state.lastNonZeroReverbWet > 0 ? state.lastNonZeroReverbWet : 0.38;
+                }
+            }
+            applyReverbSettings();
+        });
+
+        document.getElementById('reverbWetSlider').addEventListener('input', async (e) => {
+            const pct = parseInt(e.target.value, 10);
+            state.reverbWet = pct / 100;
+            if (state.reverbWet > 0) {
+                state.lastNonZeroReverbWet = state.reverbWet;
+                state.reverbActive = true;
+            } else {
+                state.reverbActive = false;
+            }
+            applyReverbSettings();
+        });
+
+        document.getElementById('instrumentSelect').addEventListener('change', async (e) => {
+            state.instrument = e.target.value;
+            const sampleGroup = document.getElementById('fluteSampleGroup');
+            if (sampleGroup) {
+                sampleGroup.style.display = state.instrument === 'flute' ? 'flex' : 'none';
+            }
+            await initAudio();
+            if (state.instrument === 'piano') {
+                ensurePianoSampler();
+            } else {
+                ensureFluteSampler(state.fluteSample);
+            }
+            if (!state.isPlaying) {
+                playFluteNote(state.selectedInterval, 0.45);
+            }
+        });
+
+        document.getElementById('fluteSampleSelect').addEventListener('change', async (e) => {
+            state.fluteSample = e.target.value;
+            const preset = FLUTE_SAMPLE_PRESETS[state.fluteSample] || FLUTE_SAMPLE_PRESETS.classic_bansuri;
+            if (fluteSampler) {
+                fluteSampler.volume.value = preset.volume;
+            }
+            await initAudio();
+            ensureFluteSampler(state.fluteSample);
+            playFluteNote(state.selectedInterval, 0.45);
+        });
+
+        document.getElementById('attackSlider').addEventListener('input', async (e) => {
+            const ms = parseInt(e.target.value, 10);
+            state.attackSec = ms / 1000;
+            document.getElementById('attackLabel').textContent = `${ms}ms`;
+            if (fluteFallbackSynth) {
+                fluteFallbackSynth.set({ envelope: { attack: Math.max(0.01, state.attackSec) } });
+            }
+        });
+
+        document.getElementById('gateSlider').addEventListener('input', (e) => {
+            const pct = parseInt(e.target.value, 10);
+            state.gateRatio = pct / 100;
+            document.getElementById('gateLabel').textContent = `${pct}%`;
+            const preset = FLUTE_SAMPLE_PRESETS[state.fluteSample] || FLUTE_SAMPLE_PRESETS.classic_bansuri;
+            const sustainRelease = Math.max(0.25, preset.release * (0.6 + state.gateRatio * 1.8));
+            const pianoRelease = Math.max(0.45, 1.4 * (0.6 + state.gateRatio * 1.8));
+            if (fluteSampler) {
+                try { fluteSampler.release = sustainRelease; } catch (err) {}
+            }
+            if (fluteFallbackSynth) {
+                fluteFallbackSynth.set({ envelope: { release: sustainRelease } });
+            }
+            if (pianoSampler) {
+                try { pianoSampler.release = pianoRelease; } catch (err) {}
+            }
+            if (pianoFallbackSynth) {
+                pianoFallbackSynth.set({ envelope: { release: pianoRelease } });
+            }
+        });
+
+        document.getElementById('gateSlider').addEventListener('input', (e) => {
+            const pct = parseInt(e.target.value, 10);
+            state.gateRatio = pct / 100;
+            document.getElementById('gateLabel').textContent = `${pct}%`;
+        });
+
+        document.getElementById('tempoSlider').addEventListener('input', (e) => {
+            state.tempo = parseInt(e.target.value, 10);
+            document.getElementById('bpmLabel').textContent = state.tempo;
+        });
+
+        document.getElementById('glissSlider').addEventListener('input', (e) => {
+            const pct = parseInt(e.target.value, 10);
+            state.glissando = pct / 100;
+            document.getElementById('glissLabel').textContent = `${pct}%`;
+        });
+
+        // Keyboard Shortcuts: Left/Right Arrows step through active sequence notes; Spacebar toggles playback
+        let keyboardStepIndex = -1;
+
+        document.addEventListener('keydown', (e) => {
+            const activeEl = document.activeElement;
+            const tag = activeEl ? activeEl.tagName.toUpperCase() : '';
+            const isFormControl = tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || (activeEl && activeEl.isContentEditable);
+
+            if (e.code === 'Space') {
+                // Only toggle playback if no form control / dropdown / button is focused
+                if (isFormControl || tag === 'BUTTON') return;
+                e.preventDefault();
+                playSequence();
+                return;
+            }
+
+            if (e.code === 'ArrowRight' || e.code === 'ArrowLeft') {
+                // Avoid hijacking arrow keys when interacting with dropdowns or sliders
+                if (isFormControl) return;
+                e.preventDefault();
+
+                const currentObj = getCurrentLibraryItem();
+                const playableSteps = currentObj.intervals
+                    .map((entry, idx) => normalizeStepEntry(entry, idx))
+                    .filter(step => !step.rest && typeof step.interval === 'number');
+
+                if (playableSteps.length === 0) return;
+
+                if (state.isPlaying) {
+                    stopPlayback();
+                }
+
+                // Sync keyboardStepIndex with currently selected interval if not yet initialized
+                if (keyboardStepIndex < 0 || keyboardStepIndex >= playableSteps.length) {
+                    const matchIdx = playableSteps.findIndex(s => s.interval === state.selectedInterval);
+                    keyboardStepIndex = matchIdx >= 0 ? matchIdx : 0;
+                } else if (e.code === 'ArrowRight') {
+                    keyboardStepIndex = (keyboardStepIndex + 1) % playableSteps.length;
+                } else {
+                    keyboardStepIndex = (keyboardStepIndex - 1 + playableSteps.length) % playableSteps.length;
+                }
+
+                const targetStep = playableSteps[keyboardStepIndex];
+                selectInterval(targetStep.interval, true);
+                highlightPlaybackStep(targetStep.pillIndex, targetStep.interval);
+            }
+        });
+
+        // Initial Render on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            applyReverbSettings();
+            renderAll();
+        });
+    </script>
+</body>
+</html>
