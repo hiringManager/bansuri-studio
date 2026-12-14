@@ -3,328 +3,223 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bansuri Sadhana · A Complete Course in the Indian Bamboo Flute</title>
-  <meta name="description" content="A complete, playable course in the bansuri: technique, fingering, ragas, tala, repertoire and daily practice, with audio for every lesson generated in your browser.">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <title>Sargam Studio · MusicXML to sargam</title>
+  <meta name="description" content="Browse a public-domain MusicXML library, read it as sargam, and hear it played by a synthesized orchestra with piano, loop, reverb and gate.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="prefetch" href="vendor/opensheetmusicdisplay.min.js" as="script">
+  <link rel="stylesheet" href="css/app.css">
 </head>
-<body data-page="home">
+<body>
 
-<header class="site-header">
-  <div class="wrap nav">
-    <a class="brand" href="index.html">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32" fill="none">
-          <path d="M3.5 19.5 23 6" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
-          <circle cx="10.8" cy="15.2" r="1.25" fill="currentColor"/>
-          <circle cx="14.7" cy="12.6" r="1.25" fill="currentColor"/>
-          <circle cx="18.5" cy="10" r="1.25" fill="currentColor"/>
-          <path d="M23 6c2.2-1.5 4.9-.5 5.7 1.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".6"/>
-        </svg>
-      </span>
-      <span class="brand-name">Bansuri Sadhana<small>बांसुरी साधना</small></span>
-    </a>
-    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
-    <nav class="nav-links" aria-label="Main">
-      <a href="index.html" class="active">Home</a>
-      <a href="instrument.html">Instrument</a>
-      <a href="first-notes.html">First Notes</a>
-      <a href="sargam.html">Sargam</a>
-      <a href="techniques.html">Techniques</a>
-      <a href="ragas.html">Ragas</a>
-      <a href="taal.html">Rhythm</a>
-      <a href="practice.html">Practice</a>
-      <a href="repertoire.html">Repertoire</a>
-      <a href="advanced.html">Advanced</a>
-      <a href="reference.html">Reference</a>
-    </nav>
-    <div class="settings" id="settingsMenu">
-      <button type="button" class="settings-btn" aria-haspopup="true" aria-expanded="false" aria-controls="settingsPanel" title="Settings">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="3.2"/>
-          <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.56-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.26.6.84 1 1.5 1H21a2 2 0 1 1 0 4h-.09c-.67 0-1.25.4-1.51 1z"/>
-        </svg>
-        <span class="sr-only">Settings</span>
-      </button>
-      <div class="settings-panel" id="settingsPanel" hidden>
-        <p class="settings-title">Settings</p>
-        <label class="settings-field" for="headerKey">Your bansuri (Sa)
-          <select id="headerKey" data-key-select></select>
-        </label>
-        <p class="settings-hint">The key names <strong>Sa</strong>, played with the first three holes closed (●●●○○○). With all holes closed the flute sounds <strong>Pa</strong>, a fourth below: a G bansuri's lowest note is D, which is why it may also be called a D flute in Western terms. Every demo and the tanpura transpose to this key.</p>
-      </div>
+<header class="topbar">
+  <a class="brand" href="../index.html" title="Back to Bansuri Sadhana">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 34 34" fill="none">
+        <path d="M5 24c7-1 12-5 15-11 2-4 5-6 9-6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+        <circle cx="10" cy="21" r="2.1" fill="currentColor"/>
+        <circle cx="16" cy="17" r="2.1" fill="currentColor"/>
+        <circle cx="21" cy="12" r="2.1" fill="currentColor"/>
+        <path d="M26 7c2.4 0 4 1.6 4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>
+      </svg>
+    </span>
+    <span class="brand-name">Sargam Studio<small>MusicXML → swara</small></span>
+  </a>
+
+  <div class="transport" role="group" aria-label="Playback controls">
+    <button id="btnPlay" class="transport-btn" data-state="paused" aria-label="Play" title="Play (Space)" disabled>
+      <svg class="ico ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+      <svg class="ico ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></svg>
+    </button>
+    <button id="btnStop" class="transport-btn ghost" aria-label="Stop" title="Stop (Esc)" disabled>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5" fill="currentColor"/></svg>
+    </button>
+    <button id="btnLoop" class="chip-btn" aria-pressed="false" title="Loop the piece" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11V9a4 4 0 0 1 4-4h10m0 0-3-3m3 3-3 3M20 13v2a4 4 0 0 1-4 4H6m0 0 3 3m-3-3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Loop
+    </button>
+    <div class="timebox" aria-live="off">
+      <span id="timeNow">0:00</span><span class="slash">/</span><span id="timeTotal">0:00</span>
     </div>
+    <label class="tempo-meter" for="tempoRange">Tempo
+      <input id="tempoRange" type="range" min="20" max="240" step="1" value="100" aria-label="Tempo in beats per minute">
+      <output id="tempoValue" for="tempoRange">100</output>
+      <span class="tempo-unit">bpm</span>
+    </label>
   </div>
+
+  <div class="top-actions">
+    <button id="btnImport" class="btn btn-primary btn-sm" title="MusicXML is preferred; MIDI is accepted">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Import MusicXML / MIDI
+    </button>
+    <input type="file" id="fileInput" accept=".musicxml,.xml,.mxl,.mid,.midi,application/xml,text/xml,audio/midi,audio/x-midi" hidden>
+  </div>
+
+  <div class="progress" aria-hidden="true"><div id="progressFill"></div></div>
 </header>
 
-<main>
-
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">बांसुरी साधना <span class="en">· A complete course</span></p>
-        <h1>Learn the <em>bansuri</em>, one breath at a time.</h1>
-        <p class="lede">From your first wavering note to alap in Yaman, Darbari and Bhairavi: technique, ragas, rhythm and repertoire, with every lesson playable right here in your browser.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="first-notes.html">Start the course →</a>
-          <a class="btn btn-ghost" href="ragas.html">Explore the ragas</a>
-        </div>
-        <div class="hero-badges">
-          <span><span class="dot"></span> 10 modules</span>
-          <span><span class="dot"></span> 24 techniques</span>
-          <span><span class="dot"></span> 42 ragas</span>
-          <span><span class="dot"></span> audio on every lesson</span>
-        </div>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="mandala"></div>
-        <svg viewBox="0 0 520 190" fill="none">
-          <defs>
-            <linearGradient id="bambooGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#dcc98f"/>
-              <stop offset=".45" stop-color="#c6ab67"/>
-              <stop offset="1" stop-color="#9c7e3d"/>
-            </linearGradient>
-          </defs>
-          <g transform="rotate(-7 260 95)">
-            <rect x="10" y="82" width="500" height="27" rx="13.5" fill="url(#bambooGrad)" stroke="#8a6f31" stroke-width="1.4"/>
-            <path d="M170 83v25M320 83v25M440 83v25" stroke="#8a6f31" stroke-width="2" opacity=".45"/>
-            <g fill="#8c4a30">
-              <rect x="150" y="80" width="8" height="31" rx="3"/>
-              <rect x="300" y="80" width="8" height="31" rx="3"/>
-              <rect x="420" y="80" width="8" height="31" rx="3"/>
-              <rect x="488" y="80" width="8" height="31" rx="3"/>
-            </g>
-            <ellipse cx="62" cy="95.5" rx="8.5" ry="6.5" fill="#4a3514"/>
-            <g fill="#4a3514">
-              <ellipse cx="196" cy="95.5" rx="6" ry="5"/>
-              <ellipse cx="236" cy="95.5" rx="6" ry="5"/>
-              <ellipse cx="276" cy="95.5" rx="6" ry="5"/>
-              <ellipse cx="346" cy="95.5" rx="6" ry="5"/>
-              <ellipse cx="386" cy="95.5" rx="6" ry="5"/>
-              <ellipse cx="456" cy="95.5" rx="6" ry="5"/>
-            </g>
-          </g>
-          <g fill="#a8452a" opacity=".65">
-            <circle cx="112" cy="44" r="3.5"/>
-            <circle cx="300" cy="28" r="2.6"/>
-            <circle cx="418" cy="52" r="3"/>
-          </g>
-          <g stroke="#a8452a" stroke-width="1" opacity=".3" fill="none">
-            <path d="M92 66c18-16 40-20 62-14"/>
-            <path d="M284 50c16-12 34-14 50-9"/>
-            <path d="M396 74c12-10 26-13 40-9"/>
-          </g>
-        </svg>
-        <div class="hero-caption">बांसुरी · bamboo · breath</div>
-      </div>
+<main class="layout">
+  <aside class="sidebar" aria-label="Music library">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input id="search" type="search" placeholder="Search pieces, composers…" autocomplete="off" aria-label="Search pieces">
+      <kbd>/</kbd>
+      <button id="btnRandom" class="random-btn" type="button" title="Open a random piece" aria-label="Open a random piece">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l8 10h4m0 0-3-3m3 3-3 3M4 17h4l2-2.5M14 9.5 16 7h4m0 0-3-3m3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
     </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">पाठ्यक्रम <span class="en">· The path</span></p>
-        <h2>A whole course, from first sound to raga.</h2>
-        <p class="lede">Ten modules, designed to be worked through in order. Each one is self-contained, with explanations, exercises, notation and audio you can play instantly.</p>
-      </div>
-
-      <div class="grid grid-3">
-        <a class="card card-hover module-card reveal" href="instrument.html">
-          <span class="module-num">Module 01</span>
-          <h3>The Instrument</h3>
-          <p>Anatomy, keys and sizes, how to hold it, how to buy one, and how to care for bamboo.</p>
-          <span class="arrow">→</span>
-        </a>
-        <a class="card card-hover module-card reveal" href="first-notes.html">
-          <span class="module-num">Module 02</span>
-          <h3>First Notes</h3>
-          <p>Posture, embouchure, your first sound, long tones and the full fingering chart.</p>
-          <span class="arrow">→</span>
-        </a>
-        <a class="card card-hover module-card reveal" href="sargam.html">
-          <span class="module-num">Module 03</span>
-          <h3>Sargam &amp; Scales</h3>
-          <p>The twelve swaras, the ten thaats, 22 alankars and a phrase builder of your own.</p>
-          <span class="arrow">→</span>
-        </a>
-        <a class="card card-hover module-card reveal" href="techniques.html">
-          <span class="module-num">Module 04</span>
-          <h3>Techniques</h3>
-          <p>Meend, kan, murki, khatka, gamak, andolan, tan, tonguing, circular breathing and more.</p>
-          <span class="arrow">→</span>
-        </a>
-        <a class="card card-hover module-card reveal" href="ragas.html">
-          <span class="module-num">Module 05</span>
-          <h3>Ragas</h3>
-          <p>Forty-two ragas with aroha, avaroha, pakad and a playable alap phrase for each.</p>
-          <span class="arrow">→</span>
-        </a>
-        <a class="card card-hover module-card reveal" href="taal.html">
-          <span class="module-num">Module 06</span>
-          <h3>Rhythm &amp; Tala</h3>
-          <p>Sam, khali, vibhag and theka, with six talas you can hear at three tempos.</p>
-          <span class="arrow">→</span>
-        </a>
-        <a class="card card-hover module-card reveal" href="practice.html">
-          <span class="module-num">Module 07</span>
-          <h3>Practice</h3>
-          <p>A practice room with tabla metronome, breath trainer and log, plus ear training and daily routines.</p>
-          <span class="arrow">→</span>
-        </a>
-        <a class="card card-hover module-card reveal" href="repertoire.html">
-          <span class="module-num">Module 08</span>
-          <h3>Repertoire</h3>
-          <p>Nine compositions with full notation and tabla accompaniment, from bhajan to bandish.</p>
-          <span class="arrow">→</span>
-        </a>
-        <a class="card card-hover module-card reveal" href="advanced.html">
-          <span class="module-num">Module 09</span>
-          <h3>Advanced Study</h3>
-          <p>Raga families, ati-komal notes, performance architecture, advanced ornaments and a year-long arc.</p>
-          <span class="arrow">→</span>
-        </a>
-        <a class="card card-hover module-card reveal" href="reference.html">
-          <span class="module-num">Module 10</span>
-          <h3>Reference</h3>
-          <p>Fingering chart, glossary, listening list, FAQ, and notes on sources.</p>
-          <span class="arrow">→</span>
-        </a>
-      </div>
+    <div class="sidebar-meta">
+      <span id="libCount">Loading library…</span>
+      <span id="libHint" class="muted"></span>
     </div>
-  </section>
+    <div id="quickFilters" class="quick-filters" role="group" aria-label="Quick filters"></div>
+    <ul id="songList" class="song-list"></ul>
+  </aside>
 
-  <section class="section" id="progress">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">प्रगति <span class="en">· Your progress</span></p>
-        <h2>Keep your place.</h2>
-        <p>Mark modules complete as you go. Your progress is saved in this browser, and the ring in the header always shows where you are.</p>
-      </div>
-      <div id="progressDashboard"></div>
-    </div>
-  </section>
+  <section class="stage" id="stage" aria-label="Score and controls">
+    <div id="stageStatus" class="stage-status" hidden><span class="spinner" aria-hidden="true"></span><span id="stageStatusText">Loading…</span></div>
+    <div class="piece-card">
+      <header class="piece-head">
+        <div class="piece-title-wrap">
+          <p class="eyebrow" id="pieceSource">Sargam Studio</p>
+          <h1 id="pieceTitle">Choose a piece</h1>
+          <p id="pieceComposer" class="composer"></p>
+        </div>
+        <div id="pieceBadges" class="badges"></div>
+      </header>
 
-  <section class="section section-alt">
-    <div class="wrap">
-      <div class="two-col wide-left">
-        <div>
-          <p class="eyebrow">शुरुआत <span class="en">· Begin here</span></p>
-          <h2>Your first five minutes</h2>
-          <p>No flute yet? No problem. Listen to the seven swaras first: this is the Bilawal scale, the natural "do re mi" of the bansuri. Then read the first module and learn how the instrument is held.</p>
-          <p style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-            <button type="button" class="listen-btn solid" data-phrase="S R G M P D N S'" data-tempo="0.42" data-label="The seven swaras (Bilawal scale)"><span class="lb-icon" aria-hidden="true"></span> The seven swaras</button>
-            <button type="button" class="listen-btn" data-phrase="S P S P S P" data-tempo="0.5" data-label="Sa–Pa tuning exercise"><span class="lb-icon" aria-hidden="true"></span> Sa–Pa tuning</button>
-          </p>
-          <p class="small muted" style="margin-top:16px">All sound is synthesized live in your browser with the Web Audio API: a bamboo-flute voice, a tanpura drone and a tabla. No audio files, no downloads.</p>
-        </div>
-        <div class="card">
-          <h3 style="margin-top:0">What you need</h3>
-          <ul class="clean-list check" style="margin-bottom:14px">
-            <li>A bansuri in C, G, A or similar (a medium flute is easiest to begin)</li>
-            <li>20 minutes a day, more often is better than longer</li>
-            <li>A quiet room and a mirror</li>
-            <li>Optional: a tanpura app or the drone in this course</li>
-          </ul>
-          <a class="btn btn-sm btn-ghost" href="instrument.html#buying">Read the buying guide →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="two-col">
-        <div>
-          <p class="eyebrow">अभ्यास <span class="en">· How to use this course</span></p>
-          <h2>Play every example.</h2>
-          <p>Reading about the bansuri is not the same as playing it. Every demo has a play button: use it, imitate it, then play it yourself. Where a technique has several forms, you will find several demos side by side.</p>
-          <p>The ragas and techniques pages are also reference material. You do not have to finish them before moving on. Return to them as your ear grows.</p>
-        </div>
-        <div class="card" style="background:var(--green);border-color:var(--green);color:#eee8d6">
-          <div class="quote" style="border-left-color:var(--marigold);color:#f6f1e2;margin:0 0 18px;font-size:1.22rem">
-            “For me, ragas are gods or goddesses, all members of a great family. I can call one of them any moment and immerse myself in its musicality.”
-            <cite style="color:rgba(246,241,226,.6)">Hariprasad Chaurasia</cite>
+      <div class="toolbar">
+        <label class="field" for="voiceSelect">Voice
+          <select id="voiceSelect"></select>
+        </label>
+        <div class="field">
+          <span class="field-label">Playback key</span>
+          <div class="key-row">
+            <select id="saSelect" aria-label="Playback key" title="Transposes the piano labels, playback and sheet music. The sargam score keeps its written key."></select>
+            <button id="btnKeyLock" class="lock-btn" type="button" aria-pressed="false" aria-label="Lock playback key" title="Keep this playback key when loading other pieces">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
           </div>
-          <p class="small" style="color:rgba(238,232,214,.75);margin:0">The word <em>sadhana</em> means sustained, devoted practice. That is the spirit of this course: not a race through scales, but a habit of listening and returning.</p>
+        </div>
+        <div class="field">
+          <span class="field-label">Diatonic transpose</span>
+          <select id="diatonicSelect" aria-label="Diatonic transposition" title="Moves notes by scale degrees inside the playback key, keeping their alterations">
+            <option value="0">None</option>
+            <optgroup label="Up">
+              <option value="1">Up a 2nd</option>
+              <option value="2">Up a 3rd</option>
+              <option value="3">Up a 4th</option>
+              <option value="4">Up a 5th</option>
+              <option value="5">Up a 6th</option>
+              <option value="6">Up a 7th</option>
+              <option value="7">Up an octave</option>
+            </optgroup>
+            <optgroup label="Down">
+              <option value="-1">Down a 2nd</option>
+              <option value="-2">Down a 3rd</option>
+              <option value="-3">Down a 4th</option>
+              <option value="-4">Down a 5th</option>
+              <option value="-5">Down a 6th</option>
+              <option value="-6">Down a 7th</option>
+              <option value="-7">Down an octave</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="toolbar-spacer"></div>
+        <button id="btnFav" class="icon-btn" type="button" aria-pressed="false" aria-label="Favourite this piece" title="Favourite">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="label-switch" role="group" aria-label="Piano key labels">
+          <button type="button" data-labels="notes" class="active" aria-pressed="true">Notes</button>
+          <button type="button" data-labels="sargam" aria-pressed="false">Sargam</button>
         </div>
       </div>
 
-      <div class="stat-row">
-        <div class="stat"><b>24</b><span>Techniques taught</span></div>
-        <div class="stat"><b>42</b><span>Ragas profiled</span></div>
-        <div class="stat"><b>10</b><span>Talas with audio</span></div>
-        <div class="stat"><b>∞</b><span>Breaths to practice</span></div>
+      <div id="partInstruments" class="part-strip" aria-label="Instruments per part"></div>
+    </div>
+
+    <div class="score-card">
+      <div class="score-head">
+        <div class="score-title">
+          <h2>Score</h2>
+          <div class="view-switch" role="group" aria-label="Score view">
+            <button type="button" data-view="sargam" class="active" aria-pressed="true">Sargam</button>
+            <button type="button" data-view="sheet" aria-pressed="false">Sheet music</button>
+          </div>
+          <button id="btnFollow" class="chip-btn tiny" type="button" aria-pressed="true" title="Scroll the sheet to follow playback" hidden>Follow</button>
+          <button id="btnCopySargam" class="chip-btn tiny" type="button" title="Copy the sargam as plain text">Copy sargam</button>
+        </div>
+        <div class="legend" aria-hidden="true">
+          <span><b>S</b> Sa</span>
+          <span><b>R</b> Re</span>
+          <span><b>G</b> Ga</span>
+          <span><b>M</b> Ma</span>
+          <span><b>P</b> Pa</span>
+          <span><b>D</b> Dha</span>
+          <span><b>N</b> Ni</span>
+          <span class="legend-note">lowercase = komal · dot = octave</span>
+        </div>
+      </div>
+      <div id="sargamScore" class="sargam-score"></div>
+      <div id="sheetScore" class="sheet-score" hidden></div>
+    </div>
+
+    <div class="effects-row">
+      <div class="fx-card">
+        <div class="fx-head">
+          <label class="switch"><input type="checkbox" id="reverbOn"><span class="switch-ui"></span> Reverb</label>
+          <span id="reverbVal" class="fx-val">30%</span>
+        </div>
+        <input type="range" id="reverbMix" min="0" max="100" value="30" aria-label="Reverb amount">
+        <p class="fx-hint">A hall impulse generated in the browser, mixed under the dry signal.</p>
+      </div>
+
+      <div class="fx-card">
+        <div class="fx-head">
+          <label class="switch"><input type="checkbox" id="gateOn"><span class="switch-ui"></span> Gate</label>
+          <span id="gateVal" class="fx-val">70%</span>
+        </div>
+        <div class="fx-row">
+          <select id="gateRate" aria-label="Gate rate">
+            <option value="1">1/4</option>
+            <option value="0.5" selected>1/8</option>
+            <option value="0.25">1/16</option>
+          </select>
+          <input type="range" id="gateDepth" min="0" max="100" value="70" aria-label="Gate depth">
+        </div>
+        <p class="fx-hint">A rhythmic chopper locked to the tempo. Try 1/16 at full depth.</p>
+      </div>
+
+      <div class="fx-card fx-about">
+        <h3>Reading the score</h3>
+        <p>The sargam score always stays in the piece's written key. <b>Playback key</b> only transposes what you hear and the piano labels, so you can move a piece to a comfortable key without changing its notation.</p>
       </div>
     </div>
   </section>
-
-  <section class="section section-alt">
-    <div class="wrap center" style="max-width:760px">
-      <p class="eyebrow" style="justify-content:center">क्यों <span class="en">· Why the bansuri?</span></p>
-      <h2>One piece of bamboo, a whole world of music.</h2>
-      <p class="lede" style="margin-inline:auto">The bansuri is one of the oldest instruments in India and one of the youngest voices on the classical stage. It is spoken of in the Vedas and the Natya Shastra, painted in the hands of Krishna, and yet it became a solo concert instrument only in the 1940s, largely through Pannalal Ghosh. That double life is part of its charm: ancient and new, folk and classical, simple and endlessly deep.</p>
-      <p style="margin-bottom:0"><a class="btn btn-green" href="instrument.html">Meet the instrument →</a></p>
-    </div>
-  </section>
-
 </main>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <a class="brand" href="index.html">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32" fill="none">
-              <path d="M3.5 19.5 23 6" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
-              <circle cx="10.8" cy="15.2" r="1.25" fill="currentColor"/>
-              <circle cx="14.7" cy="12.6" r="1.25" fill="currentColor"/>
-              <circle cx="18.5" cy="10" r="1.25" fill="currentColor"/>
-            </svg>
-          </span>
-          <span class="brand-name">Bansuri Sadhana<small>बांसुरी साधना</small></span>
-        </a>
-        <p style="margin-top:18px;max-width:34ch;font-size:.9rem;opacity:.8">A complete, playable course in the Indian bamboo flute. Made for learners, with respect for the tradition that carries it.</p>
-      </div>
-      <div>
-        <h4>Course</h4>
-        <ul>
-          <li><a href="instrument.html">The Instrument</a></li>
-          <li><a href="first-notes.html">First Notes</a></li>
-          <li><a href="sargam.html">Sargam &amp; Scales</a></li>
-          <li><a href="techniques.html">Techniques</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Practice</h4>
-        <ul>
-          <li><a href="ragas.html">Ragas</a></li>
-          <li><a href="taal.html">Rhythm &amp; Tala</a></li>
-          <li><a href="practice.html">Daily Practice</a></li>
-          <li><a href="repertoire.html">Repertoire</a></li>
-          <li><a href="advanced.html">Advanced Study</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Reference</h4>
-        <ul>
-          <li><a href="reference.html">Fingering &amp; Glossary</a></li>
-          <li><a href="reference.html#listening">Listening List</a></li>
-          <li><a href="reference.html#faq">FAQ</a></li>
-          <li><a href="reference.html#sources">Sources</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© <span data-year></span> Bansuri Sadhana · made for learners</span>
-      <span>All audio is synthesized in your browser · no recordings used</span>
-    </div>
+<footer class="piano-dock">
+  <div class="piano-top">
+    <span class="piano-title">Keyboard</span>
+    <span id="keyReadout" class="key-readout">Ready</span>
+    <label class="volume-control" for="volumeRange">Vol
+      <input id="volumeRange" type="range" min="0" max="100" value="85" aria-label="Master volume">
+    </label>
+    <span class="piano-hint">Click a key to hear it</span>
+  </div>
+  <div class="piano-scroll">
+    <div id="piano" class="piano" data-labels="notes"></div>
   </div>
 </footer>
 
-<script src="assets/js/data.js"></script>
-<script src="assets/js/audio.js"></script>
-<script src="assets/js/ui.js"></script>
+<div id="notices" class="notices" aria-live="polite"></div>
+
+<script src="js/sargam.js"></script>
+<script src="js/musicxml.js"></script>
+<script src="js/midi.js"></script>
+<script src="js/mxl.js"></script>
+<script src="js/instruments.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
