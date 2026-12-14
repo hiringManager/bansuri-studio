@@ -1,0 +1,336 @@
+{
+ "name": "Curated favourites",
+ "source": "Hand-arranged melodies and public-domain editions",
+ "count": 12,
+ "generated": "2026-12-11",
+ "pieces": [
+  {
+   "id": "curated-twinkle",
+   "title": "Twinkle, Twinkle, Little Star",
+   "composer": "Traditional",
+   "collection": "Curated favourites",
+   "key": "C major",
+   "fifths": 0,
+   "mode": "major",
+   "time": "4/4",
+   "tempo": 100,
+   "parts": [
+    "Flute",
+    "Piano"
+   ],
+   "partCount": 2,
+   "voiceCount": 2,
+   "notes": 114,
+   "beats": 48,
+   "level": 1,
+   "tags": [
+    "curated",
+    "nursery",
+    "starter",
+    "duet"
+   ],
+   "file": "curated/twinkle.musicxml"
+  },
+  {
+   "id": "curated-ode-to-joy",
+   "title": "Ode to Joy",
+   "composer": "L. van Beethoven",
+   "collection": "Curated favourites",
+   "key": "C major",
+   "fifths": 0,
+   "mode": "major",
+   "time": "4/4",
+   "tempo": 104,
+   "parts": [
+    "Flute",
+    "Cello"
+   ],
+   "partCount": 2,
+   "voiceCount": 2,
+   "notes": 46,
+   "beats": 32,
+   "level": 1,
+   "tags": [
+    "curated",
+    "classical",
+    "starter",
+    "duet"
+   ],
+   "file": "curated/ode-to-joy.musicxml"
+  },
+  {
+   "id": "curated-happy-birthday",
+   "title": "Happy Birthday",
+   "composer": "Traditional",
+   "collection": "Curated favourites",
+   "key": "C major",
+   "fifths": 0,
+   "mode": "major",
+   "time": "3/4",
+   "tempo": 110,
+   "parts": [
+    "Flute",
+    "Piano"
+   ],
+   "partCount": 2,
+   "voiceCount": 2,
+   "notes": 75,
+   "beats": 39,
+   "level": 1,
+   "tags": [
+    "curated",
+    "nursery",
+    "starter",
+    "duet"
+   ],
+   "file": "curated/happy-birthday.musicxml"
+  },
+  {
+   "id": "curated-jingle-bells",
+   "title": "Jingle Bells",
+   "composer": "James Lord Pierpont",
+   "collection": "Curated favourites",
+   "key": "C major",
+   "fifths": 0,
+   "mode": "major",
+   "time": "4/4",
+   "tempo": 120,
+   "parts": [
+    "Flute",
+    "Piano"
+   ],
+   "partCount": 2,
+   "voiceCount": 2,
+   "notes": 73,
+   "beats": 32,
+   "level": 1,
+   "tags": [
+    "curated",
+    "holiday",
+    "starter",
+    "duet"
+   ],
+   "file": "curated/jingle-bells.musicxml"
+  },
+  {
+   "id": "curated-mary-had-a-little-lamb",
+   "title": "Mary Had a Little Lamb",
+   "composer": "Traditional",
+   "collection": "Curated favourites",
+   "key": "C major",
+   "fifths": 0,
+   "mode": "major",
+   "time": "4/4",
+   "tempo": 108,
+   "parts": [
+    "Flute"
+   ],
+   "partCount": 1,
+   "voiceCount": 1,
+   "notes": 26,
+   "beats": 32,
+   "level": 1,
+   "tags": [
+    "curated",
+    "nursery",
+    "starter"
+   ],
+   "file": "curated/mary-had-a-little-lamb.musicxml"
+  },
+  {
+   "id": "curated-frere-jacques",
+   "title": "Frère Jacques",
+   "composer": "Traditional",
+   "collection": "Curated favourites",
+   "key": "C major",
+   "fifths": 0,
+   "mode": "major",
+   "time": "4/4",
+   "tempo": 100,
+   "parts": [
+    "Flute",
+    "Clarinet"
+   ],
+   "partCount": 2,
+   "voiceCount": 2,
+   "notes": 64,
+   "beats": 40,
+   "level": 1,
+   "tags": [
+    "curated",
+    "nursery",
+    "round",
+    "two voices"
+   ],
+   "file": "curated/frere-jacques.musicxml"
+  },
+  {
+   "id": "curated-row-your-boat",
+   "title": "Row, Row, Row Your Boat",
+   "composer": "Traditional",
+   "collection": "Curated favourites",
+   "key": "C major",
+   "fifths": 0,
+   "mode": "major",
+   "time": "6/8",
+   "tempo": 100,
+   "parts": [
+    "Flute",
+    "Harp"
+   ],
+   "partCount": 2,
+   "voiceCount": 2,
+   "notes": 64,
+   "beats": 18,
+   "level": 1,
+   "tags": [
+    "curated",
+    "nursery",
+    "starter",
+    "duet"
+   ],
+   "file": "curated/row-your-boat.musicxml"
+  },
+  {
+   "id": "curated-london-bridge",
+   "title": "London Bridge Is Falling Down",
+   "composer": "Traditional",
+   "collection": "Curated favourites",
+   "key": "C major",
+   "fifths": 0,
+   "mode": "major",
+   "time": "4/4",
+   "tempo": 112,
+   "parts": [
+    "Flute"
+   ],
+   "partCount": 1,
+   "voiceCount": 1,
+   "notes": 24,
+   "beats": 32,
+   "level": 1,
+   "tags": [
+    "curated",
+    "nursery",
+    "starter"
+   ],
+   "file": "curated/london-bridge.musicxml"
+  },
+  {
+   "id": "curated-old-macdonald",
+   "title": "Old MacDonald Had a Farm",
+   "composer": "Traditional",
+   "collection": "Curated favourites",
+   "key": "G major",
+   "fifths": 1,
+   "mode": "major",
+   "time": "4/4",
+   "tempo": 112,
+   "parts": [
+    "Violin"
+   ],
+   "partCount": 1,
+   "voiceCount": 1,
+   "notes": 25,
+   "beats": 32,
+   "level": 1,
+   "tags": [
+    "curated",
+    "nursery",
+    "starter",
+    "G major"
+   ],
+   "file": "curated/old-macdonald.musicxml"
+  },
+  {
+   "id": "curated-canon-in-d",
+   "title": "Canon in D · theme",
+   "composer": "Johann Pachelbel",
+   "collection": "Curated favourites",
+   "key": "D major",
+   "fifths": 2,
+   "mode": "major",
+   "time": "4/4",
+   "tempo": 72,
+   "parts": [
+    "Violin",
+    "Cello",
+    "Harp"
+   ],
+   "partCount": 3,
+   "voiceCount": 3,
+   "notes": 72,
+   "beats": 32,
+   "level": 1,
+   "tags": [
+    "curated",
+    "classical",
+    "baroque",
+    "trio",
+    "starter"
+   ],
+   "file": "curated/canon-in-d.musicxml"
+  },
+  {
+   "id": "curated-flower-duet",
+   "title": "Flower Duet (Lakmé)",
+   "composer": "Léo Delibes",
+   "collection": "Curated favourites",
+   "key": "B major",
+   "fifths": 5,
+   "mode": "major",
+   "time": "6/8",
+   "tempo": 60,
+   "parts": [
+    "Clarinet",
+    "Horn 1",
+    "Horn 2",
+    "Violin I",
+    "Violin II",
+    "Viola",
+    "Cello",
+    "Contrabass"
+   ],
+   "partCount": 8,
+   "voiceCount": 9,
+   "notes": 3071,
+   "beats": 2085,
+   "level": 3,
+   "tags": [
+    "curated",
+    "classical",
+    "opera",
+    "delibes",
+    "duet"
+   ],
+   "file": "curated/flower-duet.musicxml"
+  },
+  {
+   "id": "curated-satie-gymnopedie-1",
+   "title": "Gymnopédie No. 1",
+   "composer": "Erik Satie",
+   "collection": "Curated favourites",
+   "key": "D major",
+   "fifths": 2,
+   "mode": "major",
+   "time": "3/4",
+   "tempo": 66,
+   "parts": [
+    "Piano"
+   ],
+   "partCount": 1,
+   "voiceCount": 4,
+   "notes": 340,
+   "beats": 933,
+   "level": 2,
+   "tags": [
+    "curated",
+    "classical",
+    "modernist",
+    "impressionist",
+    "piano"
+   ],
+   "file": "curated/satie-gymnopedie-1.musicxml"
+  }
+ ]
+}

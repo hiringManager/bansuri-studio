@@ -1,0 +1,791 @@
+{
+ "name": "Christmas carols",
+ "source": "Open Hymnal Project (public domain)",
+ "count": 29,
+ "generated": "2026-12-11",
+ "pieces": [
+  {
+   "id": "christmas-angels-from-the-realms-of-glory",
+   "title": "Angels From the Realms of Glory",
+   "composer": "Henry Smart",
+   "collection": "Christmas carols",
+   "key": "C major",
+   "fifths": 0,
+   "mode": "major",
+   "time": "4/4",
+   "tempo": 90,
+   "parts": [
+    "Choir"
+   ],
+   "partCount": 1,
+   "voiceCount": 1,
+   "notes": 93,
+   "beats": 96,
+   "level": 1,
+   "tags": [
+    "christmas",
+    "carol",
+    "hymn",
+    "choral",
+    "curated"
+   ],
+   "file": "christmas/angels-from-the-realms-of-glory.musicxml"
+  },
+  {
+   "id": "christmas-angels-we-have-heard-on-high",
+   "title": "Angels We Have Heard On High",
+   "composer": "Traditional French",
+   "collection": "Christmas carols",
+   "key": "F major",
+   "fifths": -1,
+   "mode": "major",
+   "time": "4/4",
+   "tempo": 90,
+   "parts": [
+    "Choir"
+   ],
+   "partCount": 1,
+   "voiceCount": 1,
+   "notes": 136,
+   "beats": 168,
+   "level": 2,
+   "tags": [
+    "christmas",
+    "carol",
+    "hymn",
+    "choral",
+    "curated"
+   ],
+   "file": "christmas/angels-we-have-heard-on-high.musicxml"
+  },
+  {
+   "id": "christmas-away-in-a-manger",
+   "title": "Away In A Manger",
+   "composer": "James R. Murray",
+   "collection": "Christmas carols",
+   "key": "F major",
+   "fifths": -1,
+   "mode": "major",
+   "time": "3/4",
+   "tempo": 90,
+   "parts": [
+    "Choir"
+   ],
+   "partCount": 1,
+   "voiceCount": 1,
+   "notes": 66,
+   "beats": 96,
+   "level": 1,
+   "tags": [
+    "christmas",
+    "carol",
+    "hymn",
+    "choral",
+    "curated"
+   ],
+   "file": "christmas/away-in-a-manger.musicxml"
+  },
+  {
+   "id": "christmas-come-your-hearts-and-voices-raising",
+   "title": "Come, Your Hearts and Voices Raising",
+   "composer": "Traditional",
+   "collection": "Christmas carols",
+   "key": "F major",
+   "fifths": -1,
+   "mode": "major",
+   "time": "3/4",
+   "tempo": 90,
+   "parts": [
+    "Choir"
+   ],
+   "partCount": 1,
+   "voiceCount": 1,
+   "notes": 69,
+   "beats": 96,
+   "level": 1,
+   "tags": [
+    "christmas",
+    "carol",
+    "hymn",
+    "choral",
+    "curated"
+   ],
+   "file": "christmas/come-your-hearts-and-voices-raising.musicxml"
+  },
+  {
+   "id": "christmas-far-far-away-on-judea-s-plains",
+   "title": "Far, Far Away On Judea's Plains",
+   "composer": "Traditional",
+   "collection": "Christmas carols",
+   "key": "F major",
+   "fifths": -1,
+   "mode": "major",
+   "time": "4/4",
+   "tempo": 90,
+   "parts": [
+    "Choir"
+   ],
+   "partCount": 1,
+   "voiceCount": 1,
+   "notes": 98,
+   "beats": 96,
+   "level": 1,
+   "tags": [
+    "christmas",
+    "carol",
+    "hymn",
+    "choral",
+    "curated"
+   ],
+   "file": "christmas/far-far-away-on-judea-s-plains.musicxml"
+  },
+  {
+   "id": "christmas-from-heaven-above-to-earth-i-come",
+   "title": "From Heaven Above To Earth I Come",
+   "composer": "Martin Luther",
+   "collection": "Christmas carols",
+   "key": "D major",
+   "fifths": 2,
+   "mode": "major",
+   "time": "4/4",
+   "tempo": 90,
+   "parts": [
+    "Choir"
+   ],
+   "partCount": 1,
+   "voiceCount": 1,
+   "notes": 66,
+   "beats": 64,
+   "level": 1,
+   "tags": [
+    "christmas",
+    "carol",
+    "hymn",
+    "choral",
+    "curated"
+   ],
+   "file": "christmas/from-heaven-above-to-earth-i-come.musicxml"
+  },
+  {
+   "id": "christmas-gentle-mary-laid-her-child",
+   "title": "Gentle Mary Laid Her Child",
+   "composer": "Traditional Dutch (Tempus adest floridum)",
+   "collection": "Christmas carols",
+   "key": "A major",
+   "fifths": 3,
+   "mode": "major",
+   "time": "4/4",
+   "tempo": 90,
+   "parts": [
+    "Choir"
+   ],
+   "partCount": 1,
+   "voiceCount": 1,
+   "notes": 106,
+   "beats": 136,
+   "level": 1,
+   "tags": [
+    "christmas",
+    "carol",
+    "hymn",
+    "choral",
+    "curated"
+   ],
+   "file": "christmas/gentle-mary-laid-her-child.musicxml"
+  },
+  {
+   "id": "christmas-god-rest-ye-merry-gentlemen",
+   "title": "God Rest Ye Merry Gentlemen",
+   "composer": "Traditional English",
+   "collection": "Christmas carols",
+   "key": "G major",
+   "fifths": 1,
+   "mode": "major",
+   "time": "4/4",
+   "tempo": 90,
+   "parts": [
+    "Choir"
+   ],
+   "partCount": 1,
+   "voiceCount": 1,
+   "notes": 136,
+   "beats": 152,
+   "level": 2,
+   "tags": [
+    "christmas",
+    "carol",
+    "hymn",
+    "choral",
+    "curated"
+   ],
+   "file": "christmas/god-rest-ye-merry-gentlemen.musicxml"
+  },
+  {
+   "id": "christmas-hark-the-herald-angels-sing",
+   "title": "Hark! The Herald Angels Sing",
+   "composer": "Felix Mendelssohn",
+   "collection": "Christmas carols",
+   "key": "F major",
+   "fifths": -1,
+   "mode": "major",
+   "time": "4/4",
+   "tempo": 90,
+   "parts": [
+    "Choir"
+   ],
+   "partCount": 1,
+   "voiceCount": 1,
+   "notes": 146,
+   "beats": 160,
+   "level": 2,
+   "tags": [
+    "christmas",
+    "carol",
+    "hymn",
+    "choral",
+    "curated"
+   ],
+   "file": "christmas/hark-the-herald-angels-sing.musicxml"
+  },
+  {
+   "id": "christmas-i-heard-the-bells-on-christmas-day",
+   "title": "I Heard The Bells On Christmas Day",
+   "composer": "John Baptiste Calkin (Waltham)",
+   "collection": "Christmas carols",
+   "key": "Eb major",
+   "fifths": -3,
+   "mode": "major",
+   "time": "4/4",
+   "tempo": 90,
+   "parts": [
+    "Choir"
+   ],
+   "partCount": 1,
+   "voiceCount": 1,
+   "notes": 64,
+   "beats": 64,
+   "level": 1,
+   "tags": [
+    "christmas",
+    "carol",
+    "hymn",
+    "choral",
+    "curated"
+   ],
+   "file": "christmas/i-heard-the-bells-on-christmas-day.musicxml"
+  },
+  {
+   "id": "christmas-in-the-bleak-midwinter",
+   "title": "In The Bleak MidWinter",
+   "composer": "Gustav Holst (Cranham)",
+   "collection": "Christmas carols",
+   "key": "F major",
+   "fifths": -1,
+   "mode": "major",
+   "time": "4/4",
+   "tempo": 90,
+   "parts": [
+    "Choir"
+   ],
+   "partCount": 1,
+   "voiceCount": 1,
+   "notes": 101,
+   "beats": 128,
+   "level": 1,
+   "tags": [
+    "christmas",
+    "carol",
+    "hymn",
+    "choral",
+    "curated"
+   ],
+   "file": "christmas/in-the-bleak-midwinter.musicxml"
+  },
+  {
+   "id": "christmas-it-came-upon-a-midnight-clear",
+   "title": "It Came Upon A Midnight Clear",
+   "composer": "Richard Storrs Willis",
+   "collection": "Christmas carols",
+   "key": "Bb major",
+   "fifths": -2,
+   "mode": "major",
+   "time": "6/8",
+   "tempo": 90,
+   "parts": [
+    "Choir"
+   ],
+   "partCount": 1,
+   "voiceCount": 1,
+   "notes": 135,
+   "beats": 96,
+   "level": 2,
+   "tags": [
+    "christmas",
+    "carol",
+    "hymn",
+    "choral",
+    "curated"
+   ],
+   "file": "christmas/it-came-upon-a-midnight-clear.musicxml"
+  },
+  {
+   "id": "christmas-joy-to-the-world",
+   "title": "Joy to the World",
+   "composer": "Lowell Mason (after Handel)",
+   "collection": "Christmas carols",
+   "key": "D major",
+   "fifths": 2,
+   "mode": "major",
+   "time": "2/4",
+   "tempo": 90,
+   "parts": [
+    "Choir"
+   ],
+   "partCount": 1,
+   "voiceCount": 1,
+   "notes": 98,
+   "beats": 76,
+   "level": 1,
+   "tags": [
+    "christmas",
+    "carol",
+    "hymn",
+    "choral",
+    "curated"
+   ],
+   "file": "christmas/joy-to-the-world.musicxml"
+  },
+  {
+   "id": "christmas-let-our-gladness-have-no-end",
+   "title": "Let Our Gladness Have No End",
+   "composer": "Traditional Czech (Narodil se Kristus Pán)",
+   "collection": "Christmas carols",
+   "key": "G major",
+   "fifths": 1,
+   "mode": "major",
+   "time": "4/4",
+   "tempo": 90,
+   "parts": [
+    "Choir"
+   ],
+   "partCount": 1,
+   "voiceCount": 1,
+   "notes": 90,
+   "beats": 144,
+   "level": 1,
+   "tags": [
+    "christmas",
+    "carol",
+    "hymn",
+    "choral",
+    "curated"
+   ],
+   "file": "christmas/let-our-gladness-have-no-end.musicxml"
+  },
+  {
+   "id": "christmas-lo-how-a-rose-e-er-blooming",
+   "title": "Lo, How A Rose E'er Blooming",
+   "composer": "Michael Praetorius (harm. of an old melody)",
+   "collection": "Christmas carols",
+   "key": "F major",
+   "fifths": -1,
+   "mode": "major",
+   "time": "4/4",
+   "tempo": 90,
+   "parts": [
+    "Choir"
+   ],
+   "partCount": 1,
+   "voiceCount": 1,
+   "notes": 92,
+   "beats": 140,
+   "level": 1,
+   "tags": [
+    "christmas",
+    "carol",
+    "hymn",
+    "choral",
+    "curated"
+   ],
+   "file": "christmas/lo-how-a-rose-e-er-blooming.musicxml"
+  },
+  {
+   "id": "christmas-now-praise-we-christ-the-holy-one",
+   "title": "Now Praise We Christ, the Holy One",
+   "composer": "Christum wir sollen loben schon",
+   "collection": "Christmas carols",
+   "key": "C major",
+   "fifths": 0,
+   "mode": "major",
+   "time": "4/4",
+   "tempo": 90,
+   "parts": [
+    "Choir"
+   ],
+   "partCount": 1,
+   "voiceCount": 1,
+   "notes": 70,
+   "beats": 88,
+   "level": 1,
+   "tags": [
+    "christmas",
+    "carol",
+    "hymn",
+    "choral",
+    "curated"
+   ],
+   "file": "christmas/now-praise-we-christ-the-holy-one.musicxml"
+  },
+  {
+   "id": "christmas-o-blessed-jesus-this",
+   "title": "O Blessed Jesus This",
+   "composer": "Traditional (Down Ampney)",
+   "collection": "Christmas carols",
+   "key": "D major",
+   "fifths": 2,
+   "mode": "major",
+   "time": "4/4",
+   "tempo": 90,
+   "parts": [
+    "Choir"
+   ],
+   "partCount": 1,
+   "voiceCount": 1,
+   "notes": 103,
+   "beats": 144,
+   "level": 1,
+   "tags": [
+    "christmas",
+    "carol",
+    "hymn",
+    "choral",
+    "curated"
+   ],
+   "file": "christmas/o-blessed-jesus-this.musicxml"
+  },
+  {
+   "id": "christmas-o-come-all-ye-faithful",
+   "title": "O Come, All Ye Faithful",
+   "composer": "John Francis Wade",
+   "collection": "Christmas carols",
+   "key": "G major",
+   "fifths": 1,
+   "mode": "major",
+   "time": "4/4",
+   "tempo": 90,
+   "parts": [
+    "Choir"
+   ],
+   "partCount": 1,
+   "voiceCount": 1,
+   "notes": 122,
+   "beats": 160,
+   "level": 2,
+   "tags": [
+    "christmas",
+    "carol",
+    "hymn",
+    "choral",
+    "curated"
+   ],
+   "file": "christmas/o-come-all-ye-faithful.musicxml"
+  },
+  {
+   "id": "christmas-o-little-town-of-bethlehem",
+   "title": "O Little Town of Bethlehem",
+   "composer": "Lewis H. Redner",
+   "collection": "Christmas carols",
+   "key": "F major",
+   "fifths": -1,
+   "mode": "major",
+   "time": "4/4",
+   "tempo": 90,
+   "parts": [
+    "Choir"
+   ],
+   "partCount": 1,
+   "voiceCount": 1,
+   "notes": 115,
+   "beats": 128,
+   "level": 1,
+   "tags": [
+    "christmas",
+    "carol",
+    "hymn",
+    "choral",
+    "curated"
+   ],
+   "file": "christmas/o-little-town-of-bethlehem.musicxml"
+  },
+  {
+   "id": "christmas-of-the-father-s-love-begotten",
+   "title": "Of The Father's Love Begotten",
+   "composer": "Traditional",
+   "collection": "Christmas carols",
+   "key": "F major",
+   "fifths": -1,
+   "mode": "major",
+   "time": "4/4",
+   "tempo": 90,
+   "parts": [
+    "Choir"
+   ],
+   "partCount": 1,
+   "voiceCount": 1,
+   "notes": 119,
+   "beats": 166,
+   "level": 1,
+   "tags": [
+    "christmas",
+    "carol",
+    "hymn",
+    "choral",
+    "curated"
+   ],
+   "file": "christmas/of-the-father-s-love-begotten.musicxml"
+  },
+  {
+   "id": "christmas-of-the-father-s-love-begotten-2",
+   "title": "Of The Father's Love Begotten (2)",
+   "composer": "Traditional",
+   "collection": "Christmas carols",
+   "key": "Eb major",
+   "fifths": -3,
+   "mode": "major",
+   "time": "4/4",
+   "tempo": 90,
+   "parts": [
+    "Choir"
+   ],
+   "partCount": 1,
+   "voiceCount": 1,
+   "notes": 107,
+   "beats": 128,
+   "level": 1,
+   "tags": [
+    "christmas",
+    "carol",
+    "hymn",
+    "choral",
+    "curated"
+   ],
+   "file": "christmas/of-the-father-s-love-begotten-2.musicxml"
+  },
+  {
+   "id": "christmas-see-amid-the-winter-s-snow",
+   "title": "See Amid the Winter's Snow",
+   "composer": "John Goss",
+   "collection": "Christmas carols",
+   "key": "G major",
+   "fifths": 1,
+   "mode": "major",
+   "time": "4/4",
+   "tempo": 90,
+   "parts": [
+    "Choir"
+   ],
+   "partCount": 1,
+   "voiceCount": 1,
+   "notes": 110,
+   "beats": 128,
+   "level": 1,
+   "tags": [
+    "christmas",
+    "carol",
+    "hymn",
+    "choral",
+    "curated"
+   ],
+   "file": "christmas/see-amid-the-winter-s-snow.musicxml"
+  },
+  {
+   "id": "christmas-silent-night",
+   "title": "Silent Night",
+   "composer": "Franz Xaver Gruber",
+   "collection": "Christmas carols",
+   "key": "Bb major",
+   "fifths": -2,
+   "mode": "major",
+   "time": "3/4",
+   "tempo": 90,
+   "parts": [
+    "Choir"
+   ],
+   "partCount": 1,
+   "voiceCount": 1,
+   "notes": 88,
+   "beats": 72,
+   "level": 1,
+   "tags": [
+    "christmas",
+    "carol",
+    "hymn",
+    "choral",
+    "curated"
+   ],
+   "file": "christmas/silent-night.musicxml"
+  },
+  {
+   "id": "christmas-sing-o-sing-this-blessed-morn",
+   "title": "Sing, O Sing, This Blessed Morn",
+   "composer": "Traditional",
+   "collection": "Christmas carols",
+   "key": "C major",
+   "fifths": 0,
+   "mode": "major",
+   "time": "4/4",
+   "tempo": 90,
+   "parts": [
+    "Choir"
+   ],
+   "partCount": 1,
+   "voiceCount": 1,
+   "notes": 84,
+   "beats": 96,
+   "level": 1,
+   "tags": [
+    "christmas",
+    "carol",
+    "hymn",
+    "choral",
+    "curated"
+   ],
+   "file": "christmas/sing-o-sing-this-blessed-morn.musicxml"
+  },
+  {
+   "id": "christmas-the-first-noel",
+   "title": "The First Noel",
+   "composer": "Traditional English",
+   "collection": "Christmas carols",
+   "key": "D major",
+   "fifths": 2,
+   "mode": "major",
+   "time": "3/4",
+   "tempo": 90,
+   "parts": [
+    "Choir"
+   ],
+   "partCount": 1,
+   "voiceCount": 1,
+   "notes": 141,
+   "beats": 144,
+   "level": 2,
+   "tags": [
+    "christmas",
+    "carol",
+    "hymn",
+    "choral",
+    "curated"
+   ],
+   "file": "christmas/the-first-noel.musicxml"
+  },
+  {
+   "id": "christmas-there-came-a-message-from-the-sky",
+   "title": "There Came a Message From the Sky",
+   "composer": "Traditional Danish (Esbjerg)",
+   "collection": "Christmas carols",
+   "key": "A major",
+   "fifths": 3,
+   "mode": "major",
+   "time": "4/4",
+   "tempo": 90,
+   "parts": [
+    "Choir"
+   ],
+   "partCount": 1,
+   "voiceCount": 1,
+   "notes": 103,
+   "beats": 104,
+   "level": 1,
+   "tags": [
+    "christmas",
+    "carol",
+    "hymn",
+    "choral",
+    "curated"
+   ],
+   "file": "christmas/there-came-a-message-from-the-sky.musicxml"
+  },
+  {
+   "id": "christmas-to-shepherds-as-they-watched-by-night",
+   "title": "To Shepherds As They Watched By Night",
+   "composer": "Martin Luther (Vom Himmel hoch)",
+   "collection": "Christmas carols",
+   "key": "D major",
+   "fifths": 2,
+   "mode": "major",
+   "time": "4/4",
+   "tempo": 90,
+   "parts": [
+    "Choir"
+   ],
+   "partCount": 1,
+   "voiceCount": 1,
+   "notes": 66,
+   "beats": 64,
+   "level": 1,
+   "tags": [
+    "christmas",
+    "carol",
+    "hymn",
+    "choral",
+    "curated"
+   ],
+   "file": "christmas/to-shepherds-as-they-watched-by-night.musicxml"
+  },
+  {
+   "id": "christmas-twas-in-the-moon-of-wintertime",
+   "title": "Twas In The Moon of Wintertime",
+   "composer": "Traditional Huron carol",
+   "collection": "Christmas carols",
+   "key": "D major",
+   "fifths": 2,
+   "mode": "major",
+   "time": "4/4",
+   "tempo": 90,
+   "parts": [
+    "Choir"
+   ],
+   "partCount": 1,
+   "voiceCount": 1,
+   "notes": 132,
+   "beats": 152,
+   "level": 2,
+   "tags": [
+    "christmas",
+    "carol",
+    "hymn",
+    "choral",
+    "curated"
+   ],
+   "file": "christmas/twas-in-the-moon-of-wintertime.musicxml"
+  },
+  {
+   "id": "christmas-what-child-is-this",
+   "title": "What Child Is This?",
+   "composer": "Traditional English (Greensleeves)",
+   "collection": "Christmas carols",
+   "key": "D major",
+   "fifths": 2,
+   "mode": "major",
+   "time": "6/8",
+   "tempo": 90,
+   "parts": [
+    "Choir"
+   ],
+   "partCount": 1,
+   "voiceCount": 1,
+   "notes": 127,
+   "beats": 96,
+   "level": 2,
+   "tags": [
+    "christmas",
+    "carol",
+    "hymn",
+    "choral",
+    "curated"
+   ],
+   "file": "christmas/what-child-is-this.musicxml"
+  }
+ ]
+}

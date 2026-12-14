@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Study · Bansuri Sadhana</title>
+  <meta name="description" content="Advanced bansuri study: raga families, ati-komal notes, performance architecture, forms, advanced techniques and a year-long practice arc.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="advanced">
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M3.5 19.5 23 6" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+          <circle cx="10.8" cy="15.2" r="1.25" fill="currentColor"/>
+          <circle cx="14.7" cy="12.6" r="1.25" fill="currentColor"/>
+          <circle cx="18.5" cy="10" r="1.25" fill="currentColor"/>
+          <path d="M23 6c2.2-1.5 4.9-.5 5.7 1.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".6"/>
+        </svg>
+      </span>
+      <span class="brand-name">Bansuri Sadhana<small>बांसुरी साधना</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="instrument.html">Instrument</a>
+      <a href="first-notes.html">First Notes</a>
+      <a href="sargam.html">Sargam</a>
+      <a href="techniques.html">Techniques</a>
+      <a href="ragas.html">Ragas</a>
+      <a href="taal.html">Rhythm</a>
+      <a href="practice.html">Practice</a>
+      <a href="repertoire.html">Repertoire</a>
+      <a href="advanced.html" class="active">Advanced</a>
+      <a href="reference.html">Reference</a>
+    </nav>
+    <div class="settings" id="settingsMenu">
+      <button type="button" class="settings-btn" aria-haspopup="true" aria-expanded="false" aria-controls="settingsPanel" title="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3.2"/>
+          <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.56-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.26.6.84 1 1.5 1H21a2 2 0 1 1 0 4h-.09c-.67 0-1.25.4-1.51 1z"/>
+        </svg>
+        <span class="sr-only">Settings</span>
+      </button>
+      <div class="settings-panel" id="settingsPanel" hidden>
+        <p class="settings-title">Settings</p>
+        <label class="settings-field" for="headerKey">Your bansuri (Sa)
+          <select id="headerKey" data-key-select></select>
+        </label>
+        <p class="settings-hint">The key names <strong>Sa</strong>, played with the first three holes closed (●●●○○○). With all holes closed the flute sounds <strong>Pa</strong>, a fourth below: a G bansuri's lowest note is D, which is why it may also be called a D flute in Western terms. Every demo and the tanpura transpose to this key.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<div class="wrap page-head">
+  <div class="crumbs"><a href="index.html">Course</a><span>/</span>Module 09</div>
+  <p class="eyebrow">दशम पाठ <span class="en">· Advanced study</span></p>
+  <h1>Where technique becomes language.</h1>
+  <p class="lede">For players who can already hold a tone, read sargam and keep a tala: raga families, the architecture of a performance, the ornaments that separate a good player from a compelling one, and a year of study to tie it together.</p>
+</div>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="two-col wide-left">
+      <div>
+        <h2>The advanced ear</h2>
+        <p>At an advanced level the question is no longer <em>which notes</em> but <em>how</em>: how a komal note leans, which note a phrase rests on, how long a slide lasts, where the breath falls. Most of this cannot be written down completely. It has to be heard, copied and absorbed.</p>
+        <p>The terms below are the vocabulary you need to describe what you hear. They are also the things a teacher will correct in your playing long before they mention speed.</p>
+      </div>
+      <div class="card" style="background:var(--green-soft);border-color:rgba(92,119,71,.3)">
+        <h3 style="margin-top:0">How to use this module</h3>
+        <p class="small" style="margin-bottom:0">Read it once, then return with a recording of a master and the checklist at the end. Better still: learn one advanced raga for three months and let the concepts attach themselves to real phrases. This page is a map, not a shortcut.</p>
+      </div>
+    </div>
+
+    <div class="grid grid-3" style="margin-top:32px">
+      <div class="card reveal">
+        <h3>Ati-komal</h3>
+        <p class="small">"Extra-flat." Some komal notes sit lower than their nominally flat pitch: the Ga and Dha of Darbari, the Re of Todi. The ear learns this from context, not from a tuner alone.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Shruti</h3>
+        <p class="small">Microtone. The tradition describes 22 shrutis in the octave. Equal-tempered flutes approximate them; the voice and the ear do the rest.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Vakra</h3>
+        <p class="small">Zigzag movement. A raga may ascend one way and descend another, or turn back on itself. Darbari and Bageshree are shaped by vakra phrases.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Nyas</h3>
+        <p class="small">A resting note on which a phrase settles. Vadi and samvadi are common nyas notes, but each phrase has its own points of repose.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Andolan</h3>
+        <p class="small">Slow oscillation on a note, touching the neighbour without arriving there. The life of Bhairav, Darbari and Todi.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Chalan</h3>
+        <p class="small">The gait of a raga: which note it starts from, how it walks, where it stops. Two ragas can share a scale and have completely different chalan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">अंग <span class="en">· Raga families</span></p>
+      <h2>Ragas that share a body</h2>
+      <p>Hindustani music groups ragas by <em>ang</em>, a shared melodic behaviour. Learn the family turn once and a whole group becomes easier to hear.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card reveal">
+        <h3>Kanada ang</h3>
+        <p class="small">The turn <strong>g M R S</strong>, with komal Ga leaning on Ma. Members: Darbari Kanada, Kausi Kanada, Adana, Nayaki Kanada.</p>
+        <p class="small muted" style="margin:0">Hear it: <a href="ragas.html">Darbari, Kausi Kanada</a></p>
+      </div>
+      <div class="card reveal">
+        <h3>Sarang ang</h3>
+        <p class="small">A strong Re, a mid-register focus, and a luminous Pa. Members: Brindavani Sarang, Shuddha Sarang, Madhyamad Sarang.</p>
+        <p class="small muted" style="margin:0">Hear it: <a href="ragas.html">Brindavani Sarang</a></p>
+      </div>
+      <div class="card reveal">
+        <h3>Malhar ang</h3>
+        <p class="small">Komal Ga with wide Re–Pa leaps and a rain-heavy mood. Members: Miyan ki Malhar, Megh, Ramdasi Malhar, Sur Malhar.</p>
+        <p class="small muted" style="margin:0">Hear it: <a href="ragas.html">Miyan ki Malhar</a></p>
+      </div>
+      <div class="card reveal">
+        <h3>Bhairav ang</h3>
+        <p class="small">Komal Re and Dha with andolan, often in a dawn mood. Members: Bhairav, Ahir Bhairav, Ramkali, Kalingda.</p>
+        <p class="small muted" style="margin:0">Hear it: <a href="ragas.html">Bhairav, Ahir Bhairav</a></p>
+      </div>
+      <div class="card reveal">
+        <h3>Todi ang</h3>
+        <p class="small">Komal Re, Ga and Dha with tivra Ma, and a searching, austere mood. Members: Todi, Multani, Madhuvanti, Gurjari Todi.</p>
+        <p class="small muted" style="margin:0">Hear it: <a href="ragas.html">Todi, Multani, Madhuvanti</a></p>
+      </div>
+      <div class="card reveal">
+        <h3>Kalyan ang</h3>
+        <p class="small">Tivra Ma in the ascent, shuddha Ma often appearing in descent. Members: Yaman, Kedar, Kamod, Chhayanat, Hameer.</p>
+        <p class="small muted" style="margin:0">Hear it: <a href="ragas.html">Yaman, Kedar</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">संरचना <span class="en">· Architecture</span></p>
+      <h2>How a performance unfolds</h2>
+      <p>A classical bansuri performance is not a random sequence of ragas. It has a shape, and the shape is part of the music.</p>
+    </div>
+    <div class="two-col">
+      <div>
+        <ol class="steps">
+          <li><strong>Alaap</strong> · unmeasured, no tabla, starting low and unfolding the raga note by note. The breath is long and the phrases are deliberate.</li>
+          <li><strong>Jod</strong> · a pulse appears, still without tabla. The phrases become rhythmic, often tongued.</li>
+          <li><strong>Jhala</strong> · fast, percussive, exciting. The climax of the unaccompanied section.</li>
+          <li><strong>Bandish or gat</strong> · the composition enters with tabla. Sthayi and antara establish the frame.</li>
+          <li><strong>Vistaar</strong> · improvisation around the composition: melodic expansion, ornament, play with the cycle.</li>
+          <li><strong>Tan</strong> · fast runs, sargam patterns, gamak tans, layakari.</li>
+          <li><strong>Tihai</strong> · the cadence, repeated three times, landing on Sam.</li>
+        </ol>
+      </div>
+      <div class="card sticky-aside">
+        <h3 style="margin-top:0">Inside a khayal bandish</h3>
+        <ul class="clean-list" style="margin-bottom:0">
+          <li><strong>Sthayi</strong> · opens and anchors the composition, usually in the lower and middle register.</li>
+          <li><strong>Antara</strong> · the second section, moving into the upper register.</li>
+          <li><strong>Sanchari</strong> · a third section in slower khayals, wandering through related phrases.</li>
+          <li><strong>Abhog</strong> · a final section that completes the melodic arc.</li>
+        </ul>
+        <p class="small muted" style="margin:14px 0 0">The performer keeps returning to the sthayi between improvisations. It is home base and the listener's map.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">शैलियाँ <span class="en">· Forms</span></p>
+      <h2>One instrument, many voices</h2>
+    </div>
+    <div class="grid grid-3">
+      <div class="card reveal">
+        <h3>Dhrupad</h3>
+        <p class="small">Austere, expansive, with a long unaccompanied alap and pakhawaj accompaniment. The bansuri can borrow its grandeur and its patient unfolding.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Khayal</h3>
+        <p class="small">The dominant vocal form of Hindustani music, carried to the flute through compositions, tans and rhythmic play. Bandish-based and endlessly inventive.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Thumri</h3>
+        <p class="small">Lyrical, romantic and elastic with the tala. Ornaments such as murki and khatka come into their own here, along with expressive slides.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Tarana</h3>
+        <p class="small">A fast composition sung on syllabic phrases such as <em>ta-na-na</em>. On the flute, it becomes a rhythmic tongue-twister of a piece.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Bhajan</h3>
+        <p class="small">Devotional song, often in Keherwa or Dadra. Simple melodies, deep feeling, and plenty of room for expressive meend.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Dhun</h3>
+        <p class="small">A light, folk-based melody, often based on Pahadi or Kafi. Less bound by raga grammar, more by mood.</p>
+      </div>
+    </div>
+    <div class="callout green" style="margin-top:30px;margin-bottom:0">
+      <strong>The composed piece vs. the performance</strong>
+      <p><strong>Bandish</strong> (Hindustani), <strong>Kriti</strong> (Carnatic) and <strong>Gat</strong> (instrumental) are the fixed compositions inside a raga: the song or theme, with sections such as sthayi and antara. A <strong>Khayal</strong>, <strong>Dhrupad</strong> or full <strong>recital</strong> is the larger performance that surrounds that composition with alap, improvisation, tans and a cadence. One is the jewel; the other is the setting. The full performances on the <a href="ragas.html#performances">ragas page</a> show the whole setting.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">तकनीक <span class="en">· Advanced techniques</span></p>
+      <h2><span data-adv-tech-count>12</span> techniques that change the scale of what you play</h2>
+      <p>Each links to its full entry in the techniques module, with practice steps and audio.</p>
+    </div>
+    <div id="advancedTechniqueList"></div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">राग <span class="en">· Advanced ragas</span></p>
+      <h2><span data-adv-count>12</span> ragas for the long haul</h2>
+      <p>The full library lives on the <a href="ragas.html">ragas page</a>. These are the ones that ask for a mature ear. Press play to hear a short alap phrase.</p>
+    </div>
+    <div id="advancedRagaTable"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">एक वर्ष <span class="en">· A year of study</span></p>
+      <h2>An advanced practice arc</h2>
+      <p>Assume 45–90 minutes most days. Everything here is meant to be repeated and revisited.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>Quarter</th><th>Focus</th><th>Material</th><th>Milestone</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Q1</strong></td><td>Ornament &amp; breath</td><td>Meend, gamak, andolan and kan inside one raga (e.g. Bhairav)</td><td>Play a five-minute unmeasured alap in one raga</td></tr>
+          <tr><td><strong>Q2</strong></td><td>Raga families</td><td>Darbari, Kausi Kanada / Todi, Multani, Madhuvanti</td><td>Hear and name the family turn in each</td></tr>
+          <tr><td><strong>Q3</strong></td><td>Rhythm &amp; layakari</td><td>Tihai, layakari, jhala, a composition in Jhaptaal</td><td>Land a tihai on Sam three cycles in a row</td></tr>
+          <tr><td><strong>Q4</strong></td><td>Performance</td><td>A 15-minute set: alap–jod–jhala–bandish–tans</td><td>Record it, then listen back with the checklist below</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="two-col">
+      <div>
+        <h2>The listening checklist</h2>
+        <p>For any recording you study, ask:</p>
+        <ul class="clean-list">
+          <li>Which note does the artist start on, and how long do they stay low?</li>
+          <li>Where are the meends, and how wide are they?</li>
+          <li>Which komal notes waver, and which are plain?</li>
+          <li>When does the pulse appear, and when does jhala begin?</li>
+          <li>How does the tabla enter, and how does the composition land on Sam?</li>
+          <li>What is the performer's breath plan?</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Warnings for the advanced student</h3>
+        <ul class="clean-list rust" style="margin-bottom:0">
+          <li>Speed is not depth. A clean slow alap beats a messy fast one.</li>
+          <li>Do not collect ragas; live in a few for months.</li>
+          <li>Do not imitate a master's ornaments without their breath support.</li>
+          <li>Rest your hands and ears. Practice should not hurt.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="next-nav">
+    <a href="repertoire.html"><span class="dir">← Previous</span><span class="ttl">Repertoire</span></a>
+    <a class="next" href="reference.html"><span class="dir">Next module →</span><span class="ttl">Reference</span></a>
+  </div>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M3.5 19.5 23 6" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+              <circle cx="10.8" cy="15.2" r="1.25" fill="currentColor"/>
+              <circle cx="14.7" cy="12.6" r="1.25" fill="currentColor"/>
+              <circle cx="18.5" cy="10" r="1.25" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-name">Bansuri Sadhana<small>बांसुरी साधना</small></span>
+        </a>
+        <p style="margin-top:18px;max-width:34ch;font-size:.9rem;opacity:.8">A complete, playable course in the Indian bamboo flute. Made for learners, with respect for the tradition that carries it.</p>
+      </div>
+      <div>
+        <h4>Course</h4>
+        <ul>
+          <li><a href="instrument.html">The Instrument</a></li>
+          <li><a href="first-notes.html">First Notes</a></li>
+          <li><a href="sargam.html">Sargam &amp; Scales</a></li>
+          <li><a href="techniques.html">Techniques</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Practice</h4>
+        <ul>
+          <li><a href="ragas.html">Ragas</a></li>
+          <li><a href="taal.html">Rhythm &amp; Tala</a></li>
+          <li><a href="practice.html">Daily Practice</a></li>
+          <li><a href="repertoire.html">Repertoire</a></li>
+          <li><a href="advanced.html">Advanced Study</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reference</h4>
+        <ul>
+          <li><a href="reference.html">Fingering &amp; Glossary</a></li>
+          <li><a href="reference.html#listening">Listening List</a></li>
+          <li><a href="reference.html#faq">FAQ</a></li>
+          <li><a href="reference.html#sources">Sources</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year></span> Bansuri Sadhana · made for learners</span>
+      <span>All audio is synthesized in your browser · no recordings used</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/audio.js"></script>
+<script src="assets/js/ui.js"></script>
+</body>
+</html>

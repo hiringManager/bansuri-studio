@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sargam Studio · MusicXML to sargam</title>
+  <meta name="description" content="Browse a public-domain MusicXML library, read it as sargam, and hear it played by a synthesized orchestra with piano, loop, reverb and gate.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="prefetch" href="vendor/opensheetmusicdisplay.min.js" as="script">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="../index.html" title="Back to Bansuri Sadhana">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 34 34" fill="none">
+        <path d="M5 24c7-1 12-5 15-11 2-4 5-6 9-6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+        <circle cx="10" cy="21" r="2.1" fill="currentColor"/>
+        <circle cx="16" cy="17" r="2.1" fill="currentColor"/>
+        <circle cx="21" cy="12" r="2.1" fill="currentColor"/>
+        <path d="M26 7c2.4 0 4 1.6 4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>
+      </svg>
+    </span>
+    <span class="brand-name">Sargam Studio<small>MusicXML → swara</small></span>
+  </a>
+
+  <div class="transport" role="group" aria-label="Playback controls">
+    <button id="btnPlay" class="transport-btn" data-state="paused" aria-label="Play" title="Play (Space)" disabled>
+      <svg class="ico ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+      <svg class="ico ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></svg>
+    </button>
+    <button id="btnStop" class="transport-btn ghost" aria-label="Stop" title="Stop (Esc)" disabled>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5" fill="currentColor"/></svg>
+    </button>
+    <button id="btnLoop" class="chip-btn" aria-pressed="false" title="Loop the piece" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11V9a4 4 0 0 1 4-4h10m0 0-3-3m3 3-3 3M20 13v2a4 4 0 0 1-4 4H6m0 0 3 3m-3-3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Loop
+    </button>
+    <div class="timebox" aria-live="off">
+      <span id="timeNow">0:00</span><span class="slash">/</span><span id="timeTotal">0:00</span>
+    </div>
+    <label class="tempo-meter" for="tempoRange">Tempo
+      <input id="tempoRange" type="range" min="20" max="240" step="1" value="100" aria-label="Tempo in beats per minute">
+      <output id="tempoValue" for="tempoRange">100</output>
+      <span class="tempo-unit">bpm</span>
+    </label>
+  </div>
+
+  <div class="top-actions">
+    <button id="btnImport" class="btn btn-primary btn-sm" title="MusicXML is preferred; MIDI is accepted">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Import MusicXML / MIDI
+    </button>
+    <input type="file" id="fileInput" accept=".musicxml,.xml,.mxl,.mid,.midi,application/xml,text/xml,audio/midi,audio/x-midi" hidden>
+  </div>
+
+  <div class="progress" aria-hidden="true"><div id="progressFill"></div></div>
+</header>
+
+<main class="layout">
+  <aside class="sidebar" aria-label="Music library">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input id="search" type="search" placeholder="Search pieces, composers…" autocomplete="off" aria-label="Search pieces">
+      <kbd>/</kbd>
+      <button id="btnRandom" class="random-btn" type="button" title="Open a random piece" aria-label="Open a random piece">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l8 10h4m0 0-3-3m3 3-3 3M4 17h4l2-2.5M14 9.5 16 7h4m0 0-3-3m3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div class="sidebar-meta">
+      <span id="libCount">Loading library…</span>
+      <span id="libHint" class="muted"></span>
+    </div>
+    <div id="quickFilters" class="quick-filters" role="group" aria-label="Quick filters"></div>
+    <ul id="songList" class="song-list"></ul>
+  </aside>
+
+  <section class="stage" id="stage" aria-label="Score and controls">
+    <div id="stageStatus" class="stage-status" hidden><span class="spinner" aria-hidden="true"></span><span id="stageStatusText">Loading…</span></div>
+    <div class="piece-card">
+      <header class="piece-head">
+        <div class="piece-title-wrap">
+          <p class="eyebrow" id="pieceSource">Sargam Studio</p>
+          <h1 id="pieceTitle">Choose a piece</h1>
+          <p id="pieceComposer" class="composer"></p>
+        </div>
+        <div id="pieceBadges" class="badges"></div>
+      </header>
+
+      <div class="toolbar">
+        <label class="field" for="voiceSelect">Voice
+          <select id="voiceSelect"></select>
+        </label>
+        <div class="field">
+          <span class="field-label">Playback key</span>
+          <div class="key-row">
+            <select id="saSelect" aria-label="Playback key" title="Transposes the piano labels, playback and sheet music. The sargam score keeps its written key."></select>
+            <button id="btnKeyLock" class="lock-btn" type="button" aria-pressed="false" aria-label="Lock playback key" title="Keep this playback key when loading other pieces">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="field-label">Diatonic transpose</span>
+          <select id="diatonicSelect" aria-label="Diatonic transposition" title="Moves notes by scale degrees inside the playback key, keeping their alterations">
+            <option value="0">None</option>
+            <optgroup label="Up">
+              <option value="1">Up a 2nd</option>
+              <option value="2">Up a 3rd</option>
+              <option value="3">Up a 4th</option>
+              <option value="4">Up a 5th</option>
+              <option value="5">Up a 6th</option>
+              <option value="6">Up a 7th</option>
+              <option value="7">Up an octave</option>
+            </optgroup>
+            <optgroup label="Down">
+              <option value="-1">Down a 2nd</option>
+              <option value="-2">Down a 3rd</option>
+              <option value="-3">Down a 4th</option>
+              <option value="-4">Down a 5th</option>
+              <option value="-5">Down a 6th</option>
+              <option value="-6">Down a 7th</option>
+              <option value="-7">Down an octave</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="toolbar-spacer"></div>
+        <button id="btnFav" class="icon-btn" type="button" aria-pressed="false" aria-label="Favourite this piece" title="Favourite">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="label-switch" role="group" aria-label="Piano key labels">
+          <button type="button" data-labels="notes" class="active" aria-pressed="true">Notes</button>
+          <button type="button" data-labels="sargam" aria-pressed="false">Sargam</button>
+        </div>
+      </div>
+
+      <div id="partInstruments" class="part-strip" aria-label="Instruments per part"></div>
+    </div>
+
+    <div class="score-card">
+      <div class="score-head">
+        <div class="score-title">
+          <h2>Score</h2>
+          <div class="view-switch" role="group" aria-label="Score view">
+            <button type="button" data-view="sargam" class="active" aria-pressed="true">Sargam</button>
+            <button type="button" data-view="sheet" aria-pressed="false">Sheet music</button>
+          </div>
+          <button id="btnFollow" class="chip-btn tiny" type="button" aria-pressed="true" title="Scroll the sheet to follow playback" hidden>Follow</button>
+          <button id="btnCopySargam" class="chip-btn tiny" type="button" title="Copy the sargam as plain text">Copy sargam</button>
+        </div>
+        <div class="legend" aria-hidden="true">
+          <span><b>S</b> Sa</span>
+          <span><b>R</b> Re</span>
+          <span><b>G</b> Ga</span>
+          <span><b>M</b> Ma</span>
+          <span><b>P</b> Pa</span>
+          <span><b>D</b> Dha</span>
+          <span><b>N</b> Ni</span>
+          <span class="legend-note">lowercase = komal · dot = octave</span>
+        </div>
+      </div>
+      <div id="sargamScore" class="sargam-score"></div>
+      <div id="sheetScore" class="sheet-score" hidden></div>
+    </div>
+
+    <div class="effects-row">
+      <div class="fx-card">
+        <div class="fx-head">
+          <label class="switch"><input type="checkbox" id="reverbOn"><span class="switch-ui"></span> Reverb</label>
+          <span id="reverbVal" class="fx-val">30%</span>
+        </div>
+        <input type="range" id="reverbMix" min="0" max="100" value="30" aria-label="Reverb amount">
+        <p class="fx-hint">A hall impulse generated in the browser, mixed under the dry signal.</p>
+      </div>
+
+      <div class="fx-card">
+        <div class="fx-head">
+          <label class="switch"><input type="checkbox" id="gateOn"><span class="switch-ui"></span> Gate</label>
+          <span id="gateVal" class="fx-val">70%</span>
+        </div>
+        <div class="fx-row">
+          <select id="gateRate" aria-label="Gate rate">
+            <option value="1">1/4</option>
+            <option value="0.5" selected>1/8</option>
+            <option value="0.25">1/16</option>
+          </select>
+          <input type="range" id="gateDepth" min="0" max="100" value="70" aria-label="Gate depth">
+        </div>
+        <p class="fx-hint">A rhythmic chopper locked to the tempo. Try 1/16 at full depth.</p>
+      </div>
+
+      <div class="fx-card fx-about">
+        <h3>Reading the score</h3>
+        <p>The sargam score always stays in the piece's written key. <b>Playback key</b> only transposes what you hear and the piano labels, so you can move a piece to a comfortable key without changing its notation.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="piano-dock">
+  <div class="piano-top">
+    <span class="piano-title">Keyboard</span>
+    <span id="keyReadout" class="key-readout">Ready</span>
+    <label class="volume-control" for="volumeRange">Vol
+      <input id="volumeRange" type="range" min="0" max="100" value="85" aria-label="Master volume">
+    </label>
+    <span class="piano-hint">Click a key to hear it</span>
+  </div>
+  <div class="piano-scroll">
+    <div id="piano" class="piano" data-labels="notes"></div>
+  </div>
+</footer>
+
+<div id="notices" class="notices" aria-live="polite"></div>
+
+<script src="js/sargam.js"></script>
+<script src="js/musicxml.js"></script>
+<script src="js/midi.js"></script>
+<script src="js/mxl.js"></script>
+<script src="js/instruments.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
